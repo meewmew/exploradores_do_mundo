@@ -12,65 +12,85 @@ function pickQuestions(bank, previous = []) {
   return round;
 }
 
+const roundPrefix = "exploradores:rodada:v1:";
+
+export function clearQuizRounds() {
+  try {
+    for (const key of Object.keys(sessionStorage)) {
+      if (key.startsWith(roundPrefix)) sessionStorage.removeItem(key);
+    }
+  } catch {}
+}
+
+function freshRound(bank, previous = []) {
+  return {questions:pickQuestions(bank, previous), questionIndex:0, attempts:0, result:null};
+}
+
+function readRound(key, bank) {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(key));
+    const questions = saved?.indexes?.map(index => bank[index]);
+    if (questions?.length === 3 && questions.every(Boolean) && new Set(questions).size === 3
+      && Number.isInteger(saved.questionIndex) && saved.questionIndex >= 0 && saved.questionIndex < 3
+      && Number.isInteger(saved.attempts) && saved.attempts >= 0
+      && [null,"correct","shown"].includes(saved.result)) {
+      return {questions, questionIndex:saved.questionIndex, attempts:saved.attempts, result:saved.result};
+    }
+  } catch {}
+  return freshRound(bank);
+}
+
 export default function ContinentQuiz({ activity, onCompleted }) {
   const bank = continentQuestions[activity.continentId];
-  const [questions, setQuestions] = React.useState(() => pickQuestions(bank));
-  const [questionIndex, setQuestionIndex] = React.useState(0);
-  const [attempts, setAttempts] = React.useState(0);
-  const [feedback, setFeedback] = React.useState("");
-  const [locked, setLocked] = React.useState(false);
-  const [answerShown, setAnswerShown] = React.useState(false);
-  const [completed, setCompleted] = React.useState(false);
+  const key = roundPrefix + activity.id;
+  const [round, setRound] = React.useState(() => readRound(key,bank));
+  const {questions, questionIndex, attempts, result} = round;
   const [busy, setBusy] = React.useState(false);
+  const pending = React.useRef(false);
   const [question, options, correctIndex, explanation, hint] = questions[questionIndex];
+  const locked = result !== null;
+  const answerShown = result === "shown";
+  const last = questionIndex === questions.length - 1;
+  const completed = result === "correct" && last;
+  const feedback = result === "correct" ? "Você acertou! " + explanation
+    : answerShown ? "Resposta: " + options[correctIndex] + ". " + explanation + " Esta rodada não conta como concluída."
+    : attempts ? "Pista: " + hint + " Tente outra opção." : "";
+
+  function remember(next) {
+    try {
+      const {questions, ...progress} = next;
+      sessionStorage.setItem(key, JSON.stringify({...progress, indexes:questions.map(item => bank.indexOf(item))}));
+    } catch {}
+  }
+
+  React.useEffect(() => { remember(round); }, [key, round]);
+
+  function update(next) {
+    remember(next);
+    setRound(next);
+  }
 
   async function answer(optionId) {
-    if (busy || locked || completed) return;
+    if (pending.current || locked) return;
+    pending.current = true;
     setBusy(true);
-    const questionActivity = { ...activity, respostaCorretaId: correctIndex };
-    const correct = await checkActivity(
-      getActivityStore(),
-      questionActivity,
-      optionId,
-      questionIndex < questions.length - 1,
-    );
-
-    if (!correct) {
-      setAttempts((count) => count + 1);
-      setFeedback(`Pista: ${hint} Tente outra opção.`);
-    } else {
-      setLocked(true);
-      setFeedback(`Você acertou! ${explanation}`);
-      if (questionIndex === questions.length - 1) {
-        setCompleted(true);
-        await onCompleted();
-      }
+    try {
+      const correct = await checkActivity(getActivityStore(), {...activity, respostaCorretaId:correctIndex}, optionId, !last);
+      update(correct ? {...round,result:"correct"} : {...round,attempts:attempts+1});
+      if (correct && last) await onCompleted();
+    } finally {
+      pending.current = false;
+      setBusy(false);
     }
-    setBusy(false);
   }
 
   function nextQuestion() {
-    setQuestionIndex((index) => index + 1);
-    setAttempts(0);
-    setLocked(false);
-    setFeedback("");
+    update({...round, questionIndex:questionIndex+1, attempts:0, result:null});
   }
 
-  function restart() {
-    setQuestions(pickQuestions(bank, questions));
-    setQuestionIndex(0);
-    setAttempts(0);
-    setLocked(false);
-    setAnswerShown(false);
-    setCompleted(false);
-    setFeedback("");
-  }
+  function restart() { update(freshRound(bank, questions)); }
 
-  function showAnswer() {
-    setAnswerShown(true);
-    setLocked(true);
-    setFeedback(`Resposta: ${options[correctIndex]}. ${explanation} Esta rodada não conta como concluída.`);
-  }
+  function showAnswer() { update({...round,result:"shown"}); }
 
   return jsx.jsxs("section", {
     className: "exercise",

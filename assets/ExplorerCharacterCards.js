@@ -1,5 +1,5 @@
 import { j as jsx, r as React } from "./index-zxHCLM7o.js";
-import { portraitArtwork } from "./CharacterPortraitArtwork.js";
+import { portraitArtwork, explorerHairstyles } from "./CharacterPortraitArtwork.js";
 import { characterStorageKey, readSavedCharacter, applyCharacterTheme } from "./character-theme.js";
 
 const skin = {
@@ -25,7 +25,7 @@ const colors = {
 const hats = ["Sem acessório", "Chapéu", "Boné", "Chapéu de pescador", "Boina", "Gorro"];
 const girlAccessories = [...hats, "Laço atrás do cabelo", "Tiara prateada"];
 const expressions = ["Feliz", "Triste", "Bravo", "Surpreso", "Sorriso aberto"];
-const hairstyles = ["Curto", "Comprido", "Ondulado", "Cacheado", "Cacheado comprido", "Crespo", "Coque", "Tranças", "Todo trançado"];
+const girlHairstyles = ["Curto", "Comprido", "Ondulado", "Cacheado", "Cacheado comprido", "Crespo", "Coque", "Tranças", "Todo trançado"];
 const outfits = ["Camisa de campo", "Blusa com gola", "Camiseta"];
 const glassesStyles = ["Sem óculos", "Clássico", "Quadrado", "Redondo", "Aviador"];
 const isHex = value => /^#[0-9a-f]{6}$/i.test(value);
@@ -38,6 +38,7 @@ export function readCharacter(role) {
   const selectedRole = (role || saved?.role) === "Exploradora" ? "Exploradora" : "Explorador";
   const sameRole = saved?.role === selectedRole;
   const explorerGirl = selectedRole === "Exploradora";
+  const hairstyles = explorerGirl ? girlHairstyles : explorerHairstyles;
   return {
     role: selectedRole, name: typeof saved?.name === "string" ? saved.name : "",
     skin: Object.hasOwn(skin, saved?.skin) ? saved.skin : "Dourada",
@@ -140,7 +141,7 @@ export function CharacterEditor({ role, onSave, onClose, submitLabel = "Salvar p
         })] }),
         feminine && jsx.jsxs("fieldset", { className: "character-hairstyles", children: [
           jsx.jsx("legend", { children: "Cabelo" }),
-          ...hairstyles.map(hair => jsx.jsxs("button", {
+          ...girlHairstyles.map(hair => jsx.jsxs("button", {
             type: "button", "aria-pressed": character.hair === hair,
             onClick: () => set("hair", hair),
             children: [
@@ -150,7 +151,7 @@ export function CharacterEditor({ role, onSave, onClose, submitLabel = "Salvar p
           }, hair)),
         ] }),
         jsx.jsx("div", { className: "character-options", children: [
-          !feminine && select("Cabelo", "hair", hairstyles),
+          !feminine && select("Cabelo", "hair", explorerHairstyles),
           jsx.jsxs("div", { className: "character-hat-options", children: [
             select(feminine ? "Chapéu ou acessório" : "Chapéu", "accessory", feminine ? girlAccessories : hats),
             feminine && ["Chapéu", "Laço atrás do cabelo"].includes(character.accessory) && jsx.jsxs("label", {

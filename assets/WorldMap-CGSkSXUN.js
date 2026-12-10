@@ -58,6 +58,7 @@ function g(r,o,M,Z={x:0,y:0}){const a=b(o,1,5)/r.scale;return y({scale:r.scale*a
 
   function start(event) {
     if (event.button !== 0) return;
+    event.currentTarget.dataset.pointerFocus = "";
     if (!pointers.current.size) {
       const rect = event.currentTarget.getBoundingClientRect();
       center.current = { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
@@ -97,6 +98,7 @@ function g(r,o,M,Z={x:0,y:0}){const a=b(o,1,5)/r.scale;return y({scale:r.scale*a
   const zoom = factor => save(g(current.current, current.current.scale * factor, size.current));
   const reset = () => save({ scale: 1, x: 0, y: 0 });
   function keyboard(event) {
+    delete event.currentTarget.dataset.pointerFocus;
     if (event.target !== event.currentTarget) return;
     const offsets = { ArrowLeft: [40, 0], ArrowRight: [-40, 0], ArrowUp: [0, 40], ArrowDown: [0, -40] };
     const delta = offsets[event.key];
@@ -119,6 +121,9 @@ function g(r,o,M,Z={x:0,y:0}){const a=b(o,1,5)/r.scale;return y({scale:r.scale*a
     e.jsx("div", {className:"world-map-viewport",ref:viewport,tabIndex:0,role:"group","data-zoomed":saved.scale>1,
       "aria-label":"Mapa com zoom. Use mais e menos para ajustar o zoom. Com o mapa ampliado, arraste ou use as setas para mover.",
       onPointerDown:start,onPointerMove:move,onPointerUp:finish,onPointerCancel:finish,
+      onBlur:event=>{
+        if (!event.currentTarget.contains(event.relatedTarget)) delete event.currentTarget.dataset.pointerFocus;
+      },
       onLostPointerCapture:event=>{
         if (event.target === event.currentTarget) finish(event);
       },

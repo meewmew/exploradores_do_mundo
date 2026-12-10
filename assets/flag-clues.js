@@ -1,3 +1,5 @@
+import { geographicName, placeArticle } from "./geographic-articles.js";
+
 export const flagClues = {
   ZAF: "Uma faixa verde se abre em forma de Y entre partes vermelha, azul e preta.",
   AGO: "Vermelho em cima, preto embaixo e uma engrenagem amarela cortada ao meio.",
@@ -196,24 +198,13 @@ export const flagClues = {
   VUT: "Faixa amarela em Y, partes vermelha e verde e um triângulo preto à esquerda.",
 };
 
-const continentLocations = {
-  África: "na África",
-  América: "na América",
-  Ásia: "na Ásia",
-  Europa: "na Europa",
-  Oceania: "na Oceania",
+const continentIds = {
+  África: "africa", América: "america", Ásia: "asia", Europa: "europa", Oceania: "oceania",
 };
 
-const masculine = new Set(
-  "BEN BFA BDI TCD EGY SWZ GAB GHA LSO MAR MWI MLI NER SEN SDN SDS TGO ZWE BLZ BRA CAN CHL ECU HTI MEX PAN PRY PER SUR URY AFG AZE BHR BRN BTN KHM QAT KAZ YEM IRN IRQ JPN KEN KWT LAO LBN LKA MMR NPL OMN PAK KGZ TJK TLS TKM UZB VNM MNE GBR VAT KIR PLW VUT".split(" ")
-);
-const withoutArticle = new Set(
-  "AGO BWA CPV DJI MDG MOZ MUS RWA STP ATG BRB CUB DMA GRD HND SLV KNA VCT TTO BGD CYP ISR SGP LIE LUX MLT MCO PRT SMR FJI NRU PNG WSM TON TUV".split(" ")
-);
-const countryArticles = { BHS: "As", CMR: "Os", COM: "As", SYC: "As", USA: "Os", ARE: "Os", PHL: "As", MDV: "As", NLD: "Os", MHL: "As", SLB: "As" };
-
 export function flagAnswer(id, name, continent) {
-  const explicitArticle = countryArticles[id];
-  const article = explicitArticle || (withoutArticle.has(id) ? "" : masculine.has(id) ? "O" : "A");
-  return (article ? article + " " : "") + name + (article === "As" || article === "Os" ? " ficam " : " fica ") + continentLocations[continent] + ".";
+  const article = placeArticle(id);
+  const subject = geographicName(id, name).replace(/^./u, letter => letter.toLocaleUpperCase("pt-BR"));
+  const verb = article === "as" || article === "os" ? " ficam " : " fica ";
+  return subject + verb + geographicName(continentIds[continent], continent, "em") + ".";
 }

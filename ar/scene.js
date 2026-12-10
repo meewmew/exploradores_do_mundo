@@ -1,3 +1,4 @@
+import { geographicName } from "../assets/geographic-articles.js";
 import { createStandaloneRepository, discoverFromMarker, initialARTransform, updateARGesture, applyARTransformAction, resolveARSceneModel } from './domain.js?v=country-preview';
 const ids=['africa','america','antartida','asia','europa','oceania'];
 const params=new URLSearchParams(location.search), id=params.get('continente'), modelPath=params.get('model'),countryId=params.get('pais');
@@ -243,7 +244,7 @@ async function stableFound(){
  markerConfirmed=true;
  const payload={continentId:id,stableMs};
  if(embedded)post('ar:marker-found',payload);else if(sceneModel?.kind==='continent')await discoverFromMarker(repo,id,payload);
- status.textContent=sceneModel?.kind==='country'?`${sceneModel.nome} acompanha a folha de ${continentNames[id]}.`:'Continente descoberto! O modelo acompanha a folha.';
+ status.textContent=sceneModel?.kind==='country'?`${sceneModel.nome} acompanha a folha ${geographicName(id,continentNames[id],"de")}.`:'Continente descoberto! O modelo acompanha a folha.';
 }
 function disposeObject(object){object?.traverse(o=>{o.geometry?.dispose();const materials=Array.isArray(o.material)?o.material:[o.material];materials.filter(Boolean).forEach(m=>{Object.values(m).forEach(v=>{if(v?.isTexture)v.dispose();});m.dispose();});});}
 function stop(){
@@ -413,7 +414,7 @@ if(!embedded){
    if(type==='reset')action('ar:reset');
   });
  });
- const prompt=document.createElement('div');prompt.id='start';prompt.innerHTML='<h1>Realidade aumentada</h1><p>Separe a folha do continente. O modelo acompanhará o quadrado preto.</p><button>Iniciar câmera</button>';if(countryCamera)prompt.querySelector('p').textContent=`Veja o mapa de ${sceneModel.nome} sobre a imagem da câmera.`;prompt.querySelector('button').onclick=()=>{prompt.remove();void start();};document.body.append(prompt);
+ const prompt=document.createElement('div');prompt.id='start';prompt.innerHTML='<h1>Realidade aumentada</h1><p>Separe a folha do continente. O modelo acompanhará o quadrado preto.</p><button>Iniciar câmera</button>';if(countryCamera)prompt.querySelector('p').textContent=`Veja o mapa ${geographicName(countryId,sceneModel.nome,"de")} sobre a imagem da câmera.`;prompt.querySelector('button').onclick=()=>{prompt.remove();void start();};document.body.append(prompt);
 }else start();
 
 

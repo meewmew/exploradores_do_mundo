@@ -116,7 +116,35 @@ function hangingBraid(hair, transform) {
     path("M4 42 L8 41.5", "none", { stroke: "#b58e61", strokeWidth: 1.4 }),
   ] }, transform);
 }
-const croppedHairline = "M46 71 C42 56 46 44 54 37 Q57 35 61 35 Q63 31 68 32 Q72 28 77 30 Q82 27 87 30 Q92 29 95 32 Q101 32 104 36 C114 42 118 56 114 70 L110 73 L108 61 Q106 53 101 51 Q96 49 91 51 Q86 48 81 50 Q76 48 71 51 Q66 50 61 54 Q54 53 52 62 L50 73Z";
+// Each silhouette includes its own hairline and tapered sides.
+const explorerCuts = {
+  Curto: [
+    "M46 72 L44 58 Q44 44 50 38 L46 39 Q52 30 63 27 L60 25 Q70 20 82 23 L81 20 Q101 21 110 34 Q118 44 116 59 L113 72 L110 72 L108 55 L102 47 Q81 50 62 48 L53 55 L50 72Z",
+    "M54 41 Q66 28 85 28 M67 40 Q83 31 96 33",
+  ],
+  Degradê: [
+    "M46 71 L44 56 Q44 43 52 35 Q63 26 81 26 Q102 25 111 37 Q118 45 116 59 L113 71 L110 70 L108 54 L102 46 L60 46 L53 53 L50 70Z",
+    "M47 56 L51 51 M110 50 L114 55 M60 35 Q77 29 93 33",
+  ],
+  Topete: [
+    "M46 72 L43 55 Q43 43 49 36 Q43 36 40 32 Q49 31 54 24 Q51 24 48 21 Q60 20 72 14 Q92 9 105 23 Q115 32 117 49 L115 69 L111 73 L108 55 L102 45 Q91 48 80 44 Q71 42 65 38 Q61 47 53 52 L50 71Z",
+    "M51 33 Q66 30 77 21 Q86 16 94 21 M68 35 Q82 25 94 26",
+  ],
+  Ondulado: [
+    "M46 72 L43 57 Q42 44 48 39 Q43 35 48 30 Q52 25 59 27 Q63 17 74 22 Q82 14 92 21 Q104 17 109 29 Q120 31 116 44 Q120 51 115 68 L111 72 L108 56 L103 47 Q96 54 87 46 Q80 52 71 44 Q63 52 56 48 L52 54 L50 71Z",
+    "M50 36 Q55 30 62 32 Q68 25 74 29 M79 29 Q86 24 93 29",
+  ],
+  Cacheado: [
+    "M46 70 L44 57 Q39 54 43 46 Q37 41 44 34 Q42 26 51 24 Q53 16 62 20 Q67 12 76 18 Q85 10 93 18 Q103 15 107 23 Q117 22 117 33 Q125 38 118 46 Q121 52 116 57 L114 70 L110 72 L108 55 L103 48 Q95 55 90 47 Q83 53 77 46 Q69 54 63 47 Q57 53 53 50 L50 71Z",
+    "M48 39 Q47 32 54 32 M59 29 Q61 23 67 26 M76 25 Q81 20 86 25 M96 31 Q101 26 105 32",
+  ],
+  Crespo: [
+    "M45 72 L43 55 Q38 51 41 45 Q34 37 40 30 Q38 22 46 19 Q51 12 60 15 Q68 9 77 13 Q85 7 93 13 Q105 10 110 19 Q120 19 121 29 Q128 35 121 44 Q124 51 117 56 L114 71 L110 72 L108 53 L102 46 L60 46 L53 52 L50 71Z",
+    "M45 33 Q45 27 51 27 M56 23 Q59 19 64 22 M76 20 Q80 16 85 20 M103 24 Q109 22 111 29",
+  ],
+};
+
+export const explorerHairstyles = [...Object.keys(explorerCuts), "Todo trançado"];
 
 const mouths = {
   Feliz: "M69 92 Q79 101 91 90",
@@ -146,7 +174,7 @@ export function portraitArtwork(character, { complexion, hair, shirt, hatColor, 
   const style = character.hair;
   const feminine = character.role === "Exploradora";
   const bob = feminine && style === "Curto";
-  const cropped = !feminine && style === "Curto";
+  const cut = !feminine && style !== "Todo trançado" ? (explorerCuts[style] || explorerCuts.Curto) : null;
   const longCurls = style === "Cacheado comprido";
   const fullyBraided = style === "Todo trançado";
   const hangingBraids = fullyBraided && feminine;
@@ -163,7 +191,7 @@ export function portraitArtwork(character, { complexion, hair, shirt, hatColor, 
     : fullyBraided ? cornrowHairline
     : style === "Tranças" ? braidedHairline
     : longCurls ? curlEdge + " L115 52 Q112 35 96 32 Q78 26 62 33 Q45 38 45 55Z"
-    : bob ? sidePart : cropped ? croppedHairline : curly
+    : bob ? sidePart : cut ? cut[0] : curly
     ? "M46 70 Q39 48 57 37 Q77 25 103 37 Q117 43 114 70 Q106 72 103 61 Q95 66 90 57 Q80 65 75 55 Q66 66 60 59 Q54 71 49 65Z"
     : "M46 72 Q40 35 72 30 Q111 23 115 66 L110 78 Q105 68 104 55 Q89 57 82 48 Q71 62 51 63 L49 77Z";
   return jsx.jsxs("svg", {
@@ -180,7 +208,7 @@ export function portraitArtwork(character, { complexion, hair, shirt, hatColor, 
         path("M109 55 Q99 43 103 36 Q111 33 119 51 Q128 34 137 38 Q142 45 129 59 L137 77 L126 73 L122 80 L117 62Z", bowColor),
         dot(121, 55, 4, bowColor),
       ]}),
-      path(bob ? shortBob : (hairShapes[style] || hairShapes.Curto), hair, { clipPath: underHat }),
+      !cut && path(bob ? shortBob : (hairShapes[style] || hairShapes.Curto), hair, { clipPath: underHat }),
       bare && style === "Coque" && jsx.jsx("ellipse", { cx: 93, cy: 25, rx: 18, ry: 15, fill: hair }),
       path("M22 162 Q24 136 46 124 L67 116 H93 L116 124 Q138 134 140 162Z", shirt),
       path("M65 106 L65 118 Q66 129 79 131 Q92 130 95 118 L94 104Z", complexion),
@@ -194,7 +222,7 @@ export function portraitArtwork(character, { complexion, hair, shirt, hatColor, 
       jsx.jsx("ellipse", { cx: 112, cy: 77, rx: 6, ry: 9, fill: complexion }),
       path(feminine
         ? explorerGirlFace
-        : "M47 65 C46 43 62 32 80 32 C103 32 116 47 113 69 L110 87 C106 105 93 114 80 115 C63 115 50 104 47 85Z",
+        : "M46 64 C46 42 61 33 80 33 C100 33 115 45 114 65 L113 81 L110 94 Q109 99 105 102 L92 112 Q88 115 82 115 L76 115 Q71 115 67 112 L54 102 Q50 99 49 93 L46 80Z",
       complexion, { strokeWidth: feminine ? 1.6 : 2 }),
       path(hairline, hair, { clipPath: underHat, stroke: longCurls ? "none" : undefined }),
       bare && hangingBraids && jsx.jsxs("g", { children: [
@@ -217,7 +245,7 @@ export function portraitArtwork(character, { complexion, hair, shirt, hatColor, 
       longCurls && path(curlEdge, "none", { strokeWidth: 1.55 }),
       bare && longCurls && path("M48 50 Q44 42 54 39 M62 32 Q68 25 74 30 M82 29 Q89 23 95 30 M105 33 Q114 35 114 42 M39 79 Q35 86 41 91 M117 78 Q123 84 118 89 M40 102 Q37 109 43 115 M121 99 Q127 105 121 112", "none", { stroke: cream, opacity: .27, strokeWidth: 1.4 }),
       bare && style === "Tranças" && path("M80 30 L80 42 M70 34 Q52 43 50 65 M89 34 Q106 42 110 64", "none", { stroke: cream, opacity: .28, strokeWidth: 1.3 }),
-      cropped && bare && path("M55 48 Q58 44 62 44 M67 42 Q70 39 74 40 M79 39 Q83 37 87 39 M92 40 Q96 39 99 42 M104 44 Q107 46 108 49", "none", { stroke: "#fff3d5", opacity: .3, strokeWidth: 1.4 }),
+      cut && bare && path(cut[1], "none", { stroke: cream, opacity: .32, strokeWidth: 1.45 }),
       style === "Tranças" && [-1, 1].map(side => jsx.jsxs("g", {
         transform: "translate(" + (80 + side * 32) + " 69) scale(" + side + " 1)",
         children: [
@@ -235,17 +263,17 @@ export function portraitArtwork(character, { complexion, hair, shirt, hatColor, 
       ]}),
       path(character.expression === "Bravo" ? "M58 67 L70 71 M90 71 L102 66"
         : feminine ? explorerGirlBrows
-        : "M57 68 Q63 64 70 67 M90 67 Q96 63 102 67", "none", { strokeWidth: feminine ? 1.65 : 2.4 }),
+        : "M56 67 L62 65 L70 67 M90 67 L98 65 L104 66", "none", { strokeWidth: feminine ? 1.65 : 3.1 }),
       ...[64, 96].map(x => jsx.jsxs("g", { transform: "translate(" + x + " 76)", children: feminine ? [
         path("M-6 0 C-3 -4 2 -4 6 0 C3 3.6 -3 3.6 -6 0Z", "#fff4db", { stroke: "none" }),
         jsx.jsx("ellipse", { cx: 0, cy: -.1, rx: 2.8, ry: 3, fill: "#3e2d28", stroke: "none" }),
         dot(.7, -1.1, .8, "#fff7e1"),
       ] : [
-        jsx.jsx("ellipse", { cx: 0, cy: 0, rx: 4.4, ry: 5.2, fill: "#fff4db", stroke: "none" }),
-        jsx.jsx("ellipse", { cx: 0, cy: 0, rx: 3.5, ry: 4.7, fill: "#322b31", stroke: "none" }),
+        jsx.jsx("ellipse", { cx: 0, cy: 0, rx: 4.7, ry: 3.8, fill: "#fff4db", stroke: "none" }),
+        jsx.jsx("ellipse", { cx: 0, cy: 0, rx: 3.1, ry: 3.5, fill: "#322b31", stroke: "none" }),
         dot(1, -1.7, 1.1, "#fff7e1"),
       ] }, x)),
-      path(feminine ? "M79 80 Q78 84 77 86 Q79 88 83 86" : "M80 78 Q76 85 82 85", "none", { opacity: .65, strokeWidth: feminine ? 1.2 : 1.5 }),
+      path(feminine ? "M79 80 Q78 84 77 86 Q79 88 83 86" : "M80 76 L77 84 Q79 87 84 85", "none", { opacity: .65, strokeWidth: feminine ? 1.2 : 1.5 }),
       path(feminine ? (explorerGirlMouths[character.expression] || explorerGirlMouths.Feliz)
         : (mouths[character.expression] || mouths.Feliz), openMouth ? "#553238" : "none",
         { strokeWidth: feminine ? 1.5 : 2 }),

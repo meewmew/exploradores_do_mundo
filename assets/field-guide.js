@@ -1,3 +1,4 @@
+import { geographicName } from "./geographic-articles.js";
 import {L as Link,r as React,n as readingForYear} from './index-zxHCLM7o.js';
 import {voiceLevels} from './nilo-america.js?v=pingo';
 import capitalPins from './guide-capitals.js';
@@ -29,11 +30,11 @@ function topics(place,continent,photo,points,year){
     }
   });
   section('Mapa e lugares','cora',add=>{
-    add('Onde fica?',country?place.nome+' aparece em verde no mapa. '+(place.regiao?'Região: '+place.regiao+'.':'Continente: '+continent.nome+'.'):place.fichaCurta.localizacao,'area',place.nome+' em verde');
+    add('Onde fica?',country?geographicName(place.id,place.nome).replace(/^./u,c=>c.toLocaleUpperCase('pt-BR'))+' aparece em verde no mapa. '+(place.regiao?'Região: '+place.regiao+'.':'Continente: '+continent.nome+'.'):place.fichaCurta.localizacao,'area',place.nome+' em verde');
     if(country){
       const cap=place.capital?.valor;
       add('Qual é a capital?',cap&&('A ficha indica '+cap+'.'),cap&&capitalPins[place.id]===cap?'capital':null,cap+' · em vermelho');
-      add('Com quem faz fronteira?',photo?.landBorders,'area','Contorno de '+place.nome+' em verde');
+      add('Com quem faz fronteira?',photo?.landBorders,'area','Contorno '+geographicName(place.id,place.nome,'de')+' em verde');
     }else for(const p of points)add('Onde fica '+p.nome+'?',p.descricaoCurta,p.id,p.nome+' · ponto vermelho');
   });
   section('Animais e paisagens','nilo',add=>{
@@ -58,7 +59,7 @@ function topics(place,continent,photo,points,year){
     if(!country)add('Como a coleção conta os países?',place.quantidadePaises?.criterio);
   });
   section('Missão no mapa','cora',add=>{
-    add('Topa um desafio?',facts?.mission||'Encontre '+place.nome+' no mapa. Observe o contorno e desenhe uma forma que ajude você a reconhecê-lo depois.');
+    add('Topa um desafio?',facts?.mission||'Encontre '+geographicName(place.id,place.nome)+' no mapa. Observe o contorno e desenhe uma forma que ajude você a reconhecê-lo depois.');
   });
   return groups;
 }
@@ -127,7 +128,7 @@ export default function FieldGuide({place,continent,photo,points=[],expedition=f
         make('figcaption',null,'Andes em laranja')))));
   return make('section',{className:'field-guide','aria-label':'Pergunte aos guias'},
     make('header',null,make('field-mascot',{key:guide,ref:mascot,guide,name:names[guide],...(playing?{talking:''}:{})}),
-      make('div',null,make('h2',null,active?'Pergunte '+({cora:'à Cora',lina:'à Lina',nilo:'ao Nilo',tito:'ao Tito'}[guide]):'O que você quer descobrir?'),make('p',null,'Escolha um assunto sobre '+place.nome+'.'))),
+      make('div',null,make('h2',null,active?'Pergunte '+({cora:'à Cora',lina:'à Lina',nilo:'ao Nilo',tito:'ao Tito'}[guide]):'O que você quer descobrir?'),make('p',null,'Escolha um assunto sobre '+geographicName(place.id,place.nome)+'.'))),
     make('div',{className:'guide-topics'},groups.map((g,i)=>make('button',{key:g.label,type:'button','aria-pressed':group===i,onClick:()=>{stop();setGroup(group===i?-1:i);setIdx(0)}},g.label))),
     item&&make('div',{className:'guide-answer'},active.items.length>1?make('label',null,'Sua pergunta',make('select',{value:idx,onChange:e=>{stop();setIdx(Number(e.target.value))}},active.items.map((it,i)=>make('option',{key:i,value:i},it.q)))):make('strong',null,item.q),
       make('div',{'aria-live':'polite'},make('p',null,item.reply),
