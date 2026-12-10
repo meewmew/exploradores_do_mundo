@@ -92,7 +92,7 @@ export function CharacterShortcut() {
   ] });
 }
 
-export function CharacterEditor({ role, onSave, onClose }) {
+export function CharacterEditor({ role, onSave, onClose, submitLabel = "Salvar personagem" }) {
   const dialog = React.useRef(null);
   const [character, setCharacter] = React.useState(() => readCharacter(role));
   const feminine = character.role === "Exploradora";
@@ -127,6 +127,9 @@ export function CharacterEditor({ role, onSave, onClose }) {
             "aria-label": "Fechar editor de personagem", onClick: onClose, children: "×",
           }),
         ] }),
+        jsx.jsx("div", { className: "character-actions", children:
+          jsx.jsx("button", { type: "submit", className: "button primary", children: submitLabel }),
+        }),
         jsx.jsxs("div", { className: "character-preview", children: [
           jsx.jsx(CharacterPortrait, { character }),
           jsx.jsx("strong", { children: character.name.trim() || character.role }),
@@ -184,10 +187,9 @@ export function CharacterEditor({ role, onSave, onClose }) {
           }, glasses)),
         ] }),
         ] }),
-        jsx.jsxs("div", { className: "character-actions", children: [
+        jsx.jsx("div", { className: "character-actions", children:
           jsx.jsx("button", { type: "button", className: "button secondary", onClick: onClose, children: "Cancelar" }),
-          jsx.jsx("button", { type: "submit", className: "button primary", children: "Salvar personagem" }),
-        ] }),
+        }),
       ],
     }),
   });

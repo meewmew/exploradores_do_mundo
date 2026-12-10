@@ -36,7 +36,7 @@ export default function Home() {
       }, option)),
     ] }),
     role && jsx.jsx(CharacterEditor, {
-      role,
+      role, submitLabel: "Usar este personagem",
       onSave: character => { saveCharacter(character); setRole(""); enter(); },
       onClose: () => setRole(""),
     }, role),

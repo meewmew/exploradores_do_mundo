@@ -13,7 +13,7 @@ export async function launchModelAR(file, viewer) {
     return;
   }
   if (document.createElement('a').relList.supports('ar') && !viewer?.loaded) {
-    return 'Aguarde o mapa 3D carregar e toque em Ver em RA novamente.';
+    return 'Aguarde o mapa 3D carregar e toque em Ver com a câmera novamente.';
   }
   return 'Este navegador não oferece rastreamento para colocar o mapa no espaço.';
 }

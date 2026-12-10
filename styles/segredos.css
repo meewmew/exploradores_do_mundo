@@ -55,6 +55,7 @@ h2 { margin: 1rem 0 .5rem; line-height: 1.16; }
 #round-art:empty, #round-feedback:empty, #round-map:empty { display: none; }
 #round-art.night { background: #24405b; }
 #round-art svg, #round-art img { display: block; width: min(100%, 11rem); max-height: 8rem; margin: .55rem; }
+#round-clue { margin: .5rem 0 .85rem; }
 #round-options { display: grid; gap: .45rem; }
 #secret-round button { min-height: 44px; border-radius: .45rem; border: 1px solid #315b78; padding: .5rem .75rem; background: #f6eac3; color: #233e60; font: 800 1rem/1.3 Nunito, sans-serif; text-align: left; cursor: pointer; }
 #round-options button:disabled { opacity: .64; }

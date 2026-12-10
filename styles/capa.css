@@ -3,6 +3,13 @@ body:has(.role-choice) {
 }
 
 .site-header nav.icon-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.site-header nav.icon-nav a:has(.settings-nav-label) {
+  grid-auto-flow: row;
+  gap: .125rem;
+  padding: .2rem;
+}
+.settings-nav-label { font-size: .7rem; line-height: 1.1; }
+
 .site-header .character-nav-button {
   display: grid;
   place-items: center;
@@ -48,9 +55,13 @@ body:has(.role-choice) {
     min-height: 48px;
     touch-action: manipulation;
   }
-  body:has(.site-header .icon-nav) .camera-shortcut:not(.camera-shortcut-inline) {
-    bottom: calc(var(--mobile-nav-height) + var(--mobile-nav-offset) + .7rem);
+  body:has(.scanner-page, .adventure-map-page) .site-header nav.icon-nav {
+    position: static;
+    transform: none;
+    margin-inline: auto;
+    grid-column: 1 / -1;
   }
+  body:has(.scanner-page, .adventure-map-page) #root { padding-bottom: env(safe-area-inset-bottom, 0px); }
 }
 
 .character-editor {
@@ -120,6 +131,7 @@ body:has(.role-choice) {
 }
 .character-hat-options { display: grid; gap: .55rem; }
 .character-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .55rem; }
+.character-actions .button.primary { width: 100%; }
 .character-portrait {
   display: inline-block;
   vertical-align: middle;
@@ -476,6 +488,10 @@ body:has(.adventure-map-page) {
   border: 1px solid #93aaa1;
   border-radius: 2px;
   background: #fff;
+}
+
+.adventure-map-page .world-map-viewport[data-zoomed="false"] {
+  cursor: default;
 }
 
 .adventure-map-page .map-pan-plane .world-map {
@@ -912,6 +928,36 @@ main.narrow:has(.danger-button) .danger-button {
   border: 4px solid #fffbed;
   border-radius: 4px;
   background: #172d38;
+}
+
+.scanner-page .scanner-error {
+  display: grid;
+  place-items: center;
+  aspect-ratio: auto;
+  min-height: 8rem;
+}
+
+.scanner-page .scanner video[hidden] { display: none; }
+
+.scanner-status {
+  position: absolute;
+  inset: auto .5rem .5rem;
+  margin: 0;
+  padding: .55rem .75rem;
+  border-radius: .35rem;
+  color: #fff;
+  background: #172d38;
+  text-align: center;
+}
+
+.scanner-error .scanner-status {
+  position: static;
+  max-width: 28rem;
+}
+
+.adventure-map-page .camera-shortcut-inline {
+  align-items: flex-start;
+  margin: .5rem clamp(1rem, 3vw, 2rem) .75rem;
 }
 
 .scanner-page .scan-guide {

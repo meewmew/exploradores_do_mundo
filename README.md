@@ -4,7 +4,7 @@ Site educativo para explorar os seis continentes e seus países com mapas 3D, re
 
 ## Realidade aumentada
 
-Na ficha de um continente ou país, toque em **Ver em RA**, permita a câmera e aponte para o quadrado preto na folha do continente. Mantenha o marcador inteiro no enquadramento. O relevo 3D acompanha a folha.
+Na ficha de um continente, toque em **Ver com a câmera** e aponte para o quadrado preto na folha da turma. Mantenha o marcador inteiro no enquadramento. O relevo 3D acompanha a folha. Nas fichas de países que oferecem a câmera, o modelo aparece sobre a imagem da câmera.
 
 ## Folhas e QR codes
 

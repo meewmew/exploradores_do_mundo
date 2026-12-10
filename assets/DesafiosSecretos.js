@@ -1,4 +1,5 @@
 import {countries, extraRounds} from './secret-questions.js';
+import {flagClues, flagAnswer} from './flag-clues.js';
 
 const arts = {
   panda: '<path d="M43 43a19 19 0 1 1 25-22q19-5 37 3a19 19 0 1 1 25 21q13 9 15 24c2 21-21 32-58 32-38 0-58-13-57-34q1-13 13-24Z"/>',
@@ -93,6 +94,9 @@ function shuffled(items) {
   return result;
 }
 
+// These pairs are nearly indistinguishable in the flag artwork used here.
+const similarFlags = { IDN: "MCO", MCO: "IDN", TCD: "ROU", ROU: "TCD" };
+
 function newRound() {
   const bank = key === "bandeiras" ? countries : [
     ...challenge.rounds,
@@ -111,9 +115,9 @@ function newRound() {
   rounds = selected.map(item => {
     if (key !== "bandeiras") return item;
     const [id, name, continent] = item;
-    const others = shuffled(countries.filter(country => country !== item)).slice(0, 2);
+    const others = shuffled(countries.filter(([otherId]) => otherId !== id && otherId !== similarFlags[id])).slice(0, 2);
     return ["De qual país é esta bandeira?", [name, ...others.map(country => country[1])],
-      0, name + " fica em " + continent + ".", id, "Bandeira para identificar", id];
+      0, flagAnswer(id, name, continent), id, flagClues[id], id];
   });
 }
 
@@ -153,6 +157,9 @@ function present() {
   optionsNode.replaceChildren();
   next.hidden = true;
   showPicture(picture, alt);
+  const clue = $("round-clue");
+  clue.hidden = key !== "bandeiras";
+  clue.textContent = key === "bandeiras" ? "Pista: " + alt : "";
   for (const [i, label] of shuffled([...options.entries()])) {
     const button = document.createElement("button");
     button.type = "button";
@@ -161,7 +168,9 @@ function present() {
       if (i !== answer) {
         button.disabled = true;
         feedback.dataset.result = "retry";
-        feedback.textContent = "Quase! Observe a pista e tente outra opção.";
+        feedback.textContent = key === "bandeiras"
+          ? "Quase! Compare as cores e os desenhos com a pista e tente outra opção."
+          : "Quase! Observe a pista e tente outra opção.";
         optionsNode.querySelector("button:not(:disabled)")?.focus();
         return;
       }

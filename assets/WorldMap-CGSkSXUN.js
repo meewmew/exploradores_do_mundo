@@ -2,9 +2,8 @@ import{r as m,j as e,c as w,e as j,I as k}from"./index-zxHCLM7o.js";const A=JSON
   const zoom = b(scale, 1, 5);
   const mapWidth = Math.min(viewport.width, viewport.height * 1000 / 510);
   const mapHeight = mapWidth * 510 / 1000;
-  // Leave room for one-finger movement even when the whole map is in view.
-  const maxX = Math.max(viewport.width / 4, (mapWidth * zoom - viewport.width) / 2);
-  const maxY = Math.max(viewport.height / 4, (mapHeight * zoom - viewport.height) / 2);
+  const maxX = Math.max(0, (mapWidth * zoom - viewport.width) / 2);
+  const maxY = Math.max(0, (mapHeight * zoom - viewport.height) / 2);
   return { scale: zoom, x: b(x, -maxX, maxX), y: b(top, -maxY, maxY) };
 }
 function g(r,o,M,Z={x:0,y:0}){const a=b(o,1,5)/r.scale;return y({scale:r.scale*a,x:Z.x-(Z.x-r.x)*a,y:Z.y-(Z.y-r.y)*a},M)}function I(r,o,M,Z){if(!M.length||o.length!==M.length||M.length>2)return r;const a=M.map(u=>o.find(n=>n.id===u.id));if(a.some(u=>!u))return r;if(M.length===1)return y({...r,x:r.x+M[0].x-a[0].x,y:r.y+M[0].y-a[0].y},Z);const l=a[0],s=a[1],d=Math.hypot(l.x-s.x,l.y-s.y);if(d<1)return r;const h={x:(l.x+s.x)/2,y:(l.y+s.y)/2},c=g(r,r.scale*Math.hypot(M[0].x-M[1].x,M[0].y-M[1].y)/d,Z,h);return y({...c,x:c.x+(M[0].x+M[1].x)/2-h.x,y:c.y+(M[0].y+M[1].y)/2-h.y},Z)}function C({ children }) {
@@ -117,8 +116,8 @@ function g(r,o,M,Z={x:0,y:0}){const a=b(o,1,5)/r.scale;return y({scale:r.scale*a
       e.jsx("button",{className:"button secondary",onClick:()=>zoom(1.3),disabled:saved.scale>=4.999,"aria-label":"Ampliar mapa",children:"＋"}),
       e.jsx("button",{className:"button secondary map-fit",onClick:reset,children:"Ver tudo"}),
     ]}),
-    e.jsx("div", {className:"world-map-viewport",ref:viewport,tabIndex:0,role:"group",
-      "aria-label":"Mapa com zoom. Arraste para mover ou use as setas. Use mais e menos para ampliar.",
+    e.jsx("div", {className:"world-map-viewport",ref:viewport,tabIndex:0,role:"group","data-zoomed":saved.scale>1,
+      "aria-label":"Mapa com zoom. Use mais e menos para ajustar o zoom. Com o mapa ampliado, arraste ou use as setas para mover.",
       onPointerDown:start,onPointerMove:move,onPointerUp:finish,onPointerCancel:finish,
       onLostPointerCapture:event=>{
         if (event.target === event.currentTarget) finish(event);
@@ -132,7 +131,7 @@ function g(r,o,M,Z={x:0,y:0}){const a=b(o,1,5)/r.scale;return y({scale:r.scale*a
       onKeyDown:keyboard,
       children:e.jsx("div",{className:"map-pan-plane",ref:plane,children}),
     }),
-    e.jsx("p",{className:"map-pan-hint",children:"Arraste para mover. Use dois dedos ou os botões para ampliar."}),
+    e.jsx("p",{className:"map-pan-hint",children:"Use dois dedos ou os botões para ampliar. Depois, arraste para mover."}),
   ]});
 }
 import { continentColors, oceanColors } from "./world-colors.js";
