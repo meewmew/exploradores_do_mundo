@@ -101,7 +101,7 @@ export default function CoverSketches() {
         style: { "--sketch-shift": shift + "px", "--sketch-tilt": tilt + "deg" },
         children: drawing,
       };
-      return jsx.jsx("a", { ...position, href: link[0], "data-page-flight": true, "aria-label": link[1], title: link[1] }, link[0]);
+      return jsx.jsx("a", { ...position, href: link[0], "aria-label": link[1], title: link[1] }, link[0]);
     }),
   });
 }

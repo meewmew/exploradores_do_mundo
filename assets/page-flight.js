@@ -61,17 +61,3 @@ export function flyBetweenPages(navigate) {
     }
   });
 }
-
-document.addEventListener("click", event => {
-  if (event.defaultPrevented || !event.detail || event.button !== 0 || event.metaKey ||
-      event.ctrlKey || event.shiftKey || event.altKey || !(event.target instanceof Element)) return;
-  const link = event.target.closest("a[data-page-flight][href]");
-  if (!link || (link.target && link.target !== "_self") || link.hasAttribute("download")) return;
-  const destination = new URL(link.href, location.href);
-  if (destination.origin !== location.origin ||
-      (destination.pathname === location.pathname && destination.search === location.search) ||
-      !/(?:\/|\.html)$/.test(destination.pathname)) return;
-  event.preventDefault();
-  flyBetweenPages(() => location.assign(destination.href));
-});
-
