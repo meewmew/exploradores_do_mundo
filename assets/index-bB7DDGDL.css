@@ -57,8 +57,8 @@
 }
 
 .exploration-board .map-region:not(.selected) > path:not(:focus-visible) {
-  stroke: #f3fafc;
-  stroke-width: 1.5px;
+  stroke: #4c6373;
+  stroke-width: 1px;
   stroke-linejoin: round;
 }
 

@@ -12,7 +12,7 @@ O QR abre a ficha do continente. Para ver o relevo em RA, use o marcador preto i
 
 ## Atividades
 
-O 3º ano tem uma pergunta por continente. As perguntas apresentam situações de leitura, e as respostas podem ser encontradas na ficha do continente. O perfil Geral também abre essas atividades.
+Cada continente tem oito perguntas de múltipla escolha. Cada rodada sorteia três perguntas diferentes e é concluída após os três acertos.
 
 ## Publicação
 

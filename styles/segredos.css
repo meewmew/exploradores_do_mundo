@@ -1,0 +1,73 @@
+@font-face { font-family: Fredoka; src: url('../fonts/Fredoka.ttf'); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: Nunito; src: url('../fonts/Nunito.ttf'); font-weight: 200 1000; font-display: swap; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: clamp(.7rem, 4vw, 2rem);
+  background: #e5e1d4;
+  color: #233e60;
+  font: 600 1rem/1.5 Nunito, system-ui, sans-serif;
+}
+.secret-sheet {
+  --accent: #365d73;
+  --wash: #e5eff0;
+  max-width: 45rem;
+  margin: auto;
+  padding: clamp(1.1rem, 5vw, 2.75rem);
+  background: repeating-linear-gradient(transparent 0 26px, #839aaf25 26px 27px) #fffbed;
+  border: 1px solid #c7c0ad;
+  border-radius: 5px 14px 9px 5px;
+  box-shadow: 3px 4px #c7c0ad;
+}
+.trees .secret-sheet { --accent: #3e6550; --wash: #e6efdf; }
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #233e60;
+  font-weight: 800;
+}
+:focus-visible { outline: 3px solid #315b78; outline-offset: 3px; }
+h1, h2 { color: var(--accent); font-family: Fredoka, system-ui, sans-serif; font-weight: 600; }
+h1 { font-size: clamp(2rem, 7vw, 3.05rem); line-height: 1.06; margin: .55rem 0 .65rem; text-wrap: balance; }
+h2 { margin: 1rem 0 .5rem; line-height: 1.16; }
+.lead { max-width: 49ch; margin: 0 0 1.25rem; }
+.observation { padding: .75rem 1rem; border-inline-start: 4px solid var(--accent); background: var(--wash); }
+.observation strong { display: block; }
+.peaks { margin: 1.15rem 0; padding-left: 1.75rem; }
+.peaks li { padding: .52rem .55rem; background: #fffdf4; border-bottom: 1px dashed #b9b29c; }
+.peaks li::marker { color: #49667b; font-weight: 800; }
+.peaks li strong { float: right; margin-left: .4rem; font-variant-numeric: tabular-nums; }
+.peaks li::after { content: ""; display: block; clear: both; }
+.tree-group ul { list-style: none; padding: 0; display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); }
+.tree-group li { background: #fffdf4; border: 1px solid #c2cdbd; border-radius: .65rem; padding: .75rem; }
+.tree-group strong, .tree-group i { display: block; }
+.tree-group strong { color: var(--accent); font-size: 1.08rem; }
+.tree-group i { font-size: .88rem; overflow-wrap: anywhere; }
+.tree-group p { margin: .35rem 0 0; }
+.source { font-size: .88rem; }
+.source a { color: #315b78; }
+
+#secret-round { background: #fffdf3; border: 1px solid #c7c0ad; border-radius: .7rem; padding: clamp(.75rem, 4vw, 1.35rem); }
+#round-progress { color: #536657; font-size: .9rem; font-weight: 800; margin: 0; }
+#round-title { margin-top: .35rem; }
+#round-art { display: grid; place-items: center; margin: .7rem 0; background: #eaf1e3; border-radius: .5rem; }
+#round-art:empty, #round-feedback:empty, #round-map:empty { display: none; }
+#round-art.night { background: #24405b; }
+#round-art svg, #round-art img { display: block; width: min(100%, 11rem); max-height: 8rem; margin: .55rem; }
+#round-options { display: grid; gap: .45rem; }
+#secret-round button { min-height: 44px; border-radius: .45rem; border: 1px solid #315b78; padding: .5rem .75rem; background: #f6eac3; color: #233e60; font: 800 1rem/1.3 Nunito, sans-serif; text-align: left; cursor: pointer; }
+#round-options button:disabled { opacity: .64; }
+#round-options button[data-correct] { background: #d6eccd; opacity: 1; }
+#round-feedback { margin: .7rem 0; padding: .55rem .7rem; border-inline-start: 3px solid #a8783c; background: #fbefdc; }
+#round-feedback[data-result="correct"] { border-color: #5d825c; background: #eaf1e3; }
+#round-map img { display: block; width: min(100%, 18rem); margin: .5rem 0; }
+#round-next { margin-top: .35rem; }
+
+.tree-count { padding: .8rem 1rem; border-inline-start: 4px solid var(--accent); background: var(--wash); }
+.tree-count h2 { margin-top: 0; }
+.tree-count p { margin: .35rem 0; }
+.tree-count-number { display: block; color: var(--accent); font: 600 clamp(2rem, 7vw, 2.7rem)/1.1 Fredoka, system-ui, sans-serif; }
+.tree-status { display: inline-block; margin-bottom: .35rem; padding: .16rem .45rem; border-radius: .3rem; background: #f5e6c6; color: #604522; font-size: .82rem; font-weight: 800; }
+.tree-status-extinct { background: #f1dfd9; color: #673e39; }
+.tree-stories a { display: inline-block; margin-top: .35rem; color: #315b78; }

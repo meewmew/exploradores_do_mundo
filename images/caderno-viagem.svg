@@ -1,0 +1,87 @@
+<svg id="sem-aviao" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 310" fill="none" stroke="#233e60" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<style>
+ .earth-lids{opacity:0}
+svg:target .flight{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .flight{animation:flight 9s linear infinite}
+ .map{transform-origin:270px 215px;animation:turn 9s ease-in-out infinite}
+ .eyes{animation:look 9s ease-in-out infinite}
+ .earth-open{transform-box:fill-box;transform-origin:center;animation:earth-blink 6.7s ease-in-out infinite}
+ .earth-lids{animation:earth-lids 6.7s ease-in-out infinite}
+}
+@keyframes flight{
+ 0%,11%{transform:translate(-10px,50px) rotate(-17deg)}
+ 16%{transform:translate(91px,26px) rotate(-11deg)}
+ 21%{transform:translate(175px,15px) rotate(-4deg)}
+ 26%{transform:translate(247px,13px) rotate(1deg)}
+ 31%{transform:translate(316px,18px) rotate(7deg)}
+ 37%{transform:translate(408px,36px) rotate(12deg)}
+ 45%,100%{transform:translate(570px,66px) rotate(9deg)}
+}
+@keyframes turn{0%,57%,100%{transform:rotate(180deg)} 67%,89%{transform:rotate(0deg)}}
+@keyframes look{
+ 0%,100%{transform:translate(0,2px)}
+ 16%{transform:translate(-4px,-4px)}
+ 43%{transform:translate(5px,-4px)}
+ 57%,88%{transform:translate(2px,3px)}
+}
+@keyframes earth-blink{
+ 0%,64%,71%,100%{transform:scaleY(1);opacity:1}
+ 67%,68%{transform:scaleY(.08);opacity:0}
+}
+@keyframes earth-lids{
+ 0%,64%,71%,100%{opacity:0}
+ 67%,68%{opacity:1}
+}
+</style>
+<defs>
+ <pattern id="sea" width="9" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(17)"><rect width="9" height="10" fill="#badce0" stroke="none"/><path d="M1 0v8m5-3v5" stroke="#548daf" opacity=".45" stroke-width="1"/></pattern>
+ <pattern id="grass" width="8" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><rect width="8" height="11" fill="#9cc47d" stroke="none"/><path d="M2 1v9m4-7v5" stroke="#438058" stroke-width="1.6"/></pattern>
+ <path id="earth" d="M161 157c-3-51 33-93 86-98 55-6 105 29 111 84 8 57-34 102-89 108-57 5-105-36-108-94Z"/>
+ <clipPath id="rim"><use href="#earth"/></clipPath>
+</defs>
+
+<!-- Loose graphite marks beneath the boots. -->
+<path d="m174 288 75-2m-54 5 39-1m47-2 57-3m-44 6 25-2" stroke="#92897b" opacity=".52" stroke-width="2"/>
+<path d="m227 235-8 35m68-35 8 33" stroke-width="7"/>
+<g fill="#d38d50"><path d="m210 262 19 4-4 18-39 1c-8-10 4-16 21-15Z"/><path d="m285 265 17-4 4 7c17-1 28 4 27 13l-43 3Z"/></g>
+<path d="m187 280 37-1m66 1 39-3m-121-6 6 3m-2-7 6 3m82 0 5-3m-1 7 5-3" stroke-width="2"/>
+<use href="#earth" fill="url(#sea)"/>
+<g clip-path="url(#rim)" fill="url(#grass)" stroke="#557c59" stroke-width="1.5">
+<path d="m155 116 26-13 8-15 22 1 13-18 34-2 2 12-13 11 4 10-19 8-9 16-16 2-10 14 6 14-9 7-15-17-17-4Z"/>
+<path d="m189 153 21 4 12 14 17 5-1 13-11 15-7 22-10 10-3-16 4-18-11-13-4-21Z"/>
+<path d="m282 58 13 20-7 13 10 9 14-2 7 12 19 2 18 15 13-38Z"/>
+<path d="m307 133 16-7 15 13 19 3-3 18-16 15-7 15-11 3-4-19-14-8Z"/>
+</g>
+<use href="#earth" stroke-width="3.7"/>
+<!-- Slouchy sun hat with a stitched brim. -->
+<path d="M170 88q12-48 38-46l19 2 12-8q23-6 37 24c17-5 28-2 31 4-5 11-37 12-73 22-41 12-75 26-88 21-6-6 3-12 24-19Z" fill="#efbe64"/>
+<path d="M173 82q47-20 98-27l5 7q-62 12-106 29Z" fill="#ac7548" stroke-width="2"/>
+<path d="m155 103 19-9m7-3 24-9m34-33q11-8 18 1" stroke="#916645" stroke-width="1.6"/>
+<g class="earth-open"><g fill="#fff9e7"><ellipse cx="238" cy="131" rx="12" ry="17"/><ellipse cx="271" cy="129" rx="12" ry="17"/></g>
+<g class="eyes" fill="#233e60" stroke="none"><ellipse cx="240" cy="132" rx="5" ry="8"/><ellipse cx="273" cy="130" rx="5" ry="8"/></g></g><path class="earth-lids" d="M229 132q9-7 18 0m15-2q9-7 18 0" fill="none" stroke-width="3.2"/>
+<path d="M246 156q13 14 25-2" stroke-width="3.6"/>
+<path d="m218 148 6-3m-2 7 7-4m52-2 6-3m-2 7 6-4" stroke="#c47b67" stroke-width="2"/>
+<path d="M163 168q-35 36 37 46m153-56q30 36-11 52" stroke-width="5"/>
+<!-- O papel dobrado mostra uma ilha e a trilha até o tesouro. -->
+<g class="map">
+ <defs><clipPath id="map-paper"><path d="m195 185 48-8 50 11 48-9 4 65-49 9-52-12-47 9Z"/></clipPath></defs>
+ <g clip-path="url(#map-paper)">
+  <path d="M190 173h163v85H190Z" fill="#f9e9ba" stroke="none"/>
+  <path d="M207 219c5-6 14 0 20-6 4-4 3-11 9-14 6-3 15 3 21 1 8-3 9-12 19-10 7 1 9 8 17 7 7-1 14 0 19 6 5 6-1 11 4 16 3 4 7 8 3 12-5 5-14 1-20 5-7 5-15 1-21 3-8 3-13-1-18-4-8-5-14 2-23-1-7-2-11-6-17-4-7 1-17-4-13-11Z" fill="url(#grass)" stroke="#56815e" stroke-width="1.7"/>
+  <path d="m243 177 50 11 3 65-52-12Z" fill="#544931" opacity=".12" stroke="none"/>
+  <path d="m243 178 1 63m49-53 3 64" stroke="#a49067" stroke-width="1.25" opacity=".75"/>
+  <path d="M218 223c5 5 14 2 18-2s9-9 15-6 4 11 13 10 13-10 21-9l12-2" fill="none" stroke="#6f4936" stroke-width="2.3" stroke-dasharray="2 4"/>
+  <path d="m291 210 12 12m-1-13-12 13" stroke="#a83231" stroke-width="3.2"/>
+  <path d="m254 207 6-9 6 9m2 0 6-8 6 8" fill="none" stroke="#45664c" stroke-width="1.7"/>
+  <path d="M204 201q4-3 8 0m-4 4q4-3 8 0m108 30q4-2 8 0m-2-6q4-2 8 0" fill="none" stroke="#6b9aa3" stroke-width="1.5"/>
+  <path d="m325 203 3-9 3 9-3-2Z" fill="#365d77" stroke-width="1.2"/>
+ </g>
+ <path d="m195 185 48-8 50 11 48-9 4 65-49 9-52-12-47 9Z" fill="none" stroke-width="2.5"/>
+</g>
+<g fill="#f1c89b"><path d="M196 202q-11-5-12 4-2 10 9 13 8 2 9-3l-5-3q6 0 5-4l-6-3q5 1 4-2Z"/><path d="M343 198q12-4 12 5 0 9-11 14-6 1-7-3l6-4q-6 2-6-2l6-5q-7 3-6-1Z"/></g>
+<g transform="translate(420 24)" class="flight">
+ <path d="m-39-12 39 12-36 10 9-11Z" fill="#df5548" stroke-width="2.4"/>
+ <path d="m-36 10 9-11L0 0l-31 5Z" fill="#f28a70" stroke-width="1.5"/>
+</g>
+</svg>

@@ -1,0 +1,29 @@
+#terrestres { --accent: #3e6550; --wash: #e6efdf; }
+#oceanos { --accent: #315f76; --wash: #e2eef2; }
+#aves { --accent: #654d77; --wash: #efe7f2; }
+
+.fauna-numbers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+  gap: .55rem;
+  margin-block: 1rem 1.35rem;
+}
+
+.fauna-numbers p {
+  margin: 0;
+  padding: .65rem .75rem;
+  border-inline-start: 3px solid var(--accent);
+  background: var(--wash);
+  line-height: 1.4;
+}
+
+.fauna-numbers strong {
+  display: block;
+  margin-bottom: .2rem;
+  color: var(--accent);
+  font: 600 clamp(1.45rem, 4vw, 1.9rem)/1.1 Fredoka, system-ui, sans-serif;
+}
+
+.fauna-topic a { color: var(--accent); overflow-wrap: anywhere; }
+.fauna-numbers a, .tree-group li a { display: block; margin-top: .4rem; font-size: .85rem; }
+.fauna-topic .observation { margin-bottom: 0; }

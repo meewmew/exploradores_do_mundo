@@ -1,0 +1,390 @@
+html[data-explorer-theme] .role-choice .role-button.primary[data-explorer-role="exploradora"] {
+  background: #8eb7ff;
+  border-color: #37345e;
+  box-shadow: inset 0 0 0 3px #8eb7ff, inset 0 0 0 4px #e7d6ff, 2px 4px #37345e;
+  color: #292849;
+}
+
+html[data-explorer-theme="exploradora"] .role-choice .role-button.resume-role {
+  background: #b69aef;
+  border-color: #62419b;
+  box-shadow: inset 0 0 0 3px #b69aef, inset 0 0 0 4px #e7d6ff, 2px 4px #62419b;
+  color: #2d1c4c;
+}
+
+html[data-explorer-theme="exploradora"] {
+  --aurora-blue: #8eb7ff;
+  --aurora-edge: #70668f;
+  --rose: #ffe3e8;
+  --rose-ink: #37345e;
+  --explorer-text-accent: #4c4076;
+  --lilac-ink: #37345e;
+  --lilac-paper: #e7d6ff;
+  --notebook-paper: #efe4ff;
+  --notebook-edge: #a7acd6;
+  --notebook-stack: #c6cfff;
+  --notebook-rule: #747bb535;
+  --notebook-margin: #ec9ebd85;
+
+  --canvas: #e9e2d7;
+  --surface: #fffafd;
+  --surface-warm: #fff9eb;
+  --ink: #412d49;
+  --ink-muted: #634d6b;
+  --accent-ink: #553668;
+  --focus: #7c477f;
+  --tint: #ebd6ef;
+  --tint-soft: #f2e3f4;
+  --tint-strong: #dac0e3;
+  --warm: #f7d6e6;
+  --warm-soft: #fcebf3;
+  --action: #f7d6e6;
+  --action-edge: #985477;
+  --border: #c9bda8;
+  --border-strong: #b987af;
+  --border-control: #966c95;
+}
+
+[data-explorer-theme="exploradora"] body { background-color: var(--canvas); }
+[data-explorer-theme="exploradora"] .role-choice {
+  background-color: var(--notebook-paper);
+  background-image:
+    linear-gradient(to right, transparent 6%, var(--notebook-margin) 6%, var(--notebook-margin) calc(6% + 1px), transparent calc(6% + 1px)),
+    repeating-linear-gradient(transparent 0 24px, var(--notebook-rule) 24px 25px);
+  border-color: var(--notebook-edge);
+  box-shadow: 2px 3px var(--notebook-stack), 3px 4px var(--notebook-edge),
+    5px 6px var(--notebook-stack), 6px 7px var(--notebook-edge);
+}
+[data-explorer-theme="exploradora"] .role-choice .role-prompt { background: var(--rose); color: var(--rose-ink); }
+[data-explorer-theme="exploradora"] :is(
+  .adventure-map-page, main.narrow, main.activity-page, main.completion, .instructions-dialog,
+  .fact-card, .collection-page .continent-card, .page-heading, .country-filters
+) {
+  --paper: var(--notebook-paper);
+  --paper-edge: var(--notebook-edge);
+  --paper-layer: var(--notebook-stack);
+  --paper-ink: var(--ink);
+  --paper-rule: var(--notebook-rule);
+  --paper-margin: var(--notebook-margin);
+}
+[data-explorer-theme="exploradora"] :is(.exploration-board, .secret-sheet) {
+  background-image: linear-gradient(to right, transparent 10px, var(--notebook-margin) 10px 11px, transparent 11px),
+    repeating-linear-gradient(transparent 0 24px, var(--notebook-rule) 24px 25px);
+}
+[data-explorer-theme="exploradora"] :is(.instruction-step, .exercise, .field-guide, .camera-picker) {
+  background-color: #fdfaff;
+  border-color: var(--notebook-edge);
+  color: var(--ink);
+}
+[data-explorer-theme="exploradora"] :is(.discovery-state, .camera-trigger, .back-button) {
+  background-color: var(--rose);
+  color: var(--rose-ink);
+  border-color: #70668f;
+}
+[data-explorer-theme="exploradora"] .back-button { box-shadow: 0 2px #70668f; }
+[data-explorer-theme="exploradora"] .site-header .brand-icon {
+  background: var(--rose);
+  border-color: #70668f;
+  color: var(--rose-ink);
+}
+[data-explorer-theme="exploradora"] .site-header .brand-icon svg circle {
+  fill: #ffe3e8;
+}
+[data-explorer-theme="exploradora"] .site-header .brand-icon svg path {
+  fill: #8eb7ff;
+}
+[data-explorer-theme="exploradora"] .site-header nav a[aria-current="page"] {
+  border-color: var(--lilac-ink);
+  background: var(--notebook-stack);
+  color: #292849;
+}
+[data-explorer-theme="exploradora"] .map-view-tabs button[aria-selected="true"],
+[data-explorer-theme="exploradora"] .adventure-map-page .map-places button[aria-pressed="true"] {
+  border-color: var(--rose-ink);
+  background: var(--rose);
+  color: var(--rose-ink);
+}
+[data-explorer-theme="exploradora"] .adventure-map-page .adventure-progress progress::-webkit-progress-value {
+  background: #8eb7ff;
+}
+[data-explorer-theme="exploradora"] .adventure-map-page .adventure-progress progress::-moz-progress-bar {
+  background: #8eb7ff;
+}
+
+[data-explorer-theme="exploradora"] :is(
+  main.narrow, .activity-page, .completion, .instructions-dialog, .fact-card, .continent-page,
+  .adventure-map-page, .ar-page, .scanner-page
+) .button.primary:not(:disabled) {
+  border-color: #37345e;
+  background: #8eb7ff;
+  box-shadow: 2px 3px #37345e;
+  color: #292849;
+}
+[data-explorer-theme="exploradora"] #content :is(.locked-page, .continent-page, .countries-page, .organizer-page) .button.primary:not(:disabled) {
+  background: var(--aurora-blue);
+  border-color: var(--rose-ink);
+  box-shadow: 2px 3px var(--rose-ink);
+  color: #292849;
+}
+[data-explorer-theme="exploradora"] #content > main:is(.locked-page, .continent-page, .countries-page, .settings-page, .organizer-page) :is(h1, h2) {
+  color: var(--explorer-text-accent);
+}
+[data-explorer-theme="exploradora"] :is(.settings-page, .organizer-page) .field :is(select, input) {
+  border-color: var(--aurora-edge);
+}
+[data-explorer-theme="exploradora"] .settings-page > .back-link:not(.back-button),
+[data-explorer-theme="exploradora"] .settings-page > details > summary {
+  color: var(--explorer-text-accent);
+}
+[data-explorer-theme="exploradora"] :is(
+  main.narrow, .activity-page, .completion, .instructions-dialog, .fact-card, .continent-page,
+  .adventure-map-page, .ar-page, .scanner-page
+) .button.secondary:not(:disabled, .back-button) {
+  border-color: var(--aurora-edge);
+  background: var(--rose);
+  box-shadow: 2px 3px var(--aurora-edge);
+  color: var(--rose-ink);
+}
+[data-explorer-theme="exploradora"] .secret-sheet {
+  --accent: var(--lilac-ink);
+  --wash: var(--lilac-paper);
+  background-color: var(--notebook-paper);
+  border-color: var(--notebook-edge);
+  box-shadow: 2px 3px var(--notebook-stack), 3px 4px var(--notebook-edge);
+}
+[data-explorer-theme="exploradora"] #secret-round {
+  background: #fdfaff;
+  border-color: var(--notebook-edge);
+}
+[data-explorer-theme="exploradora"] #secret-round button:not([data-correct]) {
+  background-color: var(--rose);
+  border-color: var(--border-control);
+  color: var(--rose-ink);
+}
+
+html[data-explorer-theme="exploradora"],
+html[data-explorer-theme="exploradora"] body {
+  background: linear-gradient(145deg, #ffe3e8, #e7d6ff 45%, #c6cfff);
+  background-attachment: fixed;
+}
+
+[data-explorer-theme="exploradora"] {
+  --caderno-papel: var(--notebook-paper);
+  --caderno-borda: var(--notebook-edge);
+  --caderno-pauta: repeating-linear-gradient(transparent 0 24px, var(--notebook-rule) 24px 25px);
+  --caderno-folha: linear-gradient(90deg, transparent 12px, var(--notebook-margin) 12px 13px, transparent 13px), var(--caderno-pauta);
+  --caderno-sombra: 2px 3px var(--notebook-stack), 3px 4px var(--notebook-edge);
+}
+
+[data-explorer-theme="exploradora"] .role-choice,
+[data-explorer-theme="exploradora"] .adventure-map-page .exploration-board {
+  background-color: var(--notebook-paper);
+}
+
+[data-explorer-theme="exploradora"] .site-header :is(.header-help, .icon-nav),
+[data-explorer-theme="exploradora"] :is(.instructions-dialog-heading, .instructions-dialog-footer, .camera-picker, .login-form) {
+  background-color: var(--lilac-paper);
+  border-color: var(--notebook-edge);
+}
+
+[data-explorer-theme="exploradora"] #content > main:not(.role-choice) :is(h1,h2):not(.model-panel *) {
+  color: var(--explorer-text-accent);
+}
+
+[data-explorer-theme="exploradora"] #content .explore-layout > .fact-card,
+[data-explorer-theme="exploradora"] :is(.activity-page, .instructions-dialog) :is(.exercise, .instruction-step),
+[data-explorer-theme="exploradora"] .adventure-map-page .continent-grid .continent-card {
+  background: var(--notebook-paper);
+  border-color: var(--notebook-edge);
+}
+
+[data-explorer-theme="exploradora"] .adventure-map-page .continent-grid .continent-card {
+  background-color: var(--lilac-paper) !important;
+}
+
+[data-explorer-theme="exploradora"] :is(.field-guide, .answer-options, .camera-picker-options) button:not(:disabled) {
+  background-color: var(--rose);
+  border-color: var(--aurora-edge);
+  color: var(--rose-ink);
+}
+[data-explorer-theme="exploradora"] .field-guide button[aria-pressed="true"],
+[data-explorer-theme="exploradora"] .field-guide .expedition-start {
+  background-color: var(--aurora-blue);
+}
+[data-explorer-theme="exploradora"] .field-guide.expedition { background: var(--notebook-stack); }
+[data-explorer-theme="exploradora"] .expedition-result { background: var(--notebook-paper); border-left-color: var(--aurora-blue); }
+
+.character-editor-exploradora {
+  --character-selection: #ffe3e8;
+  --character-accent: #4c4076;
+  background: #efe4ff;
+}
+.character-editor-exploradora :is(.character-preview, .character-editor-heading) { background-color: inherit; }
+#content .character-editor-exploradora .character-actions .button.primary {
+  background: #8eb7ff;
+  border-color: #70668f;
+  box-shadow: 0 3px #70668f;
+  color: #292849;
+}
+#content .character-editor-exploradora .character-actions .button.secondary {
+  background: #ffe3e8;
+  border-color: #70668f;
+  color: #37345e;
+}
+
+html[data-explorer-theme="exploradora"] .cover-transition-wave::before { background: #ffe3e8; }
+html[data-explorer-theme="exploradora"] .cover-transition-wave::after {
+  background: linear-gradient(150deg, #ffe3e8, #e7d6ff 45%, #8eb7ff);
+}
+html[data-explorer-theme="explorador"],
+html[data-explorer-theme="explorador"] body {
+  background: radial-gradient(ellipse at bottom left, #e8fff1 0%, transparent 64%),
+    linear-gradient(35deg, #b8f2d6 4%, #3ed3a4 51%, #0e8f6e 79%, #07584c 100%) fixed;
+}
+
+html[data-explorer-theme="explorador"],
+.character-editor:not(.character-editor-exploradora) {
+  --explorer-ink: #104639;
+  --explorer-primary: #08654f;
+  --explorer-mint: #b8f2d6;
+  --explorer-paper: #e8fff1;
+  --explorer-panel: #f2fff7;
+  --explorer-edge: #548e7a;
+  --explorer-text-accent: var(--explorer-ink);
+  --caderno-papel: var(--explorer-paper);
+  --caderno-tinta: var(--explorer-ink);
+  --caderno-borda: var(--explorer-edge);
+  --caderno-pauta: repeating-linear-gradient(transparent 0 24px, #0e8f6e29 24px 25px);
+  --caderno-folha: linear-gradient(90deg, transparent 12px, #0e8f6e65 12px 13px, transparent 13px), var(--caderno-pauta);
+  --caderno-sombra: 2px 3px var(--explorer-mint), 3px 4px var(--explorer-edge);
+}
+
+[data-explorer-theme="explorador"] :is(.role-choice, .exploration-board, .secret-sheet, .instructions-dialog),
+.character-editor:not(.character-editor-exploradora) {
+  background: var(--caderno-folha) var(--explorer-paper);
+  border-color: var(--explorer-edge);
+  box-shadow: var(--caderno-sombra);
+}
+
+[data-explorer-theme="explorador"] :is(.site-header .header-help, .site-header .icon-nav, .instructions-dialog-heading, .instructions-dialog-footer, .login-form) {
+  background-color: var(--explorer-mint);
+  border-color: var(--explorer-edge);
+  color: var(--explorer-ink);
+}
+
+[data-explorer-theme="explorador"] :is(.role-prompt, .brand-icon, .camera-trigger, .back-button) {
+  background-color: var(--explorer-mint);
+  border-color: var(--explorer-edge);
+  color: var(--explorer-ink);
+}
+
+[data-explorer-theme="explorador"] .site-header .brand-icon {
+  background: #d5f8e6;
+  border-color: #08654f;
+  color: #125443;
+}
+[data-explorer-theme="explorador"] .site-header .brand-icon svg circle { fill: #e8fff1; }
+[data-explorer-theme="explorador"] .site-header .brand-icon svg path { fill: #3ed3a4; }
+
+[data-explorer-theme="explorador"] #content .explore-layout > .fact-card,
+[data-explorer-theme="explorador"] :is(.exercise, .field-guide, .instruction-step, .organizer-panel, .camera-picker, .expedition-result, #secret-round),
+.character-editor:not(.character-editor-exploradora) .character-preview {
+  background: var(--explorer-panel);
+  border-color: var(--explorer-edge);
+}
+
+[data-explorer-theme="explorador"] .adventure-map-page .continent-grid .continent-card {
+  background-color: var(--explorer-panel) !important;
+  border-color: var(--explorer-edge);
+}
+
+[data-explorer-theme="explorador"] :is(.role-choice, #content) .button.primary:not(:disabled, .model-panel *, .character-editor *, [data-explorer-role="exploradora"]) {
+  background: var(--explorer-primary);
+  border-color: var(--explorer-ink);
+  box-shadow: 2px 3px var(--explorer-ink);
+  color: white;
+}
+
+[data-explorer-theme="explorador"] :is(.role-choice, #content) .button.secondary:not(:disabled, .model-panel *, .character-editor *),
+[data-explorer-theme="explorador"] :is(.field-guide, .answer-options) button:not(:disabled),
+[data-explorer-theme="explorador"] #secret-round button:not([data-correct]) {
+  background: var(--explorer-mint);
+  border-color: var(--explorer-edge);
+  color: var(--explorer-ink);
+}
+
+[data-explorer-theme="explorador"] :is(.field-guide button[aria-pressed="true"], .map-view-tabs button[aria-selected="true"], .site-header nav a[aria-current="page"]) {
+  background: var(--explorer-primary);
+  border-color: var(--explorer-ink);
+  color: white;
+}
+[data-explorer-theme="explorador"] .adventure-map-page .map-places button {
+  background: var(--explorer-panel);
+  border-color: var(--explorer-edge);
+  color: var(--explorer-ink);
+}
+[data-explorer-theme="explorador"] .adventure-map-page .map-places button[aria-pressed="true"] {
+  background: var(--explorer-primary);
+  border-color: var(--explorer-primary);
+  color: white;
+}
+[data-explorer-theme="explorador"] .adventure-map-page :is(.map-help, .map-invitation) {
+  color: var(--explorer-ink);
+}
+
+.character-editor:not(.character-editor-exploradora) {
+  --character-selection: var(--explorer-mint);
+  --character-accent: var(--explorer-primary);
+  color: var(--explorer-ink);
+}
+#content .character-editor:not(.character-editor-exploradora) .character-actions .button.primary {
+  background: var(--explorer-primary);
+  border-color: var(--explorer-ink);
+  box-shadow: 2px 3px var(--explorer-ink);
+  color: white;
+}
+#content .character-editor:not(.character-editor-exploradora) .character-actions .button.secondary {
+  background: var(--explorer-mint);
+  border-color: var(--explorer-edge);
+  color: var(--explorer-ink);
+}
+
+[data-explorer-theme="explorador"] .secret-sheet {
+  --accent: var(--explorer-ink);
+  --wash: var(--explorer-panel);
+}
+
+[data-explorer-theme="explorador"] .site-footer a { background: var(--explorer-paper); color: var(--explorer-ink); padding: .2rem .5rem; border-radius: .35rem; }
+[data-explorer-theme="explorador"] .role-choice .role-sun::after {
+  background-image: url('../images/lua-cheia-capa.svg?v=crateras');
+}
+
+html[data-explorer-theme="explorador"] .cover-transition-wave::before { background: #e8fff1; }
+html[data-explorer-theme="explorador"] .cover-transition-wave::after {
+  background: linear-gradient(150deg, #e8fff1, #b8f2d6 35%, #3ed3a4 66%, #0e8f6e);
+}
+
+[data-explorer-theme="explorador"] .globe-stage {
+  background: radial-gradient(ellipse at 50% 35%, #e8fff1, #b8f2d6);
+}
+
+[data-explorer-theme="exploradora"] .globe-stage {
+  background: radial-gradient(ellipse at 50% 35%, #ffe3e8, #e7d6ff 58%, #c6cfff);
+}
+
+html[data-explorer-theme="exploradora"] #content .instructions-dialog-footer .button.primary {
+  background: var(--aurora-blue);
+  border-color: var(--aurora-edge);
+  box-shadow: 2px 3px var(--aurora-edge);
+  color: var(--rose-ink);
+}
+html[data-explorer-theme="explorador"] #content .instructions-dialog-footer .button.primary {
+  background: var(--explorer-primary);
+  border-color: var(--explorer-ink);
+  box-shadow: 2px 3px var(--explorer-ink);
+  color: white;
+}
+
+dialog.instructions-dialog[open] {
+  background-image: none;
+}

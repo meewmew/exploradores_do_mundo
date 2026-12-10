@@ -1,0 +1,80 @@
+.page-flight {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+.cover-transition-wave {
+  position: fixed;
+  z-index: 4;
+  inset: 0 auto 0 0;
+  width: 123vw;
+  overflow: hidden;
+  pointer-events: none;
+  transform: translateX(-100%);
+  --wave-edge: polygon(0 0, 87% 0, 90% 9%, 96% 18%, 99% 27%, 100% 34%,
+    99% 42%, 96% 50%, 94% 59%, 94% 67%, 97% 78%, 98% 88%, 96% 95%, 92% 100%, 0 100%);
+}
+.cover-transition-wave::before,
+.cover-transition-wave::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: var(--wave-edge);
+}
+.cover-transition-wave::before {
+  background: #e4f8fb;
+}
+.cover-transition-wave::after {
+  transform: translateX(-.6rem);
+  background:
+    radial-gradient(ellipse at 78% 28%, #bcebf4, transparent 48%),
+    linear-gradient(155deg, #99deec, #67b9d5 75%);
+}
+
+html[data-explorer-theme="exploradora"] .cover-transition-wave::before {
+  background: #ffedf8;
+}
+html[data-explorer-theme="exploradora"] .cover-transition-wave::after {
+  background:
+    radial-gradient(ellipse at 78% 28%, #ffd9ee, transparent 54%),
+    linear-gradient(150deg, #f2a8cf, #da82bb 58%, #b589d1);
+}
+.flight-sparkle {
+  position: absolute;
+  z-index: 1;
+  top: var(--spark-y);
+  left: var(--spark-x);
+  width: var(--spark-size);
+  height: var(--spark-size);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  background: #fff9fd;
+  animation: flight-sparkle 550ms var(--spark-delay) ease-out both;
+}
+@keyframes flight-sparkle {
+  0% { opacity: 0; transform: scale(.55); }
+  45% { opacity: .9; transform: scale(1); }
+  100% { opacity: .45; transform: scale(.75); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flight-sparkle { animation: none; }
+}
+.cover-transition-plane {
+  position: fixed;
+  z-index: 5;
+  top: 45%;
+  left: 0;
+  width: clamp(3.25rem, 10vw, 6.5rem);
+  opacity: 0;
+  pointer-events: none;
+}
+

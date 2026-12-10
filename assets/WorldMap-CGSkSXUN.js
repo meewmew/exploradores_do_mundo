@@ -15,7 +15,6 @@ function g(r,o,M,Z={x:0,y:0}){const a=b(o,1,5)/r.scale;return y({scale:r.scale*a
   const gestureStart = m.useRef(null);
   const center = m.useRef(null);
   const size = m.useRef({ width: 0, height: 0 });
-  const initialized = m.useRef(false);
   const dragged = m.useRef(false);
   const pendingFrame = m.useRef(null);
   const [saved, setSaved] = m.useState({ scale: 1, x: 0, y: 0 });
@@ -42,9 +41,7 @@ function g(r,o,M,Z={x:0,y:0}){const a=b(o,1,5)/r.scale;return y({scale:r.scale*a
       size.current = { width: element.clientWidth, height: element.clientHeight };
       const { width, height } = size.current;
       if (!width || !height) return;
-      const next = initialized.current ? current.current : { scale: Math.max(1, height / (width * .51)), x: 0, y: 0 };
-      initialized.current = true;
-      save(y(next, size.current));
+      save(y(current.current, size.current));
     }
     const observer = new ResizeObserver(resize);
     observer.observe(element);
@@ -138,4 +135,58 @@ function g(r,o,M,Z={x:0,y:0}){const a=b(o,1,5)/r.scale;return y({scale:r.scale*a
     e.jsx("p",{className:"map-pan-hint",children:"Arraste para mover. Use dois dedos ou os botões para ampliar."}),
   ]});
 }
-const N={africa:"var(--yellow)",america:"var(--warm)",antartida:"var(--surface)",asia:"var(--success-tint)",europa:"var(--tint-strong)",oceania:"var(--action)"};function $({onSelect:r,selected:o,activity:M=!1,decorative:Z=!1,interactive:a=!1}){const{unlocked:l,completed:s,continents:d}=w(),h=j(s),c=m.useId(),u=e.jsxs("svg",{viewBox:"0 0 1000 510",className:"world-map",role:Z?void 0:"group","aria-label":Z?void 0:"Mapa dos seis continentes",children:[e.jsx("defs",{children:e.jsx("pattern",{id:c,width:"125",height:"127.5",patternUnits:"userSpaceOnUse",children:e.jsx("path",{d:"M125 0H0V127.5",fill:"none",stroke:"var(--map-grid)",strokeOpacity:".06"})})}),e.jsx("rect",{width:"1000",height:"510",fill:"var(--water)"}),e.jsx("rect",{width:"1000",height:"510",fill:`url(#${c})`}),A.map(n=>{const p=n.id,f=l.includes(p),L=d.some(t=>t.id===p),i=f?`descoberto${h.includes(p)?", atividade concluída":""}`:"bloqueado";return e.jsx("g",{className:`map-region ${o===p?"selected":""}`,children:e.jsx("path",{id:Z?void 0:p,d:n.d,fill:M||f?N[p]:"var(--map-locked)",stroke:"var(--surface)",strokeWidth:"2",role:Z?void 0:"button",tabIndex:Z?void 0:L?0:-1,"aria-disabled":Z?void 0:!L,"aria-label":Z?void 0:`${n.nome}${M?"":`, ${i}`}`,onClick:Z?void 0:()=>L&&r?.(p),onKeyDown:Z?void 0:t=>{L&&(t.key==="Enter"||t.key===" ")&&(t.preventDefault(),r?.(p))}})},p)})]});return e.jsxs("div",{className:`world-map-container${a?" interactive-world-map":""}`,children:[e.jsxs("div",{className:"world-wrap",children:[a?e.jsx(C,{children:u}):u,!M&&!Z&&e.jsx("div",{className:"map-places","aria-label":"Escolher continente no mapa",children:d.map(n=>e.jsxs("button",{"aria-pressed":o===n.id,onClick:()=>r?.(n.id),"aria-label":`${n.nome}, ${l.includes(n.id)?`descoberto${h.includes(n.id)?", atividade concluída":""}`:"ainda não descoberto"}`,children:[e.jsx("span",{"aria-hidden":"true",children:h.includes(n.id)?"★":l.includes(n.id)?"✓":e.jsx(k,{name:"lock"})}),n.nome]},n.id))})]}),!Z&&e.jsx("p",{className:"map-help",children:"Toque no mapa ou escolha pelo nome."})]})}export{$ as W};
+import { continentColors, oceanColors } from "./world-colors.js";
+// French Guiana, from the globe geography, fitted to the flat map coordinates.
+const frenchGuianaPath = "M352.54,238.01L352.68,237.96L352.75,237.96L352.89,237.70L353.10,237.53L353.49,236.63L353.65,236.26L353.70,235.62L353.62,235.10L353.67,234.97L353.99,234.34L354.15,234.00L354.15,233.70L354.17,233.49L354.15,233.37L354.07,233.34L353.94,233.08L353.86,232.83L353.65,232.61L353.49,232.37L353.23,231.81L353.28,231.52L353.12,231.29L353.12,231.14L353.07,230.81L352.99,230.48L352.99,230.27L353.04,229.91L352.99,229.53L352.94,229.32L352.91,229.01L352.91,228.73L352.99,228.57L352.97,228.37L353.31,227.74L353.54,227.38L353.75,227.14L353.94,226.95L354.20,225.99L354.38,225.66L354.57,225.61L355.59,226.39L356.07,226.46L357.07,226.89L357.41,227.45L358.22,228.35L358.64,228.63L358.67,228.87L358.56,229.25L358.85,228.92L359.27,229.44L359.38,229.70L359.54,230.17L359.48,230.48L359.43,230.63L359.40,230.74L359.54,230.58L359.61,230.44L359.64,230.13L359.72,229.73L359.88,229.73L359.98,229.96L360.22,230.98L360.30,231.19L360.32,231.52L360.32,231.66L360.32,231.80L360.04,232.04L359.93,232.26L359.88,232.47L359.75,232.63L359.61,232.82L359.56,232.97L359.46,233.08L359.43,233.28L359.12,233.98L358.98,234.29L358.83,234.64L358.56,234.95L358.48,235.17L358.48,235.42L358.38,235.71L358.33,235.95L358.22,236.09L357.96,236.87L357.96,237.13L357.88,237.30L357.70,237.67L357.59,237.89L357.12,238.24L357.04,238.43L356.88,238.53L356.78,238.55L356.59,238.46L356.30,238.45L356.20,238.46L356.12,238.36L356.04,238.13L355.91,237.98L355.83,238.03L355.65,238.19L355.46,238.29L355.30,238.26L354.86,238.08L354.78,237.93L354.70,237.96L354.62,238.07L354.31,238.36L353.94,238.65L353.83,238.76L353.73,238.71L353.57,238.64L353.39,238.64L353.02,238.45L352.81,238.31L352.73,238.13L352.54,238.01Z";
+const stampCenters = {
+  africa: [541, 250], america: [336, 290], antartida: [600, 466],
+  asia: [700, 112], europa: [515, 93], oceania: [814, 336],
+};
+const compass = new URL("../images/bussola-capa.svg", import.meta.url).href;
+function $({onSelect:r, selected:o, activity:M=false, decorative:Z=false, interactive:a=false}) {
+  const {unlocked:l, completed:s, continents:d} = w();
+  const h = j(s), c = m.useId();
+  const u = e.jsxs("svg", {
+    viewBox: "0 0 1000 510", className: "world-map", role: Z ? undefined : "group",
+    "aria-label": Z ? undefined : "Mapa dos seis continentes",
+    children: [
+      e.jsxs("defs", { children: [e.jsx("pattern", {id:c, width:125, height:127.5, patternUnits:"userSpaceOnUse",
+        children:e.jsx("path",{d:"M125 0H0V127.5",fill:"none",stroke:"var(--map-grid)",strokeOpacity:".06"}),
+      }), e.jsxs("radialGradient", { id: c + "-ocean", fx: "35%", fy: "30%", children: [
+        e.jsx("stop", { offset: "0%", stopColor: oceanColors[0] }),
+        e.jsx("stop", { offset: "100%", stopColor: oceanColors[1] }),
+      ] })] }),
+      e.jsx("rect",{width:1000,height:510,fill:`url(#${c}-ocean)`}),
+      e.jsx("rect",{width:1000,height:510,fill:`url(#${c})`}),
+      A.map(region => {
+        const id = region.id, discovered = l.includes(id);
+        const available = d.some(item => item.id === id);
+        const state = discovered ? (h.includes(id) ? "descoberto, atividade concluída" : "descoberto") : "a descobrir";
+        const select = () => { if (available) r?.(id); };
+        const [x,y] = stampCenters[id];
+        return e.jsxs("g", {
+          className: `map-region ${o === id ? "selected" : ""}`,
+          children: [
+            e.jsx("path", {
+              id: Z ? undefined : id, d: region.d, fill: continentColors[id],
+              role: Z ? undefined : "button", tabIndex: Z ? undefined : available ? 0 : -1,
+              "aria-disabled": Z ? undefined : !available,
+              "aria-label": Z ? undefined : M ? region.nome : region.nome + ", " + state,
+              onClick: Z ? undefined : select,
+              onKeyDown: Z ? undefined : event => {
+                if (event.key === "Enter" || event.key === " ") { event.preventDefault(); select(); }
+              },
+            }),
+            id === "america" && e.jsx("path", {
+              className: "map-territory", d: frenchGuianaPath, fill: continentColors.europa,
+              pointerEvents: "none", "aria-hidden": true,
+            }),
+            a && discovered && e.jsx("image", {
+              href: compass, x:x-17, y:y-17, width:34, height:34, pointerEvents:"none", "aria-hidden":true,
+            }),
+          ],
+        }, id);
+      }),
+    ],
+  });
+  return e.jsxs("div",{className:`world-map-container${a?" interactive-world-map":""}`,children:[e.jsxs("div",{className:"world-wrap",children:[a?e.jsx(C,{children:u}):u,!M&&!Z&&e.jsx("div",{className:"map-places","aria-label":"Escolher continente no mapa",children:d.map(n=>e.jsxs("button",{"aria-pressed":o===n.id,onClick:()=>r?.(n.id),"aria-label":`${n.nome}, ${l.includes(n.id)?`descoberto${h.includes(n.id)?", atividade concluída":""}`:"ainda não descoberto"}`,children:[e.jsx("span",{"aria-hidden":"true",children:h.includes(n.id)?"★":l.includes(n.id)?"✓":e.jsx(k,{name:"lock"})}),n.nome]},n.id))})]}),!Z&&e.jsx("p",{className:"map-help",children:"Toque no mapa ou escolha pelo nome."})]})}export{$ as W};

@@ -3,15 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e6f6fc" />
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#e6f6fc" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e5e1d4" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#e5e1d4" />
   <meta name="color-scheme" content="light" />
   <meta name="description" content="Uma viagem educativa pelos seis continentes. Descubra, explore em 3D e aprenda com atividades." />
   <title>Explorador de Mundos</title>
-  <script type="module" crossorigin src="./assets/index-zxHCLM7o.js"></script>
+  <script type="importmap">
+    { "imports": {
+      "./assets/index-zxHCLM7o.js": "./assets/index-zxHCLM7o.js?v=oculos-cartoes",
+      "./assets/character-theme.js": "./assets/character-theme.js?v=explorador",
+      "./assets/Home-kmST9rf1.js": "./assets/HomeCover.js",
+      "./assets/CoverPlane.js": "./assets/CoverPlane.js?v=dez-voos",
+      "./assets/ExplorerCharacter.js": "./assets/ExplorerCharacterCards.js",
+      "./assets/ExplorerCharacter.js?v=fechar": "./assets/ExplorerCharacterCards.js",
+      "./assets/ExplorerCharacter.js?v=oculos-cartoes": "./assets/ExplorerCharacterCards.js"
+    } }
+  </script>
+  <script type="module" crossorigin src="./assets/index-zxHCLM7o.js?v=oculos-cartoes"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-bB7DDGDL.css?v=one-finger-map">
 <link rel="icon" type="image/svg+xml" href="./images/planeta-guia.svg">
 <link rel="stylesheet" href="./styles/world-ar.css?v=direct">
+  <link rel="stylesheet" href="./styles/capa.css?v=voos-e-anoitecer">
+  <link rel="stylesheet" href="./styles/page-flight.css">
+  <link rel="stylesheet" href="./styles/back-button.css">
+  <link rel="stylesheet" href="./styles/explorer-theme.css?v=botao-roxo">
 </head>
 <body><div id="root"></div></body>
 </html>

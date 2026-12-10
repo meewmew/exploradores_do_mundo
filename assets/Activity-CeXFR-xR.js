@@ -1,3 +1,25 @@
-import{g as C,c as v,r as l,j as e,N,z as S,L as j,a as E,A as $,k as w}from"./index-zxHCLM7o.js";import{W as y}from"./WorldMap-CGSkSXUN.js";function A({activity:t,onCompleted:n}){const u=v(),[m,r]=l.useState(0),[o,i]=l.useState(""),[a,k]=l.useState(!1),[c,f]=l.useState(!1),[d,p]=l.useState(!1),[x,b]=l.useState(!1);async function h(s){if(x||d||a||c)return;b(!0),await $(w(),t,s,c)?(k(!0),i(`Você acertou! ${t.explicacao}`),await n()):(r(g=>g+1),p(!0),i(`Vamos tentar de outro jeito? Dica: ${t.dica}`)),b(!1)}return e.jsxs("section",{className:"exercise",children:[e.jsx("h2",{children:t.enunciado}),t.textoLeitura&&e.jsxs("details",{children:[e.jsx("summary",{children:"Consultar o texto da ficha"}),e.jsx("p",{children:t.textoLeitura})]}),e.jsx("p",{className:"micro",children:"Pode tentar quantas vezes quiser. Aprender faz parte da viagem."}),t.tipo==="localizar-no-mapa"?e.jsxs(e.Fragment,{children:[e.jsx(y,{activity:!0,onSelect:s=>void h(s)}),e.jsx("p",{className:"micro",children:"Você também pode escolher pela lista:"}),e.jsx("div",{className:"answer-list",children:u.continents.map(s=>e.jsx("button",{disabled:x||d||a||c,onClick:()=>void h(s.id),children:s.nome},s.id))})]}):e.jsx("div",{className:"answer-options",children:t.opcoes.map(s=>e.jsxs("button",{disabled:x||d||a||c,onClick:()=>void h(s.id),children:[s.silhueta&&e.jsx("img",{src:E(s.silhueta),alt:`Silhueta de ${s.texto}`}),e.jsx("span",{children:s.texto})]},s.id))}),o&&e.jsx("div",{className:`notice ${a?"success":""}`,role:"status",children:o}),d&&!c&&e.jsxs("div",{className:"actions",children:[e.jsx("button",{className:"button primary",onClick:()=>{p(!1),i("")},children:"Tentar novamente"}),m>=3&&e.jsx("button",{className:"button secondary",onClick:()=>{f(!0),i(`Resposta: ${t.opcoes.find(s=>s.id===t.respostaCorretaId)?.texto||V(t.respostaCorretaId)}. ${t.explicacao} Esta consulta não conta como atividade concluída.`)},children:"Mostrar a resposta"})]}),(a||c)&&e.jsxs("div",{className:"actions",children:[e.jsx(j,{className:"button primary",to:"/mapa",children:a?"Continuar a viagem →":"Voltar ao mapa"}),c&&e.jsx("button",{className:"button secondary",onClick:()=>{f(!1),p(!1),r(0),i("")},children:"Refazer do início"})]}),e.jsx(j,{className:"back-link",to:"/mapa",children:a?"Voltar ao mapa":"Voltar sem concluir"})]})}const V=t=>({africa:"África",america:"América",antartida:"Antártida",asia:"Ásia",europa:"Europa",oceania:"Oceania"})[t]||t;function L(){const{id:t}=C(),n=v(),r=n.continents.find(a=>a.id===t);if(!r)return e.jsx(N,{to:"/mapa",replace:!0});if(!n.unlocked.includes(r.id))return e.jsx(N,{to:`/continente/${r.id}`,replace:!0});const year=n.year==="geral"?"3":n.year;
-const options=S(n.activities.filter(activity=>activity.continentId===r.id),year);
-const i=options.find(activity=>activity.anosEscolares.includes(year))||options[0];return e.jsxs("main",{className:"activity-page",children:[e.jsx(j,{className:"back-link",to:`/continente/${r.id}`,children:"← Voltar ao continente"}),e.jsx("span",{className:"eyebrow",children:r.nome}),e.jsx("h1",{children:"Vamos praticar?"}),i?e.jsx(A,{activity:i,onCompleted:n.refresh},i.id):e.jsx("p",{children:"Atividade indisponível para este ano."})]})}export{L as default};
+import {g as useParams,c as useProgress,j as jsx,N as Navigate,z as activitiesForYear,L as Link} from "./index-zxHCLM7o.js";
+import ContinentQuiz from "./EntryQuiz.js";
+
+export default function Activity() {
+  const {id} = useParams();
+  const progress = useProgress();
+  const continent = progress.continents.find(item => item.id === id);
+  if (!continent) return jsx.jsx(Navigate, {to:"/mapa",replace:true});
+  if (!progress.unlocked.includes(id)) {
+    return jsx.jsx(Navigate, {to:`/continente/${id}`,replace:true});
+  }
+
+  const year = progress.year === "geral" ? "3" : progress.year;
+  const available = activitiesForYear(progress.activities.filter(item => item.continentId === id), year);
+  const activity = available.find(item => item.anosEscolares.includes(year)) || available[0];
+
+  return jsx.jsxs("main", {className:"activity-page",children:[
+    jsx.jsx(Link, {className:"back-link back-button",to:`/continente/${id}`,children:"← Voltar ao continente"}),
+    jsx.jsx("span", {className:"eyebrow",children:continent.nome}),
+    jsx.jsx("h1", {children:"Vamos praticar?"}),
+    activity
+      ? jsx.jsx(ContinentQuiz, {activity,onCompleted:progress.refresh},activity.id)
+      : jsx.jsx("p", {children:"Atividade indisponível para este ano."}),
+  ]});
+}

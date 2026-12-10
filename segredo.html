@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="./styles/segredos.css">
+  <script type="module" src="./assets/DesafiosSecretos.js"></script>
+  <title>Desafios secretos · Explorador de Mundos</title>
+  <link rel="stylesheet" href="./styles/page-flight.css">
+  <script type="module" src="./assets/page-flight.js"></script>
+  <link rel="stylesheet" href="./styles/back-button.css">
+  <link rel="stylesheet" href="./styles/explorer-theme.css">
+</head>
+<body class="secret-game">
+  <main class="secret-sheet">
+    <a class="back back-button" href="./#/">← Voltar à capa</a>
+    <h1 id="secret-title">Desafios secretos</h1>
+    <p class="lead" id="secret-lead"></p>
+    <section id="secret-round" aria-labelledby="round-title" hidden>
+      <p id="round-progress"></p>
+      <h2 id="round-title" tabindex="-1"></h2>
+      <div id="round-art"></div>
+      <div id="round-options"></div>
+      <p id="round-feedback" role="status"></p>
+      <div id="round-map"></div>
+      <button id="round-next" type="button" hidden>Próximo desafio</button>
+    </section>
+    <p class="source" id="secret-source"></p>
+  </main>
+</body>
+</html>

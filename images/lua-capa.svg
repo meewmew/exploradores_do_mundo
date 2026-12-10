@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="moon" x1="24" y1="15" x2="73" y2="89" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff9ed"/>
+      <stop offset="1" stop-color="#c8c9fa"/>
+    </linearGradient>
+  </defs>
+  <path d="M60 10C35 5 14 22 13 47c-2 26 18 45 42 45 17 0 31-8 38-22-17 5-36-1-45-16-10-16-4-34 12-44Z" fill="url(#moon)" stroke="#50486f" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M27 25c-7 8-10 17-9 27m28 34c12 3 25 0 35-7" stroke="#fff" stroke-opacity=".8" stroke-width="2.7" stroke-linecap="round"/>
+  <ellipse cx="30" cy="51" rx="3.2" ry="4.4" fill="#3f385e"/>
+  <ellipse cx="43" cy="55" rx="3.2" ry="4.4" fill="#3f385e"/>
+  <circle cx="31" cy="50" r="1.1" fill="#fff"/>
+  <circle cx="44" cy="54" r="1.1" fill="#fff"/>
+  <ellipse cx="25" cy="58" rx="3.4" ry="2" fill="#eda5bc"/>
+  <ellipse cx="47" cy="62" rx="3.4" ry="2" fill="#eda5bc"/>
+  <path d="M33 60q2 5 6 2" stroke="#3f385e" stroke-width="2" stroke-linecap="round"/>
+  <path d="M75 18q1 7 7 8-6 1-7 8-1-7-7-8 6-1 7-8Zm13 21q1 4 5 5-4 1-5 5-1-4-5-5 4-1 5-5Z" fill="#ffe5a2"/>
+</svg>

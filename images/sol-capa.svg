@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-42 -42 84 84" stroke-linecap="round" stroke-linejoin="round"><style>
+  .sun-eyes { transform-box:fill-box; transform-origin:center; }
+  @media (prefers-reduced-motion:no-preference){
+    .sun-eyes { animation:sun-blink 5.3s ease-in-out infinite; }
+    .sun-pupils { animation:sun-look 7.1s ease-in-out infinite; }
+  }
+  @keyframes sun-blink {
+    0%,34%,42%,100% {transform:scaleY(1)}
+    38% {transform:scaleY(.12)}
+  }
+  @keyframes sun-look {
+    0%,15%,88%,100% {transform:none}
+    26%,48% {transform:translate(-1.4px,1px)}
+    60%,76% {transform:translate(1.2px,-.55px)}
+  }
+</style>
+<g transform="rotate(8)" stroke="#a76330" stroke-width="2.3">
+ <path d="m0-26 1-10m18 16 7-7m1 23 10-1m-15 18 8 6M7 26l2 9m-22-11-4 8m-10-20-9 3m10-21-10-3m19-13-6-8" fill="none"/>
+ <path d="M-18-10C-13-23 9-25 18-11 29 7 15 21 1 22-15 23-26 6-18-10Z" fill="#ffd46a"/>
+ <path d="M-14 10q5 6 12 7m-7-27 5-7m-8 13 8-11" stroke="#edaa54" fill="none" stroke-width="1.4"/>
+ <g class="sun-eyes">
+  <g fill="#fff5cf" stroke="#794a31" stroke-width="1">
+   <ellipse cx="-6" cy="-4" rx="4.1" ry="5.1"/>
+   <ellipse cx="7" cy="-4" rx="4.1" ry="5.1"/>
+  </g>
+  <g class="sun-pupils" fill="#523b32" stroke="none">
+   <ellipse cx="-6.4" cy="-3.5" rx="1.8" ry="2.7"/>
+   <ellipse cx="6.6" cy="-3.5" rx="1.8" ry="2.7"/>
+  </g>
+ </g>
+ <path d="M-6.3 6Q0.5 15 7.3 6" fill="none" stroke="#653d2d" stroke-width="2.5"/>
+ <path d="m-14 4 2 1m24 0 2-1" fill="none" stroke="#c77450" stroke-width="1.4"/>
+</g></svg>
