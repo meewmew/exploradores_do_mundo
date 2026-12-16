@@ -1,3 +1,4 @@
+html:not([data-explorer-theme]):not([data-background]) body { --desk: #ffe29a; }
 html[data-explorer-theme="exploradora"] body { --desk: #ded2fa; }
 html[data-explorer-theme="explorador"] body { --desk: #bde6d8; }
 
