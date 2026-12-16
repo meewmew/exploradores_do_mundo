@@ -342,13 +342,8 @@ body:has(.journal) #root{
 [data-explorer-theme=exploradora] .night-star{fill:#ff99ce;stroke:#813664}
 .night-heart,[data-explorer-theme=exploradora] .cover-flyer[data-variant=alternate] .night-star{display:none}
 [data-explorer-theme=exploradora] .cover-flyer[data-variant=alternate] .night-heart{display:block}
-@media (prefers-reduced-motion:no-preference){
-  /* A estrela e o rastro ficam atrás da capa durante toda a fase noturna. */
-  .cover-flyer .night-flyer{animation:fly-by-night 60s linear infinite}
-  .cover-flyer .cover-plane-body{animation:fly-by-day 60s linear infinite}
-  @keyframes fly-by-night{0%,35%,90%,100%{opacity:0}39%,85%{opacity:1}}
-  @keyframes fly-by-day{0%,35%,90%,100%{opacity:1}39%,85%{opacity:0}}
-}
+.cover-flyer[data-period=night] .night-flyer{opacity:1}
+.cover-flyer[data-period=night] .cover-plane-body{visibility:hidden}
 
 .sky-figure{display:none}
 @media(prefers-reduced-motion:no-preference){

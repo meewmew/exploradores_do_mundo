@@ -129,6 +129,11 @@ export default function CoverPlane() {
       let previousAngle;
       const upright = [];
       const flightProgress = t => t - .035 * Math.sin(2 * Math.PI * t);
+      // Pick the artwork once per crossing, even when the sky changes mid-flight.
+      const clock = sky.parentElement.querySelector(".star-layer")?.getAnimations()
+        .find(animation => animation.animationName === "night-stars");
+      const phase = (clock?.currentTime ?? 0) % 60000;
+      plane.current.dataset.period = phase >= 22200 && phase < 52500 ? "night" : "day";
       plane.current.dataset.variant = flight++ % 2 ? "alternate" : "star";
       const frames = Array.from({ length: 101 }, (_, index) => {
         const t = index / 100;
