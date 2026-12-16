@@ -35,3 +35,9 @@
   @keyframes mundi-rock{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(7deg)}}
   @keyframes mundi-dream{0%{opacity:0;transform:translate(-4px,12px)}35%,68%{opacity:1}100%{opacity:0;transform:translate(6px,-12px)}}
 }
+
+html[data-background="Amarelo neutro"] .for-girl .hat-bow { display:none }
+html[data-background="Amarelo neutro"] .journal .cover-flyer[data-variant] .night-heart {display:none}
+html[data-background="Amarelo neutro"] .journal .cover-flyer[data-variant] .night-star {
+  display:inline;fill:#ffda58;stroke:#8d521e;
+}
