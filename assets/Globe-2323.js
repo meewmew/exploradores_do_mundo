@@ -1,7 +1,7 @@
 import { j as jsx, r as React, a as asset, L as Link } from "./index-zxHCLM7o.js";
 import { geoOrthographic, geoPath, geoGraticule10, geoCentroid, geoContains, feature } from "../vendor/globo-geo.js";
 
-import { continentColors as colors, oceanColors } from "./world-colors.js";
+import { mapColor, oceanColors } from "./world-colors.js";
 const selectionColor = "#ffd67d";
 const centers = {
   america: [-80, 8], africa: [20, 4], europa: [19, 51],
@@ -27,7 +27,7 @@ function loadGeography() {
   return geographyRequest;
 }
 
-export default function Globe({ continents, unlocked, onSelect }) {
+export default function Globe({ continents, unlocked, discoveries, onSelect }) {
   const canvas = React.useRef(null);
   const camera = React.useRef({ ...initialView });
   const projection = React.useRef(geoOrthographic().precision(0.7));
@@ -40,9 +40,10 @@ export default function Globe({ continents, unlocked, onSelect }) {
   const [place, setPlace] = React.useState(null);
   const [zoom, setZoom] = React.useState(1);
   const region = continents.find(item => item.id === place?.region);
-  const country = region?.paises.find(item => item.id === place?.id);
+  const countries = region && discoveries.includes(region.id) ? region.paises : [];
+  const country = countries.find(item => item.id === place?.id);
   const selected = React.useRef(null);
-  const countries = region?.paises ?? [];
+
 
   React.useEffect(() => {
     let active = true;
@@ -89,7 +90,7 @@ export default function Globe({ continents, unlocked, onSelect }) {
       water.addColorStop(1, oceanColors[1]);
       shape(sphere, water);
       shape(graticule, null, "#467e9639", .7);
-      for (const land of data.land) shape(land, colors[land.properties.region], "#315b70", .9);
+      for (const land of data.land) shape(land, mapColor(land.properties.region, discoveries), "#315b70", .9);
       if (zoom >= 1.45) {
         context.beginPath();
         for (const item of data.places) path(item);
@@ -101,7 +102,7 @@ export default function Globe({ continents, unlocked, onSelect }) {
       if (current) {
         const geometry = current.id ? data.places.find(item => item.properties.id === current.id)
           : data.land.find(item => item.properties.region === current.region);
-        if (geometry) shape(geometry, selectionColor, "#783c27", 1.75);
+        if (geometry) shape(geometry, discoveries.includes(current.region) ? selectionColor : null, "#783c27", 1.75);
         if (geometry && current.id) {
           const center = geometry.properties.center ?? geoCentroid(geometry);
           shape({ type: "Point", coordinates: center }, "#b75a33", "#fff5de", 1.25);
@@ -116,7 +117,7 @@ export default function Globe({ continents, unlocked, onSelect }) {
     observer.observe(element);
     requestPaint();
     return () => { observer.disconnect(); cancelAnimationFrame(frame); redraw.current = () => {}; };
-  }, [data]);
+  }, [data, discoveries]);
 
   function updateZoom(value) {
     camera.current.zoom = clamp(value, 1, 4);
@@ -125,6 +126,7 @@ export default function Globe({ continents, unlocked, onSelect }) {
   }
 
   function choose(regionId, countryId, focus) {
+    if (!discoveries.includes(regionId)) countryId = undefined;
     const next = regionId ? { region: regionId, id: countryId } : null;
     selected.current = next;
     setPlace(next);
@@ -211,7 +213,7 @@ export default function Globe({ continents, unlocked, onSelect }) {
         jsx.jsx("h2", { id: "globe-legend-title", children: "Legenda das cores" }),
         jsx.jsxs("ul", { children: [
           ...continents.map(item => jsx.jsxs("li", { children: [
-            jsx.jsx("span", { "aria-hidden": true, style: { backgroundColor: colors[item.id] } }),
+            jsx.jsx("span", { "aria-hidden": true, style: { backgroundColor: mapColor(item.id, discoveries) } }),
             item.nome,
           ] }, item.id)),
           jsx.jsxs("li", { children: [
@@ -250,6 +252,5 @@ export default function Globe({ continents, unlocked, onSelect }) {
         ? jsx.jsx(Link, { className: "button primary", to: `/paises/${region.id}/${country.id}`, children: "Abrir ficha do país" })
         : jsx.jsx("button", { type: "button", className: "button primary", onClick: () => onSelect(region.id), children: unlocked.includes(region.id) ? "Abrir ficha do continente" : "Ver como descobrir o continente" }),
     ] }),
-    jsx.jsx("small", { className: "globe-credit", children: "Geografia: Natural Earth · domínio público" }),
   ] });
 }

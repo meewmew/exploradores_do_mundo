@@ -1,0 +1,223 @@
+/* A margem de segurança fica fora do caderno. Os controles usam a largura interna. */
+#root main.adventure-map-page{
+  --paper:inherit;
+  width:100%;max-width:940px;min-width:0;
+  margin:0 auto;
+  padding:0 max(14px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));
+}
+#root .adventure-map-page .exploration-board{
+  container:atlas / inline-size;
+  display:block;width:100%;max-width:880px;min-width:0;
+  padding:clamp(8px,2.6vw,24px);padding-bottom:clamp(14px,3vw,26px);
+  margin:0 auto;overflow:visible;
+}
+#root .travel-bar{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+  grid-template-areas:"compass title pass" "compass prompt pass";
+  align-items:center;gap:0 12px;margin:0 0 14px;
+}
+.travel-bar .travel-compass{grid-area:compass;width:clamp(46px,8cqi,72px)}
+#root .travel-bar h1{
+  grid-area:title;margin:0;align-self:end;text-align:left;
+  font:650 clamp(1.5rem,4.6cqi,2.25rem)/1.1 Fredoka,sans-serif;color:var(--ink);
+  overflow-wrap:anywhere
+}
+.map-prompt{grid-area:prompt;align-self:start;margin-top:6px;font:700 1.05rem/1.25 Nunito,sans-serif}
+#root .travel-bar :where(.pass)>svg,#root .map-views :is(.map-view-tabs,.choose-place,.map-zoom-controls) svg{
+  flex:none;display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2
+}
+#root .pass,#root .map-views :is(.map-view-tabs,.choose-place,.map-zoom-controls){
+  border:2px solid var(--ink);border-radius:14px;background:#fffdf6;color:var(--ink);
+  box-shadow:0 3px var(--ink);
+  display:flex;align-items:center;min-width:0;margin:0;
+  font:600 1.125rem/1.15 Fredoka,sans-serif;
+}
+#root .travel-bar .pass{
+  grid-area:pass;padding:7px 14px;gap:12px;min-height:50px;cursor:pointer;text-align:left;
+  justify-content:center;overflow-wrap:anywhere
+}
+#root .pass small{display:block;font:700 .9rem/1.3 Nunito,sans-serif}
+#root .pass svg{width:41px;height:48px;transform:rotate(-10deg)}
+#root .pass>span:last-child{font-size:1.75rem}
+#root .adventure-map-page .camera-shortcut-inline{padding:0;margin:0 auto 12px}
+#root .adventure-map-page .camera-trigger{min-height:44px}
+#root .map-views{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr) minmax(0,1fr);
+  grid-template-areas:"map map map" "tabs places zoom" "hint hint hint";
+  gap:0 clamp(12px,4cqi,48px);align-items:center;min-width:0;
+}
+#root .map-views[data-view="globe"]{
+  grid-template-columns:1fr 1fr;
+  grid-template-areas:"tabs places" "globe globe"
+}
+#root .map-views [hidden]{display:none}
+#root .map-views #panel-map:not([hidden]),#root .map-views .world-map-container,#root .map-views .world-wrap{display:contents}
+#root .map-views #panel-globe{grid-area:globe;min-width:0;padding:14px 0 0}
+#root .map-views .world-map-viewport{
+  grid-area:map;width:100%;min-width:0;aspect-ratio:1000/510;height:auto;
+  border:2px solid var(--ink);border-radius:16px;overflow:hidden;
+  margin:0 0 clamp(12px,2.8cqi,22px);background:#abe0ed;
+}
+#root .map-views .world-map-viewport[data-zoomed=false]{touch-action:pan-y}
+#root .map-views .world-map-viewport[data-zoomed=true]{touch-action:none}
+#root .map-views .atlas-label{cursor:pointer;pointer-events:all}
+#root .map-views .geo-label{
+  fill:#223952;stroke:#fffdf6;stroke-linejoin:round;stroke-width:.25em;paint-order:stroke;
+  font:650 26px Fredoka,sans-serif;pointer-events:bounding-box;user-select:none
+}
+#root .map-views .map-check{pointer-events:all}
+#root .map-views .map-view-tabs{grid-area:tabs}
+#root .map-views .map-zoom-controls{grid-area:zoom}
+#root .map-views .choose-place{
+  grid-area:places;justify-content:space-evenly;gap:4px;cursor:pointer;
+  min-height:50px;padding:0 6px;overflow-wrap:anywhere
+}
+#root .map-views :is(.map-view-tabs,.map-zoom-controls){
+  padding:0;gap:0;flex-wrap:nowrap;overflow:hidden;width:100%
+}
+#root .map-views :is(.map-view-tabs,.map-zoom-controls) button{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  flex:1 1 auto;min-height:46px;min-width:44px;padding:4px;
+  border:0;border-radius:0;box-shadow:none;background:transparent;
+  color:var(--ink);font:inherit;margin:0;cursor:pointer;overflow-wrap:anywhere
+}
+#root .map-views .map-view-tabs button+button{border-left:2px solid var(--ink)}
+#root .map-views .map-view-tabs button[aria-selected=true]{background:var(--sunny)}
+#root .map-views .map-zoom-controls button{font-size:1.4rem;flex:1 0 44px}
+#root .map-views .map-zoom-controls output{min-width:0;flex:1 1 64px;text-align:center;font-size:1.02rem;font-weight:600}
+#root .map-views .map-zoom-controls>*+*{border-left:1px solid var(--rule);padding-inline:2px}
+#root .map-views button:focus-visible{outline:3px dashed var(--ink);outline-offset:-5px}
+#root .map-views button:disabled{cursor:default;opacity:.5}
+#root .map-views .map-pan-hint{grid-area:hint;margin:12px 0 0;padding:0;text-align:center;color:var(--ink);font-size:.9rem}
+#root .map-views .atlas-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,206px),1fr));gap:10px}
+#root .atlas-list .continent-card{min-width:0;border:2px solid var(--ink);border-radius:14px;background:#fffdf6;overflow:hidden}
+#root .atlas-list .continent-select{
+  width:100%;display:grid;grid-template-columns:42px 1fr auto;min-height:56px;
+  gap:8px;text-align:left;color:var(--ink);padding:8px;align-items:center
+}
+#root .atlas-list .destination-art{width:42px;height:42px}
+#root .atlas-list .destination-name{font:600 1.1rem Fredoka,sans-serif}
+#root .atlas-list .card-activity{display:flex;justify-content:center;align-items:center;min-height:44px;background:var(--tint-paper);color:var(--ink)}
+@media(hover:hover){
+  #root .travel-bar .pass:hover,#root .map-views .choose-place:hover,
+  #root .map-views .map-zoom-controls button:enabled:hover,
+  #root .map-views .map-view-tabs button[aria-selected=false]:hover,
+  #root .atlas-list .continent-select:hover{background:var(--tint-paper)}
+}
+@container atlas (max-width:46rem){
+  #root .map-views{column-gap:10px}
+  #root .map-views :is(.map-view-tabs,.choose-place,.map-zoom-controls){font-size:1rem}
+  #root .travel-bar .pass{padding:6px 10px;gap:7px}
+  #root .pass svg{width:32px;height:40px}
+  #root .map-views .geo-label{font-size:29px}
+}
+@container atlas (max-width:39rem){
+  #root .travel-bar{grid-template-areas:"compass title pass" "prompt prompt prompt";gap:4px 7px;margin-bottom:6px}
+  #root .travel-bar h1{align-self:center;font-size:clamp(1.25rem,6.5cqi,1.75rem)}
+  #root .travel-bar .pass{font-size:1rem;gap:5px;padding:5px 8px}
+  #root .pass small{font-size:.8rem}
+  #root .pass>span:last-child{display:none}
+  .map-prompt{margin:4px 0 6px;font-size:.95rem;text-align:center}
+  #root .map-views[data-view="map"]{
+    grid-template-columns:minmax(0,1.17fr) minmax(0,1fr);
+    grid-template-areas:"map map" "tabs places" "zoom zoom" "hint hint"
+  }
+  #root .map-views .map-zoom-controls{margin-top:12px;width:min(100%,280px);justify-self:center}
+  #root .map-views .geo-label{font-size:32px}
+  #root .map-views .globe-stage canvas{height:clamp(230px,100cqi,380px)}
+}
+@container atlas (max-width:27rem){
+  .travel-bar .travel-compass{width:35px}
+  #root .travel-bar .pass{padding:4px 6px}
+  #root .pass svg{width:25px;height:32px}
+  #root .map-views .geo-label{font-size:39px}
+  #root .map-views .map-check{transform:translate(0,-44px) scale(1.25)}
+  #root .map-views :is(.map-view-tabs,.choose-place,.map-zoom-controls){font-size:.94rem}
+  #root .map-views .map-view-tabs svg,#root .map-views .choose-place svg:first-child{display:none}
+  #root .map-views .choose-place svg:last-child{width:16px}
+  #root .map-views .world-map-viewport{border-radius:11px}
+  #root .map-views .map-zoom-controls{width:100%}
+  #root .map-views .map-zoom-controls button{min-height:46px}
+  #root .map-views .map-zoom-controls output{flex-grow:0}
+}
+@container atlas (max-width:20rem){
+  #root #content .travel-bar h1{font-size:clamp(1.12rem,7cqi,1.35rem);min-width:0;white-space:normal}
+  #root .travel-bar .travel-compass{display:none}
+  #root .travel-bar{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title pass" "prompt prompt"}
+  #root .map-views .geo-label{font-size:43px}
+  #root .map-views .choose-place svg{display:none}
+  #root .map-views :is(.map-view-tabs,.choose-place){font-size:.88rem}
+}
+@container atlas (max-width:16.5rem){
+  #root .travel-bar,#root .map-views[data-view]{display:flex;flex-direction:column;align-items:stretch}
+  #root .map-views .world-map-viewport{order:-1}
+  #root .map-views .choose-place{margin-top:10px}
+  #root .map-views .map-zoom-controls{flex-wrap:wrap}
+  #root .map-views .map-zoom-controls output{display:none}
+  #root .travel-bar .pass{grid-area:auto}
+}
+@supports not (container-type:inline-size){
+  @media(max-width:720px),(orientation:landscape) and (max-height:520px){
+    #root .travel-bar,#root .map-views[data-view]{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+    #root .travel-bar .travel-compass{display:none}
+    #root .travel-bar h1{align-self:center;font-size:1.5rem}
+    #root .map-views .world-map-viewport{order:-1}
+    #root .map-views .geo-label{font-size:36px}
+    #root .map-views .map-view-tabs svg{display:none}
+  }
+}
+@media(max-width:899px){
+  body:has(.adventure-map-page) .site-header{
+    padding:max(8px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 10px max(12px,env(safe-area-inset-left,0px));
+    gap:8px;justify-content:center
+  }
+  body:has(.adventure-map-page) .site-header nav.icon-nav{max-width:100%;width:min(100%,260px)}
+  body:has(.adventure-map-page) #root{padding-bottom:env(safe-area-inset-bottom,0px)}
+}
+@media(max-width:560px){
+  body:has(.adventure-map-page) .site-header .brand{display:none}
+  body:has(.adventure-map-page) .site-header .header-help{margin:0;width:46px;min-height:46px;padding:0;justify-content:center}
+  body:has(.adventure-map-page) .site-header .header-help span{display:none}
+  body:has(.adventure-map-page) .site-header nav.icon-nav{width:min(100%,228px);margin:0}
+  #root .adventure-map-page .travel-dialog>div{padding-inline:12px}
+}
+@media(max-width:360px){
+  body:has(.adventure-map-page) .site-header{gap:4px}
+  body:has(.adventure-map-page) .site-header nav.icon-nav{width:min(100%,210px)}
+}
+@media(orientation:landscape) and (max-height:520px){
+  #root main.adventure-map-page{max-width:clamp(510px,158dvh,850px)}
+  #root .exploration-board{padding:10px}
+  #root .map-views .world-map-viewport{width:min(100%,max(240px,calc(196dvh - 184px)));justify-self:center}
+  #root .map-views .world-map-viewport .map-pan-plane{min-width:0}
+}
+
+#root .pass .stamp-track{
+ display:block;height:8px;margin:3px 0 1px;overflow:hidden;
+ border-radius:8px;background:#dfdce8;box-shadow:inset 0 1px 2px #29284230
+}
+.stamp-track>span{display:block;height:100%;background:#268264;border-radius:inherit}
+@media(prefers-reduced-motion:no-preference){
+ .stamp-track>span{transition:width .45s ease}
+}
+#root .travel-bar #world-map-title{font-size:clamp(1.2rem,5cqi,2.25rem);min-width:0;white-space:normal;text-wrap:balance}
+@container atlas (max-width:32rem){
+ #root .travel-bar .travel-compass{display:none}
+ #root .travel-bar{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title pass" "prompt prompt"}
+ #root .travel-bar #world-map-title{font-size:clamp(1.1rem,6.3cqi,1.6rem)}
+}
+
+@media (max-width:719px) {
+  body:has(main.adventure-map-page) #root {
+    min-height:100vh;min-height:100dvh;
+    background:repeating-linear-gradient(transparent 0 30px,var(--rule) 30px 31px),var(--paper);
+  }
+  #root main.adventure-map-page {padding:0}
+  #root .adventure-map-page .exploration-board {
+    background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+    padding:12px max(12px,env(safe-area-inset-right)) 18px max(12px,env(safe-area-inset-left));
+  }
+  #root .travel-bar #world-map-title {align-self:center;transform:none;rotate:none}
+  #root .travel-bar .pass svg {transform:none}
+  #root .travel-bar .map-prompt {width:100%;text-align:center;margin:10px 0 6px}
+}

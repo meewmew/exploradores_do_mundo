@@ -1,5 +1,5 @@
 import { geographicName } from "../assets/geographic-articles.js";
-import { createStandaloneRepository, discoverFromMarker, initialARTransform, updateARGesture, applyARTransformAction, resolveARSceneModel } from './domain.js?v=country-preview';
+import { createStandaloneRepository, discoverFromMarker, initialARTransform, updateARGesture, applyARTransformAction, resolveARSceneModel } from './domain.js?v=geodetail4';
 const ids=['africa','america','antartida','asia','europa','oceania'];
 const params=new URLSearchParams(location.search), id=params.get('continente'), modelPath=params.get('model'),countryId=params.get('pais');
 const markerLibrary=new URL('../vendor/ar-3.4.7.js',import.meta.url);

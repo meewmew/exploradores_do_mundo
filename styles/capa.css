@@ -3,12 +3,7 @@ body:has(.role-choice) {
 }
 
 .site-header nav.icon-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.site-header nav.icon-nav a:has(.settings-nav-label) {
-  grid-auto-flow: row;
-  gap: .125rem;
-  padding: .2rem;
-}
-.settings-nav-label { font-size: .7rem; line-height: 1.1; }
+.site-header nav.icon-nav .character-nav-button:has(.character-portrait) { padding: .25rem; }
 
 .site-header .character-nav-button {
   display: grid;
@@ -65,12 +60,14 @@ body:has(.role-choice) {
 }
 
 .character-editor {
+  --editor-inset: 1.25rem;
+  --editor-heading: max(44px, 2.75rem);
   --character-selection: #e5f2ed;
   --character-accent: #315b78;
   box-sizing: border-box;
   width: min(29rem, calc(100% - 1.5rem));
   max-height: 90dvh;
-  padding: 1.25rem;
+  padding: var(--editor-inset);
   border: 2px solid #315b78;
   border-radius: 12px 19px 14px 10px;
   background: #fffbed;
@@ -87,7 +84,8 @@ body:has(.role-choice) {
 .character-editor h2, .character-editor strong { margin: 0; text-align: center; }
 .character-editor-heading {
   position: sticky;
-  top: -1px;
+  top: calc(-1 * var(--editor-inset));
+  min-height: var(--editor-heading);
   z-index: 2;
   grid-column: 1 / -1;
   display: grid;
@@ -189,6 +187,7 @@ body:has(.role-choice) {
   font-size: clamp(8rem, 16vw, 11rem);
 }
 .character-preview {
+  top: calc(var(--editor-heading) - var(--editor-inset));
   display: grid;
   justify-items: center;
   align-content: center;
@@ -237,6 +236,12 @@ body:has(.role-choice) {
 .character-hairstyles .character-portrait { font-size: 3rem; }
 .character-glasses {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 4.5rem), 1fr));
+}
+.character-glasses .character-portrait {
+  width: min(100%, 5.4rem);
+  height: auto;
+  aspect-ratio: 84 / 50;
+  border-radius: .55rem;
 }
 .character-editor .character-hairstyles button[aria-pressed="true"] {
   border-color: var(--character-accent);
@@ -316,12 +321,15 @@ body:has(.role-choice) {
   .character-editor { width: min(44rem, calc(100% - 2rem)); }
   .character-editor form { grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr); gap: 1rem 1.5rem; }
   .character-editor h2, .character-actions { grid-column: 1 / -1; }
-  .character-preview { align-self: start; position: sticky; top: 0; }
+  .character-preview { align-self: start; position: sticky; }
   .character-options { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 649px) {
-  .character-preview { position: sticky; top: -1.25rem; z-index: 1; padding-block: .35rem; border-bottom: 1px solid #ded3b8; }
+  .character-preview { position: sticky; z-index: 1; padding-block: .35rem; border-bottom: 1px solid #ded3b8; }
   .character-preview .character-portrait { font-size: clamp(4rem, 15dvh, 7.5rem); }
+}
+@media (max-height:440px){
+  .character-preview { position: static; }
 }
 .instructions-character { display: flex; align-items: center; gap: .55rem; min-width: 0; }
 .instructions-character .character-portrait { font-size: 2.8rem; }
@@ -396,7 +404,6 @@ body:has(.role-choice) {
   width: min(100%, 34rem);
   aspect-ratio: 520 / 310;
 }
-.role-choice .role-art #cover-earth { display: block; width: 100%; height: auto; }
 .role-choice .role-brand { order: 0; }
 .role-choice .role-prompt {
   order: 2;
@@ -1275,10 +1282,6 @@ main.narrow:has(.danger-button) .danger-button {
   pointer-events: none;
   overflow: hidden;
 }
-.role-choice #cover-earth .flight { display: none; }
-.role-choice #cover-earth .earth-hat-aurora { display: none; }
-[data-explorer-theme="exploradora"] .role-choice #cover-earth .earth-hat-original { display: none; }
-[data-explorer-theme="exploradora"] .role-choice #cover-earth .earth-hat-aurora { display: initial; }
 .cover-plane-body { fill: #e15448; stroke: #682c35; stroke-width: 1.65; stroke-linejoin: round; transform: translate(-30px, -30px); }
 .cover-plane-body path + path { fill: #ff9a80; }
 .cover-plane-spark { fill: #ff6b64; opacity: 0; }
@@ -1330,7 +1333,7 @@ main.narrow:has(.danger-button) .danger-button {
 }
 .globe-stage canvas:active { cursor: grabbing; }
 .globe-loading { position: absolute; inset: 42% 0 auto; text-align: center; pointer-events: none; }
-.globe-controls { position: absolute; right: .45rem; bottom: .45rem; display: flex; gap: .35rem; }
+.globe-controls { display: flex; justify-content: center; gap: .5rem; padding: .35rem .75rem .85rem; }
 .globe-controls button, .globe-pickers select {
   min-height: 44px;
   border: 1px solid #446880;
@@ -1375,6 +1378,7 @@ main.narrow:has(.danger-button) .danger-button {
 
 .role-choice .role-sun {
   position: absolute;
+  container-type: inline-size;
   inset: .2rem 0 auto;
   height: clamp(3.65rem, 12vw, 6rem);
   overflow: hidden;
@@ -1382,15 +1386,15 @@ main.narrow:has(.danger-button) .danger-button {
 }
 
 .role-choice .role-sun::before,
-.role-choice .role-sun::after {
+.role-choice .role-sun .cover-moon {
   content: "";
   position: absolute;
   inset: 0;
-  background: url('../images/sol-capa.svg?v=sorriso') left center / auto 100% no-repeat;
+  background: url('../images/sol-capa.svg?v=inteiro') left center / auto 100% no-repeat;
 }
 
-.role-choice .role-sun::after {
-  background-image: url('../images/lua-capa.svg?v=olhinhos');
+.role-choice .role-sun .cover-moon {
+  background-image:none;
   background-size: auto 82%;
   opacity: 0;
 }
@@ -1414,126 +1418,29 @@ main.narrow:has(.danger-button) .danger-button {
     inset: 0;
     border-radius: inherit;
     background:
-      repeating-linear-gradient(transparent 0 24px, #aebff82e 24px 25px),
-      radial-gradient(ellipse at 50% 55%, #505c91, #263357 70%, #151e39);
+      repeating-linear-gradient(transparent 0 30px, #aebff82e 30px 31px),
+      radial-gradient(ellipse at 50% 55%, var(--night-mid), var(--night-edge) 92%);
     pointer-events: none;
     animation: cover-night 60s linear infinite;
   }
-  .role-choice .role-options::before,
-  .role-choice .role-options::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    pointer-events: none;
-    animation: cover-stars-night 60s linear infinite, cover-star-twinkle 4.8s ease-in-out infinite;
-  }
-  .role-choice .role-options::before {
-    background:
-      radial-gradient(circle at 9% 9%, #fff3c4 0 1px, transparent 2px),
-      radial-gradient(circle at 26% 16%, #fff3c4 0 1.5px, transparent 2.5px),
-      radial-gradient(circle at 44% 7%, #fff3c4 0 .8px, transparent 1.8px),
-      radial-gradient(circle at 65% 12%, #fff3c4 0 1px, transparent 2px),
-      radial-gradient(circle at 83% 5%, #fff3c4 0 1.3px, transparent 2.3px),
-      radial-gradient(circle at 94% 30%, #fff3c4 0 1px, transparent 2px),
-      radial-gradient(circle at 12% 38%, #fff3c4 0 1px, transparent 2px),
-      radial-gradient(circle at 88% 54%, #fff3c4 0 1.5px, transparent 2.5px),
-      radial-gradient(circle at 17% 64%, #fff3c4 0 1px, transparent 2px),
-      radial-gradient(circle at 93% 76%, #fff3c4 0 1px, transparent 2px),
-      radial-gradient(circle at 33% 85%, #fff3c4 0 1.5px, transparent 2.5px),
-      radial-gradient(circle at 68% 93%, #fff3c4 0 1px, transparent 2px);
-  }
-  .role-choice .role-options::after {
-    background:
-      radial-gradient(circle at 17% 20%, #dfe5ff 0 1px, transparent 2px),
-      radial-gradient(circle at 34% 5%, #dfe5ff 0 1.3px, transparent 2.3px),
-      radial-gradient(circle at 55% 16%, #dfe5ff 0 1px, transparent 2px),
-      radial-gradient(circle at 75% 9%, #dfe5ff 0 .8px, transparent 1.8px),
-      radial-gradient(circle at 89% 18%, #dfe5ff 0 1.5px, transparent 2.5px),
-      radial-gradient(circle at 19% 29%, #dfe5ff 0 1px, transparent 2px),
-      radial-gradient(circle at 5% 49%, #dfe5ff 0 1.3px, transparent 2.3px),
-      radial-gradient(circle at 95% 45%, #dfe5ff 0 1px, transparent 2px),
-      radial-gradient(circle at 76% 65%, #dfe5ff 0 1.5px, transparent 2.5px),
-      radial-gradient(circle at 8% 75%, #dfe5ff 0 1px, transparent 2px),
-      radial-gradient(circle at 82% 87%, #dfe5ff 0 1.5px, transparent 2.5px),
-      radial-gradient(circle at 18% 92%, #dfe5ff 0 1px, transparent 2px),
-      radial-gradient(circle at 44% 95%, #dfe5ff 0 .8px, transparent 1.8px);
-    animation-delay: 0s, -2.2s;
-    animation-duration: 60s, 6.1s;
-    animation-name: cover-stars-night-late, cover-star-twinkle;
-  }
-  .role-choice .cover-sketch svg { animation: cover-sketch-night 60s linear infinite; }
-
-  @keyframes cover-stars-night {
-    0%, 24%, 100% { opacity: 0; }
-    50%, 67% { opacity: 1; }
-  }
-  @keyframes cover-stars-night-late {
-    0%, 33%, 92%, 100% { opacity: 0; }
-    55%, 66% { opacity: 1; }
-  }
-  @keyframes cover-star-twinkle {
-    0%, 100% { filter: brightness(.45); }
-    50% { filter: brightness(1.35); }
-  }
-  @keyframes cover-sketch-night {
-    0%, 23%, 100% { filter: brightness(1) drop-shadow(0 0 0 transparent); }
-    50%, 67% { filter: brightness(1.95) drop-shadow(0 0 2px #dfe5ffb3); }
-  }
   .role-choice .role-sun::before,
-  .role-choice .role-sun::after {
+  .role-choice .role-sun .cover-moon {
+    opacity: 1;
+    will-change: transform;
     animation: cover-sky-crossing 60s linear infinite;
   }
-  .role-choice .role-sun::after { animation-delay: -30s; }
-
-  .role-choice #cover-earth .earth-open {
-    animation: earth-blink 6.7s ease-in-out infinite, cover-earth-awake 60s linear infinite;
-  }
-  .role-choice #cover-earth .earth-lids {
-    animation: earth-lids 6.7s ease-in-out infinite, cover-earth-sleep 60s linear infinite;
-    animation-composition: replace, add;
-  }
-  .role-choice .role-art::after {
-    content: "z";
-    position: absolute;
-    left: 67%;
-    top: 28%;
-    font: 800 clamp(.85rem, 2.4vw, 1.25rem)/1 var(--font-heading);
-    color: #fff1c8;
-    text-shadow: .65em -.48em #e2dcff, 1.3em -.96em #fff1c8, 0 1px #252c51;
-    pointer-events: none;
-    animation: cover-earth-dream 60s linear infinite, cover-zzz-rise 2.5s linear infinite;
-  }
-
-  @keyframes cover-earth-awake {
-    0%, 30%, 100% { scale: 1 1; visibility: visible; }
-    46%, 87% { scale: 1 .22; visibility: visible; }
-    50%, 85% { scale: 1 .05; visibility: hidden; }
-  }
-  @keyframes cover-earth-sleep {
-    0%, 46%, 91%, 100% { opacity: 0; }
-    50%, 86% { opacity: 1; }
-  }
-  @keyframes cover-earth-dream {
-    0%, 49%, 91%, 100% { filter: opacity(0); }
-    54%, 79% { filter: opacity(1); }
-  }
-  @keyframes cover-zzz-rise {
-    from { transform: translate(0, .3em); opacity: 0; }
-    25%, 65% { opacity: 1; }
-    to { transform: translate(.65em, -1.35em); opacity: 0; }
-  }
+  /* Cada travessia ocupa 39% de 60s. Ao pôr do sol (23,4s), começa a Lua. */
+  .role-choice .role-sun .cover-moon { animation-delay: -36.6s; }
 
   @keyframes cover-sky-crossing {
-    0% { transform: translateX(-8%); opacity: 0; }
-    4% { opacity: 1; }
-    46% { opacity: 1; }
-    50%, 100% { transform: translateX(100%); opacity: 0; }
+    0% { transform: translateX(-96%); }
+    39% { transform: translateX(calc(100cqw - 4%)); }
+    40%, 100% { transform: translateX(100cqw); }
   }
 
   @keyframes cover-night {
-    0%, 8%, 100% { opacity: 0; }
-    50%, 66% { opacity: .96; }
+    0%, 21%, 96%, 100% { opacity: 0; animation-timing-function:ease-in-out; }
+    39%, 79% { opacity: 1; animation-timing-function:ease-in-out; }
   }
 }
 
@@ -1575,10 +1482,10 @@ main.narrow:has(.danger-button) .danger-button {
 .role-choice .role-art { position: relative; }
 .cover-map-swap {
   position: absolute;
-  top: 56%;
-  left: 36.5%;
-  width: 30%;
-  height: 27%;
+  top: 5%;
+  left: 27%;
+  width: 46%;
+  height: 90%;
   min-height: 44px;
   border: 0;
   border-radius: .4rem;

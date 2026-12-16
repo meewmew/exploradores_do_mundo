@@ -355,8 +355,8 @@ html[data-explorer-theme="explorador"],
 }
 
 [data-explorer-theme="explorador"] .site-footer a { background: var(--explorer-paper); color: var(--explorer-ink); padding: .2rem .5rem; border-radius: .35rem; }
-[data-explorer-theme="explorador"] .role-choice .role-sun::after {
-  background-image: url('../images/lua-cheia-capa.svg?v=crateras');
+[data-explorer-theme="explorador"] .role-choice .role-sun .cover-moon {
+  background-image: url('../images/lua-cheia-capa.svg?v=gorro');
 }
 
 html[data-explorer-theme="explorador"] .cover-transition-wave::before { background: #e8fff1; }

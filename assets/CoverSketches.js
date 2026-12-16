@@ -82,23 +82,23 @@ export default function CoverSketches() {
   return jsx.jsx("div", { className: "cover-sketches", children:
     chosen.map(({ link, pencil, paths, paw, shift, tilt }, index) => {
       const drawing = jsx.jsxs("svg", {
-        viewBox: "0 0 72 54", fill: "none", stroke: pencil, "aria-hidden": true,
+        viewBox: "0 0 72 54", fill: "none", stroke: "currentColor", "aria-hidden": true,
         strokeLinecap: "round", strokeLinejoin: "round",
         children: paw ? [[13, 38, -22], [35, 27, 5], [57, 15, -22]].map(([x, y, angle]) => jsx.jsxs("g", {
           transform: "translate(" + x + " " + y + ") rotate(" + angle + ")",
           children: [
-            jsx.jsx("path", { d: footprint.pad, strokeWidth: 1.7 }),
-            jsx.jsx("path", { d: footprint.toes, strokeWidth: 1.25 }),
+            jsx.jsx("path", { d: footprint.pad, strokeWidth: 2.55 }),
+            jsx.jsx("path", { d: footprint.toes, strokeWidth: 1.95 }),
           ],
         }, x)) : [
           jsx.jsx("path", { d: paths[0], strokeWidth: 3.5, opacity: .2, transform: "translate(.7 .45)" }),
-          jsx.jsx("path", { d: paths[0], strokeWidth: 1.7 }),
-          jsx.jsx("path", { d: paths[1], strokeWidth: 1.05, opacity: .74 }),
+          jsx.jsx("path", { d: paths[0], strokeWidth: 2.55 }),
+          jsx.jsx("path", { d: paths[1], strokeWidth: 1.85, opacity: .95 }),
         ],
       });
       const position = {
         className: "cover-sketch cover-sketch-" + (index + 1),
-        style: { "--sketch-shift": shift + "px", "--sketch-tilt": tilt + "deg" },
+        style: { "--pencil": pencil, "--sketch-shift": shift + "px", "--sketch-tilt": tilt + "deg" },
         children: drawing,
       };
       return jsx.jsx("a", { ...position, href: link[0], "aria-label": link[1], title: link[1] }, link[0]);

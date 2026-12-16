@@ -1,0 +1,87 @@
+body dialog.character-editor.sketchbook {
+  width:min(816px,96vw);padding:0;overflow:hidden;
+  background:linear-gradient(90deg,transparent 22px,#e7959188 22px 23px,transparent 23px),
+    repeating-linear-gradient(transparent 0 30px,var(--rule) 30px 31px),var(--paper)!important;
+}
+body dialog.sketchbook form {
+  display:grid;grid-template-columns:230px minmax(0,1fr);
+  grid-template-rows:auto auto minmax(0,1fr) auto;
+  grid-template-areas:"head head" "preview tabs" "preview choices" "foot foot";
+  height:min(690px,91dvh);padding:12px 19px 15px 35px;gap:14px 20px;
+  background:transparent!important;color:var(--ink);
+}
+.sketchbook form::before {
+  content:"";position:absolute;inset:20px auto 20px 4px;width:14px;pointer-events:none;
+  background:radial-gradient(circle at center,#24445377 3px,#fff 4px,transparent 6px) center top/14px 32px repeat-y;
+}
+body .sketchbook .character-editor-heading {
+  grid-area:head;position:relative;inset:auto;margin:0;padding:0;min-height:44px;
+  display:grid;place-items:center;background:transparent!important;
+}
+body .sketchbook .character-editor-heading h2 {margin:0;font:650 26px Fredoka,sans-serif;color:var(--ink)}
+body .sketchbook .character-editor-close {position:absolute;right:0;top:0}
+body dialog.sketchbook .character-preview {
+  grid-area:preview;position:static;display:flex;align-items:center;flex-direction:column;align-self:start;
+  padding:20px 6px;gap:12px;background:transparent!important;color:var(--ink);border:0;
+}
+.sketchbook .character-preview>svg {font-size:190px}
+.sketchbook .detail-view {width:94%;margin-top:24px;position:relative;transform:rotate(-2deg);padding:9px;background:#fffdf5;box-shadow:0 3px 5px #30291b33;border:1px solid #cabfa8}
+.sketchbook .detail-view::before {content:"";position:absolute;top:-8px;left:31%;width:38%;height:17px;background:var(--sunny);opacity:.8;transform:rotate(4deg)}
+body .sketchbook .character-preview .detail-view svg {display:block;width:100%;height:auto;border-radius:4px;overflow:hidden}
+.sketch-tabs {grid-area:tabs;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;min-width:0;border-bottom:2px solid var(--ink)}
+body .sketchbook .sketch-tabs button {
+  flex:1;min-width:0;min-height:44px;border:1px solid var(--ink);border-bottom:0;border-radius:10px 10px 0 0;
+  font:550 16px Fredoka,sans-serif;padding:5px 2px;background:var(--paper);color:var(--ink);cursor:pointer;
+}
+body .sketchbook .sketch-tabs button[aria-pressed=true] {background:var(--ink);color:white;font-weight:700}
+.sketchbook :is(.character-swatches,.character-hairstyles) button[aria-pressed=true]{position:relative}
+.sketchbook :is(.character-swatches,.character-hairstyles) button[aria-pressed=true]::after{
+  content:"✓";position:absolute;right:1px;top:1px;display:grid;place-items:center;
+  width:17px;height:17px;border:1px solid white;border-radius:50%;background:var(--ink);color:white;font:bold 13px/1 sans-serif
+}
+body .sketchbook .character-controls {grid-area:choices;align-content:start;overflow:auto;overscroll-behavior:contain;min-height:0;gap:12px;padding:4px 8px 10px 4px;scrollbar-width:thin;background:transparent!important;text-align:left}
+body .sketchbook .character-controls label,body .sketchbook .character-controls legend{color:var(--ink);text-align:left;font-weight:750}
+body .sketchbook .character-controls :is(input,select){max-width:100%;min-width:0}
+body .sketchbook .character-glasses {grid-template-columns:repeat(3,minmax(0,1fr))}
+.sketchbook .paint-parts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+body .sketchbook .character-controls label.paint-picker {display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer;line-height:1.12;min-width:0}
+body .sketchbook .paint-picker input[type=color] {flex:none;width:44px;height:44px;padding:4px;cursor:pointer;border:1px solid var(--ink);border-radius:50%;background:#fff}
+.paint-picker input::-webkit-color-swatch-wrapper{padding:0}
+.paint-picker input::-webkit-color-swatch{border-radius:50%;border:1px solid #0003}
+.paint-picker input::-moz-color-swatch{border-radius:50%;border:1px solid #0003}
+.sketchbook .ink-reset {justify-self:start;background:transparent;border:0;color:var(--ink);text-decoration:underline;cursor:pointer;min-height:44px;font-weight:700}
+.sketch-footer {grid-area:foot;display:flex;gap:10px;justify-content:flex-end}
+body dialog.sketchbook .sketch-footer .button{margin:0;min-height:46px;min-width:0;padding:8px 14px;font:600 17px Fredoka,sans-serif;border:2px solid var(--ink);box-shadow:0 3px var(--ink);background:var(--paper);color:var(--ink)}
+body dialog.sketchbook .sketch-footer .primary{background:var(--sunny);flex:1;max-width:320px}
+@media(max-width:730px){
+  body dialog.sketchbook form{grid-template-columns:100%;grid-template-rows:auto auto auto minmax(0,1fr) auto;grid-template-areas:"head" "preview" "tabs" "choices" "foot";padding:7px 10px 12px 20px;gap:8px;height:min(870px,94dvh)}
+  body dialog.character-editor.sketchbook{background:linear-gradient(90deg,transparent 14px,#e7959188 14px 15px,transparent 15px),repeating-linear-gradient(transparent 0 30px,var(--rule) 30px 31px),var(--paper)!important}
+  .sketchbook form::before{left:0}
+  body dialog.sketchbook .character-preview{display:grid;grid-template-columns:auto;justify-content:center;gap:3px 16px;padding:0}
+  .sketchbook .character-preview:has(.detail-view){grid-template-columns:minmax(0,130px) minmax(0,135px)}
+  body .sketchbook .character-preview>svg{font-size:clamp(78px,14dvh,128px)}
+  .sketchbook .detail-view{grid-column:2;grid-row:1/3;margin:0;padding:6px}
+  .sketchbook .character-preview strong{font-size:14px;max-width:140px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  body .sketchbook .sketch-tabs button{font-size:clamp(13px,3.6vw,16px)}
+  .sketch-tabs{gap:2px}
+  body .sketchbook .character-controls{padding:3px 2px 8px}
+  body .sketchbook .character-controls label.paint-picker{font-size:14px;gap:5px}
+  body dialog.sketchbook .sketch-footer .button{font-size:15px;padding:6px 8px}
+}
+@media(max-height:540px) and (orientation:landscape){
+  body dialog.sketchbook form{grid-template-columns:26% minmax(0,1fr);grid-template-rows:44px 46px minmax(0,1fr) auto;grid-template-areas:"head head" "preview tabs" "preview choices" "foot foot";height:calc(100dvh - 38px);gap:6px}
+  body dialog.sketchbook .character-preview{display:flex;padding:0}
+  body .sketchbook .character-preview>svg{font-size:min(22dvh,100px)}
+  .sketchbook .detail-view{display:none}
+}
+@media(max-height:300px), (max-height:540px) and (orientation:portrait){
+  body dialog.character-editor.sketchbook{overflow:auto}
+  body dialog.sketchbook form{height:auto;min-height:90dvh}
+  body .sketchbook .character-controls{overflow:visible}
+}
+
+body dialog.sketchbook .character-preview select.role-switch {
+  width: min(100%, 150px); min-width:0; min-height:40px; padding:5px;
+  border:2px solid var(--ink);border-radius:12px;color:var(--ink);
+  background-color:var(--paper);font:600 16px Fredoka,sans-serif;
+}

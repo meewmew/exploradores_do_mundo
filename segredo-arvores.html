@@ -4,11 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="./styles/segredos.css?v=arvores-raras">
-  <title>Árvores do mundo · Explorador de Mundos</title>
+  <title>Árvores do mundo · Exploradores do Mundo</title>
   <link rel="stylesheet" href="./styles/page-flight.css">
+  <script type="importmap">{"imports":{"./assets/character-theme.js":"./assets/character-theme.js?v=cores13"}}</script>
   <script type="module" src="./assets/page-flight.js"></script>
   <link rel="stylesheet" href="./styles/back-button.css">
   <link rel="stylesheet" href="./styles/explorer-theme.css">
+  <link rel="stylesheet" href="./styles/quadriculado.css?v=13">
 </head>
 <body class="trees">
   <main class="secret-sheet">
@@ -19,6 +21,15 @@
       <h2 id="tree-count-title">Quantos tipos de árvore existem?</h2>
       <p><strong class="tree-count-number">58.497</strong> espécies de árvores registradas no mundo em um levantamento de 2021. Essa contagem pode mudar quando pesquisadores descobrem espécies ou revisam seus nomes.</p>
       <p class="source"><a href="https://www.bgci.org/wp/wp-content/uploads/2021/08/FINAL-GTAReportMedRes-1.pdf#page=8">Fonte do total · State of the World’s Trees</a></p>
+    </section>
+    <section class="tree-group" aria-labelledby="brasil-arvores">
+      <h2 id="brasil-arvores">Há árvores que só existem no Brasil?</h2>
+      <p>Sim! Em 2017, o levantamento GlobalTreeSearch contou <strong>4.333 espécies de árvores</strong> que só cresciam naturalmente no Brasil. Quando uma espécie ocorre na natureza apenas em certo lugar, dizemos que ela é <strong>endêmica</strong> dali.</p>
+      <ul>
+        <li><strong>Pau-brasil</strong><i lang="la">Paubrasilia echinata</i><p>É endêmico do Brasil. Mesmo que alguém plante uma muda em outro país, o lugar de origem da espécie continua sendo a Mata Atlântica brasileira.</p><a class="source" href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77158012-1">Kew · Pau-brasil</a></li>
+        <li><strong>Araucária</strong><i lang="la">Araucaria angustifolia</i><p>É nativa do Brasil, mas também cresce naturalmente na Argentina. Por isso, ela não é exclusiva do nosso país.</p><a class="source" href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:17518-2/general-information">Kew · Araucária</a></li>
+      </ul>
+      <p class="source"><a href="https://www.bgci.org/wp/wp-content/uploads/2019/04/GlobalTreeSearch%20the%20first%20complete%20global%20database%20of%20tree%20species%20and%20country%20distributions.pdf#page=7">GlobalTreeSearch · Espécies endêmicas em 2017</a></p>
     </section>
     <section class="tree-group"><h2>Flores e frutos</h2><ul><li><strong>Ipê-amarelo</strong><i>Handroanthus albus</i><p>Flores amarelas aparecem nas pontas dos ramos.</p></li><li><strong>Oliveira</strong><i>Olea europaea</i><p>Suas azeitonas dão origem ao azeite.</p></li><li><strong>Baobá-gigante</strong><i>Adansonia grandidieri</i><p>O tronco grosso é uma boa pista para reconhecer essa árvore de Madagascar.</p></li></ul></section><section class="tree-group"><h2>Cones e folhas diferentes</h2><ul><li><strong>Araucária</strong><i>Araucaria angustifolia</i><p>O pinhão é a semente que se forma nas pinhas.</p></li><li><strong>Sequoia-da-costa</strong><i>Sequoia sempervirens</i><p>O tronco reto pode subir muito acima das árvores vizinhas.</p></li><li><strong>Ginkgo</strong><i>Ginkgo biloba</i><p>A folha parece um pequeno leque.</p></li></ul></section><section class="tree-group"><h2>Palmeiras e árvores do mangue</h2><ul><li><strong>Coqueiro</strong><i>Cocos nucifera</i><p>É a palmeira que produz o coco.</p></li><li><strong>Mangue-vermelho</strong><i>Rhizophora mangle</i><p>As raízes saem do tronco e ajudam a sustentar a árvore na lama.</p></li></ul></section>
     <section class="tree-group tree-stories" aria-labelledby="tree-stories-title">
@@ -52,6 +63,14 @@
           <p>Essa árvore só crescia naturalmente na ilha de Santa Helena. O último exemplar cultivado morreu em 2003. Hoje, nenhum exemplar vivo é conhecido.</p>
           <a class="source" href="https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A717646-1/general-information">Jardins Botânicos Reais de Kew</a>
         </li>
+      </ul>
+    </section>
+    <section class="tree-group tree-stories">
+      <h2>Árvores que conhecemos pelos fósseis</h2>
+      <ul>
+          <li><span class="tree-status tree-status-extinct">Extinta</span><strong>Árvore de escamas</strong><i lang="la">Lepidodendron</i><p>Quando as folhas caíam, deixavam marcas em forma de losango. Nos fósseis, o tronco parece coberto de escamas.</p><a class="source" href="https://www.ucc.ie/en/fossil-heritage/irishfossils/lepidodendron/">Universidade de Cork</a></li>
+          <li><span class="tree-status tree-status-extinct">Extinta</span><strong>Cavalinha gigante</strong><i lang="la">Calamites</i><p>Era parente das cavalinhas atuais e crescia como uma árvore. Sedimentos que entraram no caule oco formaram moldes de seu interior.</p><a class="source" href="https://museum.state.il.us/exhibits/mazon_creek/calamites.html">Museu Estadual de Illinois</a></li>
+          <li><span class="tree-status tree-status-extinct">Extinta</span><strong>Árvore de folhas em forma de língua</strong><i lang="la">Glossopteris</i><p>Como folhas tão parecidas foram parar na América do Sul e na Antártida? Esses fósseis ajudaram a mostrar que os continentes já estiveram unidos.</p><a class="source" href="https://museumsvictoria.com.au/media/1796/evolution_exhibition_2.pdf#page=3">Museums Victoria</a></li>
       </ul>
     </section>
     <p class="observation"><strong>Olhe pela janela</strong> Você consegue ver uma árvore? Tente desenhar o formato da copa e de uma folha no seu caderno.</p>

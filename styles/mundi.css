@@ -1,0 +1,37 @@
+/* A troca de cena preserva o relógio de 60s do céu e a posição da lua. */
+.role-art .mundi-night,.role-art .mundi-day{position:absolute;inset:0;pointer-events:none}
+.role-art .mundi-night{opacity:0}
+/* Somar só os dois desenhos evita transparência no meio da troca. */
+.role-art .mundi-pair{position:absolute;inset:0;isolation:isolate;pointer-events:none}
+.mundi-pair .mundi-night{mix-blend-mode:plus-lighter}
+.role-art .mundi-night>svg,.role-art .mundi-day>svg,.cover-moon>svg{display:block;width:100%;height:100%}
+.cover-moon>svg{overflow:visible}
+.role-art .cover-map-swap{padding:0;box-shadow:none;background:transparent;border-radius:45%}
+.role-art .cover-map-swap:focus-visible{outline:3px dashed var(--sunny)}
+:is(.role-art,.buddy) .for-girl,[data-explorer-theme=exploradora] :is(.role-art,.buddy) .for-boy,
+:is([data-explorer-theme=explorador],[data-explorer-theme=exploradora]) .cover-moon>svg{display:none}
+[data-explorer-theme=exploradora] .role-choice .role-sun .cover-moon{
+  background-image:url('../images/lua-cheia-capa.svg?v=rosa#exploradora')
+}
+[data-explorer-theme=exploradora] :is(.role-art,.buddy) .for-girl{display:inline}
+
+@media(prefers-reduced-motion:no-preference){
+  .role-art .mundi-day{animation:mundi-light 60s linear infinite}
+  .role-art .mundi-night{animation:mundi-dark 60s linear infinite}
+  /* Animate the composed artwork once, including both states during twilight. */
+  .role-art .mundi-pair{animation:mundi-bob 3s ease-in-out infinite}
+  .role-art .mundi-pair[data-scene="3"]{animation:mundi-rest 4s ease-in-out infinite}
+  .role-art .blink{transform-box:fill-box;transform-origin:center;animation:mundi-blink 4.6s infinite}
+  .role-art .look{transform-origin:29px -24px;animation:mundi-seek 6s ease-in-out infinite}
+  .role-art .zzz{position:absolute;inset:0;animation:mundi-dream 3.5s ease-in-out infinite}
+  .cover-moon>svg{transform-origin:center;animation:mundi-rock 5s ease-in-out infinite}
+  .cover-moon .dangle{transform-origin:71px 32px;animation:mundi-rock 2s ease-in-out infinite}
+  @keyframes mundi-light{0%,43%,84%,100%{opacity:1}45%,82%{opacity:0}}
+  @keyframes mundi-dark{0%,43%,84%,100%{opacity:0}45%,82%{opacity:1}}
+  @keyframes mundi-rest{50%{transform:translateY(4px)}}
+  @keyframes mundi-bob{50%{transform:translateY(-3px)}}
+  @keyframes mundi-blink{0%,46%,51%,100%{transform:scaleY(1)}49%{transform:scaleY(.09)}}
+  @keyframes mundi-seek{0%,20%,100%{transform:rotate(1deg)}52%,70%{transform:rotate(-6deg)}}
+  @keyframes mundi-rock{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(7deg)}}
+  @keyframes mundi-dream{0%{opacity:0;transform:translate(-4px,12px)}35%,68%{opacity:1}100%{opacity:0;transform:translate(6px,-12px)}}
+}

@@ -1,4 +1,4 @@
-import {countries, extraRounds} from './secret-questions.js';
+import {countries, extraRounds} from './secret-questions.js?v=curiosidades';
 import {flagClues, flagAnswer} from './flag-clues.js';
 
 const arts = {
@@ -25,11 +25,11 @@ const challenges = {
     ],
   },
   animais: {
-    title: "Que animal é esse?", lead: "Observe a silhueta e descubra onde o animal vive.",
+    title: "Que animal é esse?", lead: "Use as pistas para descobrir como cada animal vive.",
     source: ["Smithsonian · Animais", "https://nationalzoo.si.edu/animals"],
     rounds: [
-      ["Quem tem orelhas redondas e gosta de bambu?", ["Panda-gigante", "Girafa", "Pinguim"], 0, "O panda-gigante vive nas montanhas da China, em florestas com bambu.", "panda", "Silhueta de um rosto com orelhas redondas"],
-      ["Quem alcança folhas com esse pescoço comprido?", ["Panda-gigante", "Girafa", "Pinguim"], 1, "Girafas vivem em partes da África, em paisagens como savanas e bosques abertos.", "giraffe", "Silhueta com quatro pernas e um pescoço bem comprido"],
+      ["Quem tem orelhas redondas e gosta de bambu?", ["Panda-gigante", "Girafa", "Pinguim"], 0, "Nas montanhas da China, o panda-gigante segura o bambu com a ajuda de um osso do pulso que funciona como um polegar.", "panda", "Silhueta de um rosto com orelhas redondas"],
+      ["Quem alcança folhas com esse pescoço comprido?", ["Panda-gigante", "Girafa", "Pinguim"], 1, "Nas savanas africanas, a girafa enrola a língua comprida nos ramos e puxa as folhas para a boca.", "giraffe", "Silhueta com quatro pernas e um pescoço bem comprido"],
       ["Quem tem asas que usa como nadadeiras?", ["Girafa", "Panda-gigante", "Pinguim"], 2, "Pinguins nadam com as asas. O pinguim-imperador vive na Antártida.", "penguin", "Silhueta de uma ave com duas nadadeiras"],
     ],
   },
@@ -77,6 +77,15 @@ const challenges = {
 const $ = id => document.getElementById(id);
 const key = new URLSearchParams(location.search).get("tema");
 const challenge = Object.hasOwn(challenges, key) ? challenges[key] : null;
+const regions={africa:"África",america:"América",asia:"Ásia",europa:"Europa",oceania:"Oceania"};
+const idRegion=new URLSearchParams(location.search).get("regiao");
+const region=key==="bandeiras"&&Object.hasOwn(regions,idRegion)?regions[idRegion]:null;
+if(region){
+  const back=document.querySelector(".back");
+  back.href="./#/continente/"+idRegion;
+  back.textContent="‹ "+region;
+  challenge.title="Bandeiras";
+}
 const round = $("secret-round");
 const title = $("round-title");
 const feedback = $("round-feedback");
@@ -98,10 +107,10 @@ function shuffled(items) {
 const similarFlags = { IDN: "MCO", MCO: "IDN", TCD: "ROU", ROU: "TCD" };
 
 function newRound() {
-  const bank = key === "bandeiras" ? countries : [
+  const bank = key === "bandeiras" ? countries.filter(row=>!region||row[2]===region) : [
     ...challenge.rounds,
-    ...extraRounds[key].map(([question, correct, ...others]) =>
-      [question, [correct, ...others], 0, "Resposta: " + correct + "."]),
+    ...extraRounds[key].map(([question, correct, second, third, explanation]) =>
+      [question, [correct, second, third], 0, explanation]),
   ];
   const storageKey = "segredo-ultima-rodada-" + key;
   let previous;
@@ -115,7 +124,7 @@ function newRound() {
   rounds = selected.map(item => {
     if (key !== "bandeiras") return item;
     const [id, name, continent] = item;
-    const others = shuffled(countries.filter(([otherId]) => otherId !== id && otherId !== similarFlags[id])).slice(0, 2);
+    const others = shuffled(bank.filter(([otherId]) => otherId !== id && otherId !== similarFlags[id])).slice(0, 2);
     return ["De qual país é esta bandeira?", [name, ...others.map(country => country[1])],
       0, flagAnswer(id, name, continent), id, flagClues[id], id];
   });
@@ -147,10 +156,12 @@ function showPicture(name, alt) {
   art.append(svg);
 }
 
+if(key==="bandeiras")document.body.classList.add("flag-journal");
 function present() {
+  document.querySelector(".listen-game")?.remove();
   const [question, options, answer, explanation, picture, alt, map] = rounds[current];
   title.textContent = question;
-  $("round-progress").textContent = "Desafio " + (current + 1) + " de " + rounds.length;
+  $("round-progress").textContent = (region?region+" · ":"")+"Desafio " + (current + 1) + " de " + rounds.length;
   feedback.textContent = "";
   feedback.removeAttribute("data-result");
   $("round-map").replaceChildren();
@@ -160,6 +171,20 @@ function present() {
   const clue = $("round-clue");
   clue.hidden = key !== "bandeiras";
   clue.textContent = key === "bandeiras" ? "Pista: " + alt : "";
+  if(window.speechSynthesis){
+    const listen=document.createElement("button");
+    listen.type="button";
+    listen.className="listen-game";
+    listen.textContent="♫ Ouvir a pergunta";
+    listen.onclick=()=>{
+      speechSynthesis.cancel();
+      const text=[question,clue.hidden?"":clue.textContent,...Array.from(optionsNode.children,b=>b.textContent),feedback.textContent].join(". ");
+      const voice=new SpeechSynthesisUtterance(text);
+      voice.lang="pt-BR";
+      speechSynthesis.speak(voice);
+    };
+    optionsNode.after(listen);
+  }
   for (const [i, label] of shuffled([...options.entries()])) {
     const button = document.createElement("button");
     button.type = "button";
@@ -169,7 +194,7 @@ function present() {
         button.disabled = true;
         feedback.dataset.result = "retry";
         feedback.textContent = key === "bandeiras"
-          ? "Quase! Compare as cores e os desenhos com a pista e tente outra opção."
+          ? "Outra pista! O nome começa com “"+options[answer].slice(0,2)+"…”."
           : "Quase! Observe a pista e tente outra opção.";
         optionsNode.querySelector("button:not(:disabled)")?.focus();
         return;
@@ -189,7 +214,7 @@ function present() {
 
 if (challenge) {
   $("secret-title").textContent = challenge.title;
-  document.title = challenge.title + " · Explorador de Mundos";
+  document.title = challenge.title + " · Exploradores do Mundo";
   $("secret-lead").textContent = challenge.lead;
   round.hidden = false;
   if (challenge.source) {

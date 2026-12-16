@@ -1,0 +1,17 @@
+{
+  "name": "Exploradores do Mundo",
+  "short_name": "Exploradores",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffae9",
+  "theme_color": "#fffae9",
+  "icons": [
+    {
+      "src": "./images/planeta-guia.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

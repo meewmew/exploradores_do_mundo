@@ -36,18 +36,14 @@
 }
 .cover-transition-wave::after {
   transform: translateX(-.6rem);
-  background:
-    radial-gradient(ellipse at 78% 28%, #bcebf4, transparent 48%),
-    linear-gradient(155deg, #99deec, #67b9d5 75%);
+  background:#86d0e5;
 }
 
 html[data-explorer-theme="exploradora"] .cover-transition-wave::before {
   background: #ffedf8;
 }
 html[data-explorer-theme="exploradora"] .cover-transition-wave::after {
-  background:
-    radial-gradient(ellipse at 78% 28%, #ffd9ee, transparent 54%),
-    linear-gradient(150deg, #f2a8cf, #da82bb 58%, #b589d1);
+  background:#ec9dc6;
 }
 .flight-sparkle {
   position: absolute;

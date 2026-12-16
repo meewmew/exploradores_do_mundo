@@ -1,0 +1,128 @@
+html[data-explorer-theme="exploradora"] body { --desk: #ded2fa; }
+html[data-explorer-theme="explorador"] body { --desk: #bde6d8; }
+
+@media screen {
+  /* Deixe o quadriculado do body cobrir também as margens da página. */
+  html { background: transparent !important; }
+  html body {
+    background-color: var(--desk, #91d5c6) !important;
+    background-image: linear-gradient(#ffffff30 1px, transparent 1px),
+      linear-gradient(90deg, #ffffff30 1px, transparent 1px) !important;
+    background-size: 32px 32px !important;
+  }
+}
+
+@media screen and (max-width:719px) {
+  body { --sheet-base:#fffae9; --sheet-line:#7eaaba38 }
+  html[data-explorer-theme=exploradora] body { --sheet-base:#fbf4ff; --sheet-line:#cfc0e580 }
+  html[data-explorer-theme=explorador] body { --sheet-base:#f3fff5; --sheet-line:#b7dccf92 }
+  body:has(> .secret-sheet),body.sources-page,
+  body #root:has(main:not(.journal,.ar-page)) {
+    min-height:100vh;min-height:100dvh;
+    background:repeating-linear-gradient(transparent 0 30px,var(--sheet-line) 30px 31px),var(--sheet-base)!important;
+  }
+  body:has(> .secret-sheet) {padding:0}
+  html body > main.secret-sheet,
+  #root #content main:not(.journal,.adventure-map-page,.ar-page) {
+    box-sizing:border-box;width:100%!important;max-width:none!important;margin:0!important;
+    padding:14px max(14px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));
+    background:transparent!important;border:none!important;border-radius:0!important;box-shadow:none!important;
+  }
+  #root .site-header:has(nav.icon-nav) {
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    padding:max(8px,env(safe-area-inset-top)) 8px 10px;
+  }
+  #root .site-header:has(nav.icon-nav) :is(.brand,.header-help span) {display:none}
+  #root .site-header .header-help {margin:0;width:46px;min-height:46px;padding:0;justify-content:center}
+  #root .site-header nav.icon-nav {
+    position:static;transform:none;translate:none;order:1;margin:0;width:min(228px,calc(100% - 54px));
+  }
+}
+@media screen and (max-width:719px) {
+  body dialog:is(.travel-dialog,.character-editor)[open] {
+    box-sizing:border-box;inset:0;margin:0;width:100%;height:100dvh;
+    max-width:none;max-height:none;border:0!important;border-radius:0!important;box-shadow:none!important;
+    padding-block:env(safe-area-inset-top,0px) env(safe-area-inset-bottom,0px);
+  }
+  body dialog.character-editor.sketchbook[open] form {height:100%}
+}
+
+/* A escolha local do editor só passa para a página ao salvar. */
+[data-background="Amarelo neutro"] { --bg-desk:#ffe29a; --bg-paper:#fff8dc; --bg-rule:#c6933440 }
+[data-background="Rosa"] { --bg-desk:#ffc6db; --bg-paper:#fff0f6; --bg-rule:#ce749940 }
+[data-background="Azul"] { --bg-desk:#b3deff; --bg-paper:#edf8ff; --bg-rule:#599dcd40 }
+[data-background="Menta"] { --bg-desk:#a1e7d6; --bg-paper:#eafff8; --bg-rule:#5abca040 }
+[data-background="Lilás"] { --bg-desk:#d5c7ff; --bg-paper:#f6f1ff; --bg-rule:#9373cf40 }
+[data-background="Pêssego"] { --bg-desk:#ffccab; --bg-paper:#fff2e7; --bg-rule:#d8875140 }
+html[data-background] body, body dialog.character-editor[data-background]:not([data-background="Padrão"]) {
+  --desk:var(--bg-desk); --paper:var(--bg-paper); --rule:var(--bg-rule);
+  --sheet-base:var(--bg-paper); --sheet-line:var(--bg-rule);
+}
+@media screen and (min-width:720px) {
+  html[data-background] body > main.secret-sheet,
+  html[data-background] #root #content main:not(.journal,.ar-page,.adventure-map-page) {
+    background:repeating-linear-gradient(transparent 0 30px,var(--rule) 30px 31px),var(--paper)!important;
+  }
+}
+
+[data-background="Amarelo neutro"] {--accent-ink-custom:#614718;--accent-custom:#ffda71}
+[data-background="Rosa"] {--accent-ink-custom:#773454;--accent-custom:#ffafcd}
+[data-background="Azul"] {--accent-ink-custom:#1b5079;--accent-custom:#8dccff}
+[data-background="Menta"] {--accent-ink-custom:#16574d;--accent-custom:#72ddc1}
+[data-background="Lilás"] {--accent-ink-custom:#50387e;--accent-custom:#beabff}
+[data-background="Pêssego"] {--accent-ink-custom:#763f22;--accent-custom:#ffb684}
+html[data-background] body,body dialog.character-editor[data-background]:not([data-background="Padrão"]) {
+  --ink:var(--accent-ink-custom);--sunny:var(--accent-custom);
+  --play-edge:color-mix(in srgb,var(--sunny),var(--ink) 20%);
+  --tint-paper:var(--bg-desk);--sky-blue:var(--bg-desk);
+  --character-selection:var(--bg-desk);--character-accent:var(--ink);
+}
+html[data-background] #root :is(.site-header nav.icon-nav,.header-help,.camera-trigger,.map-zoom-controls,.back-link.back-button,.route-choice,.play-now),
+html[data-background] body :is(.back,.travel-dialog .route-choice),
+body dialog.sketchbook[data-background]:not([data-background="Padrão"]) :is(.sketch-footer .primary,.character-editor-close) {
+  background-color:var(--sunny)!important;color:var(--ink)!important;border-color:var(--ink)!important;
+}
+html[data-background] #root .site-header nav.icon-nav a[aria-current="page"] {
+  background:var(--ink)!important;color:white!important;
+}
+html[data-background="Amarelo neutro"] body,
+html[data-background="Amarelo neutro"] body #root,
+html[data-background="Amarelo neutro"] #root #content main:not(.ar-page),
+html[data-background="Amarelo neutro"] #root .exploration-board,
+html[data-background="Amarelo neutro"] body :is(main.secret-sheet,dialog.travel-dialog),
+body dialog.character-editor.sketchbook[data-background="Amarelo neutro"] {
+  background:var(--bg-paper)!important;
+}
+html[data-background="Amarelo neutro"] #root main.journal:before,
+body dialog.sketchbook[data-background="Amarelo neutro"] form:before {display:none}
+html[data-background] body {
+  --night-mid:color-mix(in srgb,var(--ink) 74%,#353c68);
+  --night-edge:color-mix(in srgb,var(--ink) 35%,#09112a);
+  --explorer-primary:var(--ink);--explorer-ink:var(--ink);--explorer-text-accent:var(--ink);
+  --explorer-mint:var(--bg-desk);--explorer-paper:var(--paper);
+  --notebook-paper:var(--paper);--notebook-edge:var(--ink);
+  --rose:var(--bg-desk);--rose-ink:var(--ink);--aurora-blue:var(--sunny);
+  --aurora-edge:var(--ink);--lilac-paper:var(--paper);
+}
+html[data-background="Amarelo neutro"] .role-choice::after {
+  background:radial-gradient(ellipse at 50% 55%,var(--night-mid),var(--night-edge) 92%);
+}
+html[data-background] #root #content :is(h1:not(.ink-title),h2,h3,.discovery-lead,.field,.settings-page p,.settings-page summary,.locked-page p,.back-link),
+html[data-background] body :is(.secret-sheet,.sources-page,.site-footer a) {color:var(--ink)!important}
+html[data-background] #root #content :is(.button.primary,.button.secondary,.tools button,.pass,.choose-place,.map-view-tabs,.discovery-state,.settings-page select,.globe-actions button):not(:disabled),
+html[data-background] body :is(.travel-dialog .button,.travel-dialog .exit-book,.sky-test) {
+  background-color:var(--bg-desk)!important;color:var(--ink)!important;border-color:var(--ink)!important;
+}
+html[data-background] #root #content :is(.button.primary,.map-view-tabs button[aria-selected="true"]):not(:disabled) {
+  background:var(--sunny)!important;color:var(--ink)!important;
+}
+html[data-background] #root .globe-stage {background:radial-gradient(var(--paper),var(--bg-desk))!important}
+html[data-background] #root .stamp-track>span {background:var(--ink)}
+html[data-background] #root .site-footer a,
+#root #content .settings-page a.back-link:not(.back-button) {
+  background:transparent!important;box-shadow:none!important;border:0!important;
+}
+#root #content .travel-bar #world-map-title {
+  justify-self:start;color:var(--ink)!important;text-shadow:0 0 2px var(--paper),0 0 4px var(--paper);
+}
+#root #content .travel-bar #world-map-title {background:var(--paper);box-shadow:0 0 5px 3px var(--paper);border-radius:5px}

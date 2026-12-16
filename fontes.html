@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fontes e licenças | Explorador de Mundos</title>
+  <title>Fontes e licenças | Exploradores do Mundo</title>
   <link rel="stylesheet" href="styles/tokens.css">
   <style>
     @font-face { font-family: Nunito; src: url("fonts/Nunito.ttf") format("truetype"); font-weight: 200 1000; font-display: swap; }
@@ -35,15 +35,17 @@
 <link rel="icon" type="image/svg+xml" href="./images/planeta-guia.svg">
   <link rel="stylesheet" href="./styles/capa.css?v=folhas-3">
   <link rel="stylesheet" href="./styles/page-flight.css">
+  <script type="importmap">{"imports":{"./assets/character-theme.js":"./assets/character-theme.js?v=cores13"}}</script>
   <script type="module" src="./assets/page-flight.js"></script>
   <link rel="stylesheet" href="./styles/back-button.css">
   <link rel="stylesheet" href="./styles/explorer-theme.css">
+  <link rel="stylesheet" href="./styles/quadriculado.css?v=13">
 </head>
 <body class="sources-page">
   <header>
     <a class="back back-button" href="./">← Voltar ao app</a>
     <h1>Fontes e licenças</h1>
-    <p class="lead">De onde vieram os dados, os mapas, os modelos 3D e as imagens do Explorador de Mundos.</p>
+    <p class="lead">De onde vieram os dados, os mapas, os modelos 3D e as imagens do Exploradores do Mundo.</p>
   </header>
   <main>
     <div class="topics">
@@ -637,8 +639,15 @@
         <li><a href="https://github.com/cozmo/jsQR/tree/v1.4.0">jsQR 1.4.0</a> para a leitura de QR codes. <a href="vendor/licenses/jsQR-Apache-2.0.txt">Licença Apache 2.0</a>.</li>
         <li>Interface e validação com <a href="vendor/licenses/react-MIT.txt">React</a>, <a href="vendor/licenses/react-dom-MIT.txt">React DOM</a>, <a href="vendor/licenses/react-router-MIT.txt">React Router</a>, <a href="vendor/licenses/react-router-dom-MIT.txt">React Router DOM</a> e <a href="vendor/licenses/zod-MIT.txt">Zod</a>.</li>
       </ul>
-      <p class="muted">Os textos educativos, as ilustrações originais e a composição das folhas foram produzidos para o Explorador de Mundos.</p>
+      <p class="muted">Os textos educativos, as ilustrações originais e a composição das folhas foram produzidos para o Exploradores do Mundo.</p>
     </details>
+    <section id="relevos-locais">
+      <h2>Modelos detalhados do Vaticano e de Kiritimati</h2>
+      <p>Vaticano — terreno derivado do <a href="https://doi.org/10.13127/tinitaly/1.1">TINITALY 1.1</a> de Tarquini, Isola, Favalli, Battistini e Dotta (INGV, 2023), ortofoto de 2020 da <a href="https://geoportale.regione.lazio.it/catalogue/csw_to_extra_format/r_lazio:92b0f7e3-3b75-4feb-ac5e-2382/ortofoto-agea-v-2020.html">AGEA / Região do Lácio</a> e limite do <a href="https://www.geoboundaries.org/api/current/gbOpen/VAT/ADM0/">geoBoundaries</a>. Material adaptado para a malha 3D, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+      <p>Edifícios e partes de edifícios derivados de <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, sob <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>. Volumes aproximados, com alturas estimadas onde faltam medições. A cúpula e as coberturas são simplificadas.</p>
+      <p>Kiribati — detalhe da ilha de Kiritimati. Contém dados modificados do Copernicus Sentinel-2 (2025), mosaicos do segundo e quarto trimestres de <a href="https://source.coop/tge-labs/sentinel-2-quarterly-cloudless-mosaics">TGE Labs</a>. O relevo usa Copernicus DEM GLO-30 com ampliação vertical de 75 vezes. A borda inclui uma faixa de água e a base é ilustrativa.</p>
+      <p>Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA. All rights reserved.</p>
+    </section>
   </main>
 </body>
 </html>

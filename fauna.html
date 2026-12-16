@@ -3,15 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Fauna do mundo · Explorador de Mundos</title>
+  <title>Fauna do mundo · Exploradores do Mundo</title>
   <link rel="icon" type="image/svg+xml" href="./images/planeta-guia.svg">
   <link rel="stylesheet" href="./styles/segredos.css">
   <link rel="stylesheet" href="./styles/back-button.css">
   <link rel="stylesheet" href="./styles/page-flight.css">
   <link rel="stylesheet" href="./styles/explorer-theme.css">
   <link rel="stylesheet" href="./styles/fauna.css?v=categoria">
+  <script type="importmap">{"imports":{"./assets/character-theme.js":"./assets/character-theme.js?v=cores13"}}</script>
   <script type="module" src="./assets/page-flight.js"></script>
   <script type="module" src="./assets/fauna.js?v=categoria"></script>
+  <link rel="stylesheet" href="./styles/quadriculado.css?v=13">
 </head>
 <body class="fauna-page">
   <main class="secret-sheet">
@@ -29,6 +31,7 @@
       <section class="tree-group">
         <h2>Espécies que vivem hoje</h2>
         <ul>
+          <li><strong>Mico-leão-da-cara-dourada</strong><i lang="la">Leontopithecus chrysomelas</i><p>Só vive naturalmente no Brasil. Ao comer frutos e espalhar as sementes nas fezes, ajuda novas árvores a nascer longe da árvore-mãe.</p><a href="https://nationalzoo.si.edu/animals/golden-headed-lion-tamarin">Zoológico Nacional Smithsonian</a></li>
           <li><strong>Elefante-da-savana</strong><i lang="la">Loxodonta africana</i><p>Usa a tromba para pegar alimento, beber água e sentir cheiros.</p></li>
           <li><strong>Dragão-de-komodo</strong><i lang="la">Varanus komodoensis</i><p>Um lagarto que vive em ilhas da Indonésia.</p></li>
           <li><strong>Borboleta-monarca</strong><i lang="la">Danaus plexippus</i><p>Algumas populações migram por milhares de quilômetros.</p></li>
@@ -37,11 +40,14 @@
         </ul>
       </section>
       <section class="tree-group">
-        <h2>Espécies extintas</h2>
+        <h2>Animais extintos</h2>
         <ul>
           <li><strong>Tigre-da-tasmânia</strong><i lang="la">Thylacinus cynocephalus</i><p>Era um marsupial listrado. O último indivíduo conhecido morreu em 1936.</p><a href="https://museum.wa.gov.au/explore/galleries/mammal-gallery">Museu da Austrália Ocidental</a></li>
           <li><strong>Mamute-lanoso</strong><i lang="la">Mammuthus primigenius</i><p>Seu pelo espesso ajudava a suportar o frio. Viveu muito antes do período do levantamento em “Para saber mais”.</p><a href="https://www.si.edu/object/what-really-killed-off-woolly-mammoth%3Ayt_0E8pNqVd1U8">Smithsonian</a></li>
           <li><strong>Preguiça-gigante</strong><i lang="la">Megatherium americanum</i><p>Esse parente extinto das preguiças atuais podia atingir o tamanho de um elefante e vivia nas Américas.</p><a href="https://www.nhm.ac.uk/discover/ice-age-giants.html">Museu de História Natural de Londres</a></li>
+          <li><strong>Dentes-de-sabre</strong><i lang="la">Smilodon</i><p>Os dois caninos de cima eram tão compridos que passavam da borda da mandíbula. Hoje, cientistas usam imagens do crânio para investigar até o olfato desse felino.</p><a class="source" href="https://www.nhm.ac.uk/discover/news/2025/december/sabre-toothed-tiger-sense-smell-reconstructed-skull-scans.html">Museu de História Natural de Londres</a></li>
+          <li><strong>Gliptodontes</strong><i lang="la">Glyptodontinae</i><p>Esses parentes dos tatus tinham uma armadura feita de muitas placas de osso encaixadas como peças de um quebra-cabeça.</p><a class="source" href="https://www.amnh.org/exhibitions/permanent/primitive-mammals/glyptodonts">Museu Americano de História Natural</a></li>
+          <li><strong>Diprotodonte</strong><i lang="la">Diprotodon optatum</i><p>O maior marsupial conhecido viveu na Austrália. Imagine um parente dos vombates do tamanho de um rinoceronte!</p><a class="source" href="https://australian.museum/learn/australia-over-time/extinct-animals/diprotodon-optatum/">Museu Australiano</a></li>
         </ul>
       </section>
       <details class="fauna-details">
@@ -59,15 +65,16 @@
       <section class="fauna-feature">
         <h2>Peixe-palhaço</h2>
         <i lang="la">Amphiprion ocellaris</i>
-        <p>Ele se abriga entre os tentáculos das anêmonas.</p>
-        <p>Onde você procuraria o peixe-palhaço em um recife?</p>
+        <p>Os tentáculos da anêmona podem ferroar outros peixes. Os cientistas acreditam que uma camada de muco na pele ajuda a proteger o peixe-palhaço.</p>
+        <p>Se um predador se aproximar, onde o peixe-palhaço pode se esconder?</p>
+        <a class="source" href="https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/clownfish">Aquário de Monterey Bay</a>
       </section>
       <p class="lead">Há peixes que se abrigam nos recifes, peixes que nadam em cardumes e peixes que vivem longe da costa. Alguns produzem luz nas profundezas do oceano.</p>
       <section class="tree-group">
         <h2>Espécies que vivem hoje</h2>
         <ul>
           <li><strong>Tubarão-baleia</strong><i lang="la">Rhincodon typus</i><p>O maior peixe do mundo se alimenta filtrando pequenos organismos da água.</p></li>
-          <li><strong>Peixe-lua</strong><i lang="la">Mola mola</i><p>Seu corpo achatado parece não ter cauda. É o mais pesado entre os peixes ósseos e come águas-vivas.</p><a href="https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/ocean-sunfish">Aquário de Monterey Bay</a></li>
+          <li><strong>Peixe-lua</strong><i lang="la">Mola mola</i><p>Seu corpo achatado parece não ter cauda. Ele come águas-vivas e pode subir à superfície para se aquecer ao sol.</p><a href="https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/ocean-sunfish">Aquário de Monterey Bay</a></li>
           <li><strong>Peixe-dragão-folhado</strong><i lang="la">Phycodurus eques</i><p>Os prolongamentos que parecem folhas ajudam a camuflá-lo entre as algas da costa australiana. É parente do cavalo-marinho.</p><a href="https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/leafy-sea-dragon">Aquário de Monterey Bay</a></li>
         </ul>
       </section>
@@ -75,6 +82,11 @@
         <h2>Peixes extintos</h2>
         <ul>
           <li><strong>Megalodonte</strong><i lang="la">Otodus megalodon</i><p>Um enorme tubarão extinto. Seus dentes fósseis indicam que viveu nos oceanos até cerca de 3,6 milhões de anos atrás.</p><a href="https://www.nhm.ac.uk/discover/megalodon--the-truth-about-the-largest-shark-that-ever-lived.html">Museu de História Natural de Londres</a></li>
+          <li><strong>Peixe de cabeça blindada</strong><i lang="la">Cephalaspis lyelli</i><p>Há cerca de 400 milhões de anos, esse peixe já tinha um escudo na cabeça. E como comia sem mandíbula? Sugava o alimento.</p><a class="source" href="https://www.nhm.ac.uk/discover/prehistoric-fish-timeline.html">Museu de História Natural de Londres</a></li>
+          <li><strong>Peixe-mãe</strong><i lang="la">Materpiscis attenboroughi</i><p>Dentro do fóssil de uma fêmea, cientistas encontraram um filhote ainda ligado pelo cordão umbilical. Ele nasceria vivo!</p><a class="source" href="https://www.nhm.ac.uk/discover/prehistoric-fish-timeline.html">Museu de História Natural de Londres</a></li>
+          <li><strong>Dunkleósteo</strong><i lang="la">Dunkleosteus</i><p>Esse predador tinha placas de osso com bordas afiadas. Elas cortavam a comida como as lâminas de uma tesoura.</p><a class="source" href="https://www.nhm.ac.uk/discover/prehistoric-fish-timeline.html">Museu de História Natural de Londres</a></li>
+          <li><strong>Peixe da espiral</strong><i lang="la">Helicoprion</i><p>Os dentes cresciam em uma espiral na mandíbula de baixo. Vistos de lado, lembram uma concha de caracol.</p><a class="source" href="https://www.nhm.ac.uk/discover/prehistoric-fish-timeline.html">Museu de História Natural de Londres</a></li>
+          <li><strong>Gigante filtrador</strong><i lang="la">Leedsichthys</i><p>Mesmo enorme, comia bichinhos minúsculos. Estruturas parecidas com pentes nas brânquias separavam a comida da água.</p><a class="source" href="https://www.nhm.ac.uk/discover/prehistoric-fish-timeline.html">Museu de História Natural de Londres</a></li>
         </ul>
       </section>
       <details class="fauna-details">
@@ -99,6 +111,7 @@
       <section class="tree-group">
         <h2>Espécies que vivem hoje</h2>
         <ul>
+          <li><strong>Arara-azul-de-lear</strong><i lang="la">Anodorhynchus leari</i><p>Essa outra arara azul só vive naturalmente na Bahia. Seu alimento preferido é o coquinho do licuri. Proteger essa palmeira também ajuda a proteger a arara.</p><a href="https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/pan/pan-arara-azul-de-lear/2-ciclo/pan-arara-azul-de-lear-livro.pdf">ICMBio · Arara-azul-de-lear</a></li>
           <li><strong>Pinguim-imperador</strong><i lang="la">Aptenodytes forsteri</i><p>Forma colônias reprodutivas na Antártida e usa as asas para nadar.</p></li>
           <li><strong>Avestruz</strong><i lang="la">Struthio camelus</i><p>Usa as pernas longas para correr e vive na África.</p></li>
           <li><strong>Falcão-peregrino</strong><i lang="la">Falco peregrinus</i><p>Alcança velocidades muito altas em mergulho para capturar presas.</p></li>
@@ -107,11 +120,14 @@
         </ul>
       </section>
       <section class="tree-group">
-        <h2>Espécies extintas</h2>
+        <h2>Aves extintas</h2>
         <ul>
           <li><strong>Dodô</strong><i lang="la">Raphus cucullatus</i><p>Uma ave que não voava e vivia na ilha Maurício. Desapareceu no século XVII.</p><a href="https://www.amnh.org/exhibitions/permanent/biodiversity/dodo-bird">Museu Americano de História Natural</a></li>
           <li><strong>Pombo-passageiro</strong><i lang="la">Ectopistes migratorius</i><p>Era abundante na América do Norte. Martha, o último indivíduo conhecido, morreu em 1914.</p><a href="https://naturalhistory.si.edu/research/vertebrate-zoology/birds/collections-overview/martha-last-passenger-pigeon">Smithsonian</a></li>
           <li><strong>Arau-gigante</strong><i lang="la">Pinguinus impennis</i><p>Era uma ave marinha grande, incapaz de voar, que vivia no Atlântico Norte.</p><a href="https://www.si.edu/object/giant-auk%3Anmnhvz_8881311">Smithsonian</a></li>
+          <li><strong>Moa-gigante da Ilha Sul</strong><i lang="la">Dinornis robustus</i><p>Essa ave da Nova Zelândia não voava. As fêmeas eram tão maiores que os machos que os cientistas chegaram a classificá-los como espécies diferentes.</p><a class="source" href="https://www.nzbirdsonline.org.nz/species/south-island-giant-moa">New Zealand Birds Online</a></li>
+          <li><strong>Huia</strong><i lang="la">Heteralocha acutirostris</i><p>Dava para distinguir o casal pelo bico. O do macho era curto e forte, e o da fêmea era longo e curvado para baixo.</p><a class="source" href="https://www.nzbirdsonline.org.nz/species/huia">New Zealand Birds Online</a></li>
+          <li><strong>Águia-de-Haast</strong><i lang="la">Hieraaetus moorei</i><p>Essa águia caçava moas muito mais pesadas que ela. Marcas de garras nos ossos das moas ajudaram a desvendar esse hábito.</p><a class="source" href="https://www.nzbirdsonline.org.nz/species/haasts-eagle">New Zealand Birds Online</a></li>
         </ul>
       </section>
       <details class="fauna-details">

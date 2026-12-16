@@ -66,7 +66,7 @@ function topics(place,continent,photo,points,year){
 export default function FieldGuide({place,continent,photo,points=[],expedition=false,year}){
   const groups=topics(place,continent,photo,points,year);
   const [group,setGroup]=React.useState(-1),[idx,setIdx]=React.useState(0),[playing,setPlaying]=React.useState(false),[notice,setNotice]=React.useState('');
-  const mascot=React.useRef(null), media=React.useRef(null);
+  const listen=React.useRef(null), mascot=React.useRef(null), media=React.useRef(null);
   const active=groups[group],item=active?.items[idx],guide=active?.guide??'pingo';
   function stop(update=true){
     const current=media.current;
@@ -74,7 +74,7 @@ export default function FieldGuide({place,continent,photo,points=[],expedition=f
     if(current){cancelAnimationFrame(current.frame);current.audio?.pause();if(current.utterance)window.speechSynthesis?.cancel()}
     if(update){setPlaying(false);setNotice('')}
   }
-  React.useEffect(()=>{const hide=()=>{if(document.hidden)stop()};document.addEventListener('visibilitychange',hide);return()=>{document.removeEventListener('visibilitychange',hide);stop(false)}},[]);
+  React.useEffect(()=>{const silence=event=>{if(media.current&&event.target.closest?.("button")!==listen.current)stop()};document.addEventListener("click",silence,true);document.addEventListener("change",silence,true);const hide=()=>{if(document.hidden)stop()};document.addEventListener('visibilitychange',hide);return()=>{document.removeEventListener("click",silence,true);document.removeEventListener("change",silence,true);document.removeEventListener('visibilitychange',hide);stop(false)}},[]);
   function read(answer=item){
     if(media.current){stop();return}
     const current={};media.current=current;setNotice('');
@@ -109,7 +109,7 @@ export default function FieldGuide({place,continent,photo,points=[],expedition=f
     stop();
     setGroup(landscape);
     setIdx(andes);
-    read(groups[landscape].items[andes]);
+
   }
   if(expedition) return make('section',{className:'field-guide expedition','aria-labelledby':'expedition-title'},
     make('header',null,
@@ -122,7 +122,7 @@ export default function FieldGuide({place,continent,photo,points=[],expedition=f
         make('div',{className:'expedition-actions'},
           make('button',{type:'button',onClick:()=>document.getElementById('relevo-america')?.focus()},'Ver o relevo em 3D'),
           make(Link,{to:'/mapa'},'Descobrir outro lugar'),
-          make('button',{type:'button',onClick:()=>read()},playing?'Parar áudio':'Ouvir Nilo')),
+          make('button',{type:'button',ref:listen,onClick:()=>read()},playing?'Parar áudio':'Ouvir Nilo')),
         notice&&make('p',{role:'status'},notice)),
       make('figure',null,make('img',{src:new URL('../images/guide-maps/america.svg#andes',import.meta.url).href,alt:'Mapa da América com os Andes destacados em laranja junto ao oceano Pacífico',width:320,height:188}),
         make('figcaption',null,'Andes em laranja')))));
@@ -133,5 +133,5 @@ export default function FieldGuide({place,continent,photo,points=[],expedition=f
     item&&make('div',{className:'guide-answer'},active.items.length>1?make('label',null,'Sua pergunta',make('select',{value:idx,onChange:e=>{stop();setIdx(Number(e.target.value))}},active.items.map((it,i)=>make('option',{key:i,value:i},it.q)))):make('strong',null,item.q),
       make('div',{'aria-live':'polite'},make('p',null,item.reply),
         item.map&&make('figure',null,make('img',{key:place.id+item.map,src:new URL('../images/guide-maps/'+place.id+'.svg'+(item.map==='area'?'':'#'+item.map),import.meta.url).href,alt:item.caption,width:320,height:188}),make('figcaption',null,item.caption))),
-      make('button',{type:'button',onClick:()=>read()},playing?'Parar':'Ouvir '+names[guide]),notice&&make('p',{role:'status'},notice)));
+      make('button',{type:'button',ref:listen,onClick:()=>read()},playing?'Parar':'Ouvir '+names[guide]),notice&&make('p',{role:'status'},notice)));
 }
