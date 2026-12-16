@@ -78,8 +78,6 @@ const BackgroundStars=React.memo(function BackgroundStars(){
       const boxes=Array.from(cover.querySelectorAll(".ink-title,.cover-sketch,.tools,.launch-row"),el=>el.getBoundingClientRect());
       boxes.push({left:band.left+.23*band.width,right:band.right-.23*band.width,
         top:band.top-8,bottom:band.bottom+12});
-      const launch=cover.querySelector(".launch-row").getBoundingClientRect();
-      boxes.push({left:-Infinity,right:Infinity,top:launch.top-6,bottom:launch.bottom+6});
       const constellation=cover.querySelector(".sky-figure").getBoundingClientRect();
       boxes.push(constellation);
       const frame=layer.current.getBoundingClientRect();
@@ -112,7 +110,6 @@ const BackgroundStars=React.memo(function BackgroundStars(){
           count++;
         }
       }
-      layer.current.querySelector(".side-stars").innerHTML=lights.join("");
       positions.forEach((p,i)=>{
         const x=p.x+p.width/2,y=p.y+p.height/2,rx=p.width/2,ry=p.height/2;
         if(free(x,y,rx,ry)&&inside(x,y,rx,ry)&&apart(x,y,rx)){
@@ -135,6 +132,30 @@ const BackgroundStars=React.memo(function BackgroundStars(){
         stars[i].style.visibility="hidden";
       });
 
+      // Fill the largest remaining gaps first. Fixed offsets keep the sky stable on resize.
+      const pockets=[];
+      const limit=Math.min(36,Math.round(frame.width*frame.height/19000));
+      for(let i=1;i<=limit*18;i++){
+        const x=frame.left+frame.width*((i*.75487767)%1);
+        const y=frame.top+frame.height*((i*.56984029)%1);
+        if(x<frame.left+36||!inside(x,y,6,6)||!free(x,y,6,6,9))continue;
+        let room=Infinity;
+        for(const [u,v,r] of parked)room=Math.min(room,Math.hypot(x-u,y-v)-r);
+        if(room>24)pockets.push({x,y,room});
+      }
+      pockets.sort((a,b)=>b.room-a.room);
+      let added=0;
+      for(const {x,y,room} of pockets){
+        if(added>=limit)break;
+        const sparkle=added%3===0&&room>32;
+        if(!apart(x,y,sparkle?13:9))continue;
+        parked.push([x,y,sparkle?9:5]);
+        const size=sparkle?1+(added%5)*.12:1.3+(added%4)*.32;
+        lights.push(`<g transform="translate(${x-frame.left} ${y-frame.top}) rotate(${added%2?12:-10})" opacity=".85">`+
+          (sparkle?`<path transform="scale(${size})" d="M0-6Q1-1 5 0Q1 1 0 6Q-1 1-5 0Q-1-1 0-6Z"/>`:`<circle r="${size}"/>`)+'</g>');
+        added++;
+      }
+      layer.current.querySelector(".side-stars").innerHTML=lights.join("");
     }
     const observer=new ResizeObserver(arrange);
     observer.observe(cover);

@@ -6,6 +6,10 @@ const backgrounds = {
   "Padrão":"Padrão", "Amarelo neutro":"Amarelo", Rosa:"Rosa", Azul:"Azul",
   Menta:"Verde", Lilás:"Roxo", Pêssego:"Pêssego"
 };
+const themeOrder = {
+  Explorador: ["Padrão", "Azul", "Amarelo neutro", "Lilás", "Pêssego", "Rosa"],
+  Exploradora: ["Padrão", "Rosa", "Lilás", "Pêssego", "Amarelo neutro", "Menta", "Azul"],
+};
 const eyes={"Café":"#392c28",Mel:"#c67b26",Castanho:"#885233",Verde:"#39876b",Azul:"#3999d4",Cinza:"#8298a5",Violeta:"#9764ce"};
 const skin = {
   Porcelana: "#f7dfcd", Clara: "#f5cda8", Pêssego: "#edbead", Bege: "#dbb295",
@@ -180,8 +184,8 @@ export function CharacterEditor({ role, onSave, onClose, submitLabel = "Salvar p
           h("option",null,"Explorador"),h("option",null,"Exploradora")),
       h("label",{className:"theme-switch"},"Cor do tema",h("select",{
         "aria-label":"Cor do tema",value:character.background,onChange:e=>set("background",e.target.value)
-      },Object.entries(backgrounds).filter(([id])=>feminine || id!=="Menta").map(([id,name])=>
-        h("option",{key:id,value:id},name)))),
+      },themeOrder[character.role].map(id=>
+        h("option",{key:id,value:id},backgrounds[id])))),
         ["Roupa","Rosto","Óculos"].includes(page)&&h("div",{className:"detail-view"},
           h(CharacterPortrait,{character,glassesPreview:page!=="Roupa",outfitPreview:page==="Roupa"}))),
       h("div",{className:"sketch-tabs",role:"group","aria-label":"Personalizar"},Object.keys(panels).map(label=>
