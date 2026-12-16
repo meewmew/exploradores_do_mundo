@@ -75,7 +75,7 @@ const BackgroundStars=React.memo(function BackgroundStars(){
       if(!bounds.width)return;
       // Cover the full range of Mundi's poses, including the telescope and boots.
       const band=art.getBoundingClientRect();
-      const boxes=Array.from(cover.querySelectorAll(".ink-title,.cover-sketch,.tools,.launch-row,.sky-test"),el=>el.getBoundingClientRect());
+      const boxes=Array.from(cover.querySelectorAll(".ink-title,.cover-sketch,.tools,.launch-row"),el=>el.getBoundingClientRect());
       boxes.push({left:band.left+.23*band.width,right:band.right-.23*band.width,
         top:band.top-8,bottom:band.bottom+12});
       const launch=cover.querySelector(".launch-row").getBoundingClientRect();
@@ -150,19 +150,6 @@ const BackgroundStars=React.memo(function BackgroundStars(){
   },[]);
   return h("span",{ref:layer,className:"star-layer","aria-hidden":true,dangerouslySetInnerHTML:{__html:stars+'<svg class="side-stars" width="100%" height="100%"></svg>'}});
 });
-function testSky(event){
-  const cover=event.currentTarget.closest(".journal");
-  const clock=cover.querySelector(".star-layer").getAnimations().find(a=>a.animationName==="night-stars");
-  if(!clock)return;
-  const elapsed=clock.currentTime??0;
-  const phase=elapsed%60000;
-  const target=phase>=21000&&phase<55000?68000:35000;
-  const time=elapsed-phase+target;
-  for(const animation of cover.getAnimations({subtree:true})){
-    if(animation.effect.getTiming().duration===60000)animation.currentTime=time;
-  }
-  cover.dispatchEvent(new Event("skychange"));
-}
 export default function Home(){
   const cover = useCoverScene();
   const journey=useJourney(), navigate=useNavigate(), data=useData();
@@ -186,9 +173,6 @@ export default function Home(){
   }
   return h("main",{className:"role-choice journal","aria-labelledby":"choose-title"},
     h(NightSky),
-    h("button",{type:"button",className:"sky-test",onClick:testSky,title:"Alternar dia e noite","aria-label":"Alternar dia e noite para teste"},
-      h("svg",{viewBox:"0 0 24 24",width:20,height:20,fill:"none",stroke:"currentColor",strokeWidth:1.8,"aria-hidden":true},
-        h("path",{d:"M20.5 15A9 9 0 0 1 9 3.5 9 9 0 1 0 20.5 15Z M17 3v6m-3-3h6",strokeLinecap:"round",strokeLinejoin:"round"}))),
     h(BackgroundStars),
     h("span",{className:"role-sun","aria-hidden":true},h(CoverMoon,{scene:cover.scene})),h(CoverPlane),
     h("h1",{id:"choose-title",className:"ink-title"},
