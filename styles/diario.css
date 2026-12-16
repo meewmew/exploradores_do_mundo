@@ -54,7 +54,7 @@ body:has(.journal,.adventure-map-page,.continent-page,.activity-page),body.secre
 .travel-dialog>div{padding:32px 22px}
 .travel-dialog::backdrop{background:#183547a8}
 .travel-dialog h2{font:650 32px/1.1 Fredoka,sans-serif;margin:0 30px 15px;color:var(--ink)}
-.exit-book{position:absolute;right:10px;top:10px;font-size:26px}
+.exit-book{position:absolute;right:10px;top:10px}
 .route-choice{display:block;width:100%;padding:15px 8px 20px;font-size:24px;margin:18px 0 0}
 .route-choice small{display:block;font:600 16px Nunito,sans-serif}
 .classroom{background:#fffdf5;box-shadow:0 5px var(--ink)}
@@ -274,7 +274,6 @@ body.flag-journal .secret-sheet #round-options button:not(:disabled):hover,#root
  .flag-journal #round-options{grid-template-columns:1fr}
  .postcard{width:85%}
  #root .arrival-options .button{font-size:16px;padding:10px 5px}
- .travel-dialog .exit-book{width:40px;min-height:40px;padding:0}
  .travel-dialog>div>.character-portrait{width:36px;height:36px;top:12px;left:10px}
 }
 @media(prefers-reduced-motion:no-preference){
@@ -426,4 +425,23 @@ html[data-explorer-theme="explorador"] .page-flight .cover-transition-wave::afte
     justify-content:center;padding-block:68px;
   }
   .travel-dialog[aria-label="Quem vai viajar?"] h2 {margin:0}
+}
+
+/* O contorno é compacto. A área de toque continua com 44 × 44 px. */
+#root :is(.travel-dialog .exit-book,.character-editor-close,.instructions-dialog-heading .button){
+  box-sizing:border-box;
+  display:grid;
+  place-items:center;
+  width:30px;min-width:30px;height:30px;min-height:30px;
+  padding:0;margin:7px;
+  border-width:1.5px;border-radius:9px;
+  box-shadow:0 1px currentColor;
+  font:550 19px/1 Fredoka,sans-serif;
+}
+#root .instructions-dialog-heading .button{position:relative}
+#root :is(.travel-dialog .exit-book,.character-editor-close,.instructions-dialog-heading .button)::after{
+  content:"";position:absolute;inset:-9px;
+}
+#root :is(.travel-dialog .exit-book,.character-editor-close,.instructions-dialog-heading .button):focus-visible{
+  outline:2px solid var(--focus);outline-offset:2px;
 }

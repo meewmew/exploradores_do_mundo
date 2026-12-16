@@ -38,5 +38,3 @@
 
 .fauna-feature h2 { color: var(--accent); margin: 0; }
 .fauna-feature p { margin: .4rem 0 0; }
-.fauna-details { margin-top: 1.25rem; }
-.fauna-details summary { color: var(--accent); font-weight: 700; cursor: pointer; }
