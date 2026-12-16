@@ -8,6 +8,17 @@ import {guideContinentFacts} from './guide-continent-facts.js';
 const names={pingo:'Pingo',cora:'Cora',nilo:'Nilo',lina:'Lina',tito:'Tito'};
 const andean=new Set(['PER','BOL','CHL','ARG','ECU','COL','VEN']);
 const andesSpeech='Os Andes são uma longa cadeia de montanhas na América do Sul. Olhe o lado oeste do mapa, perto do oceano Pacífico. Consegue encontrar a fileira de picos?';
+const actionPaths={
+  relief:'M2 19 10 4l4.5 8 2.5-4 5 11ZM7 10l3 2 3-2m1.5 2 2 3.5',
+  map:'m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16m6-14v16',
+  audio:'M3 9h4l5-4v14l-5-4H3Zm13-1q4 4 0 8m3-11q7 7 0 14',
+  stop:'M5 5h14v14H5Z',
+};
+function actionIcon(name){
+  return React.createElement('svg',{width:20,height:20,viewBox:'0 0 24 24','aria-hidden':true,
+    fill:name==='stop'?'currentColor':'none',stroke:'currentColor',strokeWidth:1.8,
+    strokeLinecap:'round',strokeLinejoin:'round'},React.createElement('path',{d:actionPaths[name]}));
+}
 const text=v=>Array.isArray(v)?v.filter(Boolean).join(' '):v;
 function topics(place,continent,photo,points,year){
   const groups=[];
@@ -120,9 +131,9 @@ export default function FieldGuide({place,continent,photo,points=[],expedition=f
     make('div',{id:'expedition-result','aria-live':'polite'},foundAndes&&make('div',{className:'expedition-result'},
       make('div',null,make('h3',{ref:resultHeading,tabIndex:-1},'Descoberta: Cordilheira dos Andes'),make('p',null,item.reply),
         make('div',{className:'expedition-actions'},
-          make('button',{type:'button',onClick:()=>document.getElementById('relevo-america')?.focus()},'Ver o relevo em 3D'),
-          make(Link,{to:'/mapa'},'Descobrir outro lugar'),
-          make('button',{type:'button',ref:listen,onClick:()=>read()},playing?'Parar áudio':'Ouvir Nilo')),
+          make('button',{type:'button',onClick:()=>document.getElementById('relevo-america')?.focus()},actionIcon('relief'),'Ver relevo 3D'),
+          make(Link,{to:'/mapa'},actionIcon('map'),'Outro lugar'),
+          make('button',{type:'button',ref:listen,onClick:()=>read()},actionIcon(playing?'stop':'audio'),playing?'Parar áudio':'Ouvir Nilo')),
         notice&&make('p',{role:'status'},notice)),
       make('figure',null,make('img',{src:new URL('../images/guide-maps/america.svg#andes',import.meta.url).href,alt:'Mapa da América com os Andes destacados em laranja junto ao oceano Pacífico',width:320,height:188}),
         make('figcaption',null,'Andes em laranja')))));
