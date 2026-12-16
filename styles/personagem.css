@@ -85,3 +85,11 @@ body dialog.sketchbook .character-preview select.role-switch {
   border:2px solid var(--ink);border-radius:12px;color:var(--ink);
   background-color:var(--paper);font:600 16px Fredoka,sans-serif;
 }
+body dialog.sketchbook select:focus {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+@media (forced-colors: active) {
+  body dialog.sketchbook select:focus { outline: 2px solid Highlight; outline-offset: -3px; }
+}
