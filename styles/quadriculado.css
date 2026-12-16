@@ -99,11 +99,11 @@ html[data-background] body {
 
 html[data-background] #root #content :is(h1:not(.ink-title),h2,h3,.discovery-lead,.field,.settings-page p,.settings-page summary,.locked-page p,.back-link),
 html[data-background] body :is(.secret-sheet,.sources-page,.site-footer a) {color:var(--ink)!important}
-html[data-background] #root #content :is(.button.primary,.button.secondary,.tools button,.pass,.choose-place,.map-view-tabs,.discovery-state,.settings-page select,.globe-actions button):not(:disabled),
+html[data-background] #root #content :is(.button.primary:not(.sketchbook *),.button.secondary:not(.sketchbook *),.tools button,.pass,.choose-place,.map-view-tabs,.discovery-state,.settings-page select,.globe-actions button):not(:disabled),
 html[data-background] body :is(.travel-dialog .button,.travel-dialog .exit-book,.sky-test) {
   background-color:var(--bg-desk)!important;color:var(--ink)!important;border-color:var(--ink)!important;
 }
-html[data-background] #root #content :is(.button.primary,.map-view-tabs button[aria-selected="true"]):not(:disabled) {
+html[data-background] #root #content :is(.button.primary:not(.sketchbook *),.map-view-tabs button[aria-selected="true"]):not(:disabled) {
   background:var(--sunny)!important;color:var(--ink)!important;
 }
 html[data-background] #root .globe-stage {background:radial-gradient(var(--paper),var(--bg-desk))!important}
@@ -147,4 +147,11 @@ html[data-background] body :is(.instructions-dialog-heading,.instructions-dialog
 }
 body dialog.sketchbook[data-background]:not([data-background="Padrão"]) :is(select,input:not([type=color]),.sketch-footer button:not(.primary)) {
  background:var(--paper);color:var(--ink);border-color:var(--ink);
+}
+
+body dialog.sketchbook .sketch-footer button.secondary {
+  background:var(--paper)!important; color:var(--ink)!important; border-color:var(--ink)!important;
+}
+body dialog.sketchbook[data-background="Padrão"] .character-controls :is(select,input:not([type=color])) {
+  background:var(--paper); color:var(--ink); border-color:var(--ink);
 }

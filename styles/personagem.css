@@ -93,3 +93,25 @@ body dialog.sketchbook select:focus {
 @media (forced-colors: active) {
   body dialog.sketchbook select:focus { outline: 2px solid Highlight; outline-offset: -3px; }
 }
+body dialog.sketchbook .theme-switch {
+  display:grid;gap:2px;width:min(100%,150px);font:600 15px Fredoka,sans-serif;min-width:0
+}
+body dialog.sketchbook .theme-switch select {
+  width:100%;min-width:0;min-height:40px;padding:5px;border:2px solid var(--ink);
+  border-radius:12px;color:var(--ink);background:var(--paper);font:600 16px Fredoka,sans-serif
+}
+@media(max-width:730px) and (orientation:portrait), (max-width:730px) and (min-height:541px) {
+  body dialog.sketchbook .character-preview {
+    grid-template-columns:repeat(2,minmax(0,150px));align-items:end;column-gap:8px
+  }
+  .sketchbook .character-preview .detail-view {grid-row:1;align-self:center;max-width:130px}
+  .sketchbook .character-preview:not(:has(.detail-view))>svg {grid-column:1/-1;justify-self:center}
+  .sketchbook .character-preview :is(.role-switch,.theme-switch) {grid-row:2}
+  .sketchbook .theme-switch {grid-column:2}
+}
+@media(max-height:540px) and (orientation:landscape) {
+  body dialog.sketchbook .character-preview {gap:3px;max-height:100%;overflow:auto}
+}
+@media(min-width:731px) and (min-height:541px) {
+  body dialog.sketchbook .character-preview {max-height:100%;overflow:auto}
+}

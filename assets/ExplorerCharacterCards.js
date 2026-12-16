@@ -144,10 +144,6 @@ export function CharacterEditor({ role, onSave, onClose, submitLabel = "Salvar p
   const panels={
     Rosto:()=>h(React.Fragment,null,
       h("label",null,"Apelido (opcional)",h("input",{value:character.name,maxLength:24,onChange:e=>set("name",e.target.value)})),
-      h("label",null,"Tema",h("select",{
-        value:character.background,onChange:e=>set("background",e.target.value)
-      },Object.entries(backgrounds).filter(([id])=>feminine || id!=="Menta").map(([id,name])=>
-        h("option",{key:id,value:id},name)))),
       select("Expressão","expression",expressions),swatches("Tom de pele","skin",skin),
       swatches("Cor dos olhos","eyeColor",eyes),color("eyeColor","Outra cor para os olhos",eye)),
     Cabelo:()=>h(React.Fragment,null,
@@ -182,6 +178,10 @@ export function CharacterEditor({ role, onSave, onClose, submitLabel = "Salvar p
       h("div",{className:"character-preview"},
         h(CharacterPortrait,{character}),h("select",{className:"role-switch","aria-label":"Tipo de personagem",value:character.role,onChange:switchRole},
           h("option",null,"Explorador"),h("option",null,"Exploradora")),
+      h("label",{className:"theme-switch"},"Cor do tema",h("select",{
+        "aria-label":"Cor do tema",value:character.background,onChange:e=>set("background",e.target.value)
+      },Object.entries(backgrounds).filter(([id])=>feminine || id!=="Menta").map(([id,name])=>
+        h("option",{key:id,value:id},name)))),
         ["Roupa","Rosto","Óculos"].includes(page)&&h("div",{className:"detail-view"},
           h(CharacterPortrait,{character,glassesPreview:page!=="Roupa",outfitPreview:page==="Roupa"}))),
       h("div",{className:"sketch-tabs",role:"group","aria-label":"Personalizar"},Object.keys(panels).map(label=>

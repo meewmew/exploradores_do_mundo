@@ -35,7 +35,6 @@ function randomFlight(route,width,height) {
 }
 
 export default function CoverPlane() {
-  const track = React.useRef(null);
   const plane = React.useRef(null);
   const icon = React.useRef(null);
   const trail = React.useRef(null);
@@ -65,7 +64,6 @@ export default function CoverPlane() {
       const side = choices[Math.floor(Math.random()*choices.length)];
       previousSide=side;
       bag.splice(bag.indexOf(side),1);
-      const path = track.current;
       const rect=sky.getBoundingClientRect();
       const avoid=Array.from(sky.parentElement.querySelectorAll(".cover-sketch, .ink-title, .launch-row"),el=>el.getBoundingClientRect());
       // Reserve space for the moving icon and its glow.
@@ -105,9 +103,28 @@ export default function CoverPlane() {
           points=[start,y(),width*(side===0?.26:.74),y(),width*(side===0?.74:.26),y(),width-start,y()];
         }
       }
-      path.setAttribute("d","M"+points.slice(0,2).join(" ")+" C"+points.slice(2).join(" "));
-      const length = path.getTotalLength();
-      const position = distance => path.getPointAtLength(distance);
+      // Sample the curve once, then reuse arc lengths for the plane and trail.
+      const [x0,y0,x1,y1,x2,y2,x3,y3]=points;
+      const curve=[];
+      let length=0;
+      for(let i=0;i<=128;i++){
+        const t=i/128,u=1-t;
+        const x=u**3*x0+3*u*u*t*x1+3*u*t*t*x2+t**3*x3;
+        const y=u**3*y0+3*u*u*t*y1+3*u*t*t*y2+t**3*y3;
+        if(i) length+=Math.hypot(x-curve[i-1].x,y-curve[i-1].y);
+        curve.push({x,y,length});
+      }
+      function position(distance){
+        let lo=0,hi=curve.length-1;
+        while(hi-lo>1){
+          const mid=(lo+hi)>>1;
+          if(curve[mid].length<distance) lo=mid;
+          else hi=mid;
+        }
+        const a=curve[lo],b=curve[hi];
+        const t=(distance-a.length)/(b.length-a.length||1);
+        return {x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t};
+      }
       const facing = points[6] > points[0] ? 1 : -1;
       let previousAngle;
       const upright = [];
@@ -156,12 +173,10 @@ export default function CoverPlane() {
   }, []);
 
 
-  // Keep moving layers small. The invisible path is only sampled once per flight.
   const art = (className,children) => jsx.jsx("svg",{
     className,viewBox:"-24 -24 48 48",width:48,height:48,children
   });
   return jsx.jsxs("div",{className:"cover-plane","aria-hidden":true,children:[
-    jsx.jsx("svg",{width:0,height:0,children:jsx.jsx("path",{ref:track,fill:"none",stroke:"none"})}),
     jsx.jsx("div",{ref:trail,children:Array.from({length:19},(_,index)=>
       jsx.jsx("svg",{width:10,height:10,viewBox:"-5 -5 10 10",className:"cover-plane-spark",
         children:jsx.jsx("path",{d:"M0-4 1-1 4 0 1 1 0 4-1 1-4 0-1-1Z"})},index))}),

@@ -1605,9 +1605,8 @@ html[data-paper-turn="back"]::view-transition-new(root) {
 html[data-paper-turn="back"]::view-transition-new(root) { animation-direction: reverse; }
 
 @keyframes turn-notebook-page {
-  from { transform: perspective(1300px) rotateY(0deg); box-shadow: 0 0 0 #233e6000; }
-  55% { box-shadow: 16px 0 25px #233e6038; }
-  to { transform: perspective(1300px) rotateY(-89deg); box-shadow: 2px 0 8px #233e601a; }
+  from { transform: perspective(1300px) rotateY(0deg); }
+  to { transform: perspective(1300px) rotateY(-89deg); }
 }
 
 .cover-sketch svg { display: block; width: 100%; }

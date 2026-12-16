@@ -143,9 +143,7 @@ html[data-explorer-theme=explorador] .cover-plane-spark{fill:#49bba6}
   filter:drop-shadow(0 0 2px var(--star-light)) drop-shadow(0 0 7px var(--sky-blue))
  }
  .shooting-star{animation:comet-arrival 60s ease-in-out infinite}
- .night-stars>g,.constellation circle{animation:twinkle 3.6s ease-in-out infinite alternate}
- .night-stars>g:nth-child(3n),.constellation circle:nth-child(odd){animation-delay:-2.4s;animation-duration:2.7s}
- .night-stars>g:nth-child(3n+1){animation-delay:-1s;animation-duration:4.8s}
+ .star-layer .night-stars,.constellation{animation:twinkle 3.6s ease-in-out infinite alternate}
  .journal .ink-title>span:first-child{animation:journal-ink 60s ease-in-out infinite}
  .journal .ink-title>span+span{animation:journal-moonlight 60s ease-in-out infinite}
  @keyframes twinkle{from{opacity:.54}to{opacity:1}}
@@ -282,10 +280,10 @@ body.flag-journal .secret-sheet #round-options button:not(:disabled):hover,#root
 @media(prefers-reduced-motion:no-preference){
  .postcard .seal{animation:stamp-in .42s .3s both}
  .card-flip{transition:transform .32s ease-in-out}
- .travel-dialog[open],.flag-journal .secret-sheet,#root .exploration-board,.arrival{
-  transform-origin:10% 50%;animation:open-page .36s ease-out
+ html:not([data-paper-turn]) :is(.travel-dialog[open],.flag-journal .secret-sheet,#root .exploration-board,.arrival){
+  transform-origin:10% 50%;animation:open-page .22s ease-out
  }
- @keyframes open-page{from{opacity:0;transform:perspective(950px) rotateY(-12deg)}to{opacity:1;transform:none}}
+ @keyframes open-page{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
 }
 @media(prefers-reduced-motion:reduce){
  .journal .cover-sketch,.journal .play-now,.route-choice{transition:none}
