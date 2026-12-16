@@ -23,3 +23,52 @@
 .model-ar-action { min-width: 0; display: grid; justify-items: end; gap: .35rem; }
 .model-ar-action p { max-width: 24ch; margin: .5rem 0 0; }
 .map-marker-link { min-height: 44px; display: inline-flex; align-items: center; font-size: .875rem; }
+
+body:has(.camera-preview[open]) { overflow: hidden; }
+.camera-preview {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #102940;
+  overflow: hidden;
+  color: #102940;
+}
+.camera-preview video, .camera-preview model-viewer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  touch-action: none;
+  --progress-bar-height: 0px;
+}
+.camera-preview button, .camera-preview p {
+  position: absolute;
+  background: var(--surface-warm, #fff8e9);
+  color: inherit;
+  padding: .75rem 1rem;
+  border-radius: 1.5rem;
+  font: 600 1rem/1.3 var(--font-body, system-ui);
+  box-shadow: 0 2px 8px #10294040;
+}
+.camera-preview button {
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(1rem, env(safe-area-inset-right));
+  min-height: 44px;
+  border: 1px solid currentColor;
+  cursor: pointer;
+}
+.camera-preview p {
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  inset-inline: 1rem;
+  margin: 0 auto;
+  width: fit-content;
+  text-align: center;
+  pointer-events: none;
+}

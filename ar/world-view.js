@@ -48,7 +48,7 @@ export async function createWorldView({ session, overlay, status, reset, place, 
   light.position.set(1, 3, 2);
   scene.add(anchor, ring, light, new THREE.AmbientLight(0xffffff, 1));
   let positioned = false, placing = false, hitTest;
-  let radius = 0, bottom = 0, transform = initialARTransform(), owned;
+  let radius = 0, bottom = 0, displayRadius = .35, transform = initialARTransform(), owned;
   const up = new THREE.Vector3(0, 1, 0), toCamera = new THREE.Vector3();
   const wallX = new THREE.Vector3(), wallZ = new THREE.Vector3(), wallBasis = new THREE.Matrix4();
   const planeNormal = new THREE.Vector3(), planeRotation = new THREE.Quaternion();
@@ -61,7 +61,7 @@ export async function createWorldView({ session, overlay, status, reset, place, 
   }
   function updateModel() {
     if (!radius) return;
-    const scale = .53 * transform.scale / radius;
+    const scale = displayRadius * transform.scale / radius;
     model.scale.setScalar(scale);
     model.position.y = bottom * scale;
     model.rotation.y = transform.rotation * Math.PI / 180;
@@ -86,7 +86,7 @@ export async function createWorldView({ session, overlay, status, reset, place, 
   reset.onclick = () => {
     positioned = placing = false;
     surfaceSeenAt = -Infinity;
-    place.textContent = 'Escolher posição';
+    place.textContent = 'Fixar em superfície';
     transform = initialARTransform();
     updateModel();
   };
@@ -103,7 +103,20 @@ export async function createWorldView({ session, overlay, status, reset, place, 
     if (performance.now() - surfaceSeenAt > 500) return;
     placeOnSurface();
   };
+  function placeInFront(pose) {
+    // The terrain lies in XZ. Turn its top towards the first viewing direction
+    // once, then keep this transform in local XR space as the phone moves.
+    const distance = 1.2;
+    const projection = pose.views[0].projectionMatrix;
+    displayRadius = Math.min(.45, .76 * distance / Math.max(projection[0], projection[5]));
+    anchor.quaternion.copy(pose.transform.orientation);
+    anchor.position.set(0, 0, -distance).applyQuaternion(anchor.quaternion).add(pose.transform.position);
+    anchor.rotateX(Math.PI / 2);
+    positioned = true;
+    updateModel();
+  }
   function placeOnSurface() {
+    displayRadius = .35;
     anchor.position.copy(ring.position);
     anchor.quaternion.copy(ring.quaternion);
     placing = false;
@@ -160,9 +173,9 @@ export async function createWorldView({ session, overlay, status, reset, place, 
     const pose = reference && frame.getViewerPose(reference);
     const tracked = pose && !pose.emulatedPosition;
     if (!tracked) surfaceSeenAt = -Infinity;
-    if (tracked && (!positioned || placing) && showSurface(frame, reference, pose)) {
+    if (tracked && radius && !positioned && !placing) placeInFront(pose);
+    if (tracked && placing && showSurface(frame, reference, pose)) {
       surfaceSeenAt = performance.now();
-      if (!placing) placeOnSurface();
     }
     const canPlace = placing && performance.now() - surfaceSeenAt <= 500;
     ring.visible = canPlace;
@@ -172,8 +185,8 @@ export async function createWorldView({ session, overlay, status, reset, place, 
     status.hidden = anchor.visible;
     if (!anchor.visible) {
       const message = canPlace ? 'Toque em Colocar aqui para fixar o mapa.'
-        : positioned && !placing && !tracked ? 'Mova o celular devagar para recuperar o rastreamento.'
-        : positioned && !placing ? 'Carregando o mapa 3D…'
+        : !radius ? 'Carregando o mapa 3D…'
+        : !tracked ? 'Mova o celular devagar para recuperar o rastreamento.'
         : 'Mova o celular devagar e aponte para o chão ou uma mesa. Você também pode apontar para uma parede.';
       if (status.textContent !== message) status.textContent = message;
     }
@@ -197,11 +210,16 @@ export async function createWorldView({ session, overlay, status, reset, place, 
   try {
     await renderer.xr.setSession(session);
     signal.throwIfAborted();
-    if (!session.requestHitTestSource) throw new DOMException('WebXR Hit Test indisponível.', 'NotSupportedError');
-    const viewerSpace = await session.requestReferenceSpace('viewer');
-    hitTest = await session.requestHitTestSource({ space: viewerSpace, entityTypes: ['plane'] });
-    signal.throwIfAborted();
     renderer.setAnimationLoop(draw);
+    if (session.requestHitTestSource) {
+      session.requestReferenceSpace('viewer')
+        .then(space => session.requestHitTestSource({ space, entityTypes: ['plane'] }))
+        .then(source => {
+          if (signal.aborted) return source.cancel();
+          hitTest = source;
+          place.hidden = !radius;
+        }).catch(() => { /* Placement in front works without plane detection. */ });
+    }
     if (!object) {
       const response = await fetchModel(file, { signal });
       if (!response.ok) throw new Error('Falha ao carregar o relevo.');
@@ -217,7 +235,7 @@ export async function createWorldView({ session, overlay, status, reset, place, 
     mesh.position.sub(center);
     model.add(mesh);
     updateModel();
-    place.hidden = false;
+    place.hidden = !hitTest;
     return { dispose };
   } catch (error) {
     dispose();
