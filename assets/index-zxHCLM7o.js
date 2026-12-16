@@ -490,10 +490,11 @@ export function chooseMode(free){
 async function startExploration() {
   try{chooseMode(!qrArrival && sessionStorage.getItem(modeKey)==="free")}catch{}
   if (qrArrival) {
-    const known = await go.isUnlocked(qrArrival);
+    // O link validado da folha já corresponde à primeira leitura do QR.
+    await go.unlock(qrArrival);
     storeInstructions(true);
     qrUrl.searchParams.delete("continente");
-    qrUrl.hash = (known ? "/continente/" : "/qr/") + qrArrival;
+    qrUrl.hash = "/continente/" + qrArrival;
     window.history.replaceState(window.history.state, "", qrUrl);
   }
   Hg.createRoot(document.getElementById("root")).render(U.jsx(nS,{}));

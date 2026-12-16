@@ -8,7 +8,7 @@ Na ficha de um continente ou país com relevo, toque em **Ver com a câmera** e 
 
 ## Folhas e QR codes
 
-O QR abre a ficha do continente. Para o relevo acompanhar a folha, toque em **Usar marcador da folha** na ficha do continente e enquadre o quadrado preto inteiro. [Baixar as folhas dos seis continentes em PDF](https://meewmew.github.io/exploradores_do_mundo/print/todos-continentes-A4.pdf)
+Ao abrir o link do QR da folha, você recebe o carimbo da turma e já entra na ficha do continente. O mesmo vale para quem receber o link compartilhado. Abrir de novo não duplica o carimbo. Para o relevo acompanhar a folha, toque em **Ver 3D na folha** e enquadre o quadrado preto inteiro. [Baixar as folhas dos seis continentes em PDF](https://meewmew.github.io/exploradores_do_mundo/print/todos-continentes-A4.pdf)
 
 ## Atividades
 

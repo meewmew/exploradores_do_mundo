@@ -16,6 +16,7 @@ let scene,marker,model,stableTimer,foundAt=0,stopped=false,transformState=initia
 let lateralOffset,screenRight,inverseMarker,frontRotation,markerRotation,faceCameraPitch;
 let pinchProjection;
 let facingReady=false;
+let terrainRadius=0, markerScale=1.6;
 let countryAnchor,countryRadius=1,countryCameraReady=false;
 const markerLossDelay=650;
 const markerRotationResponse=110;
@@ -37,6 +38,20 @@ function loadMarkerLibrary(){
 }
 function updateProjectionBounds(){const rect=scene?.renderer?.domElement?.getBoundingClientRect();if(rect){projectionBounds.left=rect.left;projectionBounds.top=rect.top;projectionBounds.width=rect.width;projectionBounds.height=rect.height;if(countryCamera&&modelReady)transform();}}
 function hidePoints(){for(const point of pointEntries)point.button.hidden=true;}
+function fitMarker(){
+ if(!terrainRadius)return;
+ // AR.js can crop a wide canvas to a narrow phone screen. Fit the relief to
+ // the visible area once, so moving closer still enlarges it naturally.
+ const camera=scene.camera;
+ const center=trackedAnchor.object3D.getWorldPosition(new AFRAME.THREE.Vector3());
+ const depth=-camera.worldToLocal(center).z;
+ const projection=camera.projectionMatrix.elements;
+ const {width,height}=scene.renderer.domElement.getBoundingClientRect();
+ const pixelsPerRadius=Math.max(width*Math.abs(projection[0]),height*Math.abs(projection[5]));
+ if(depth>0&&pixelsPerRadius>0){
+  markerScale=Math.min(1.6,.78*Math.min(innerWidth,innerHeight)*depth/(terrainRadius*pixelsPerRadius));
+ }
+}
 function projectPoints(){
  if(stopped||document.hidden||!modelReady||!trackedAnchor||!scene?.camera){hidePoints();return;}
  if(marker.object3D.visible){
@@ -59,6 +74,7 @@ function projectPoints(){
   // Face the screen at first detection, then keep this orientation relative to the marker.
   marker.object3D.getWorldQuaternion(markerRotation).invert();
   scene.camera.getWorldQuaternion(frontRotation).premultiply(markerRotation).multiply(faceCameraPitch);
+  fitMarker();
   facingReady=true;
   transform();
  }
@@ -130,7 +146,7 @@ function transform(){
   model.object3D.rotateY(AFRAME.THREE.MathUtils.degToRad(rotation));
   return;
  }
- const zoom=continentControls?scale*1.6:scale;
+ const zoom=continentControls?scale*markerScale:scale;
  const angle=continentalTerrain?tilt+30:tilt;
  model.object3D.position.copy(lateralOffset);
  model.object3D.scale.setScalar(zoom);
@@ -327,7 +343,7 @@ async function start(){
  });
  scene.append(marker);
  }
- model=document.createElement('a-entity');model.setAttribute('gltf-model',`../${modelPath}${terrainVersion}`);if(!countryCamera)transform();anchor.append(model);scene.append(anchor);
+ model=document.createElement('a-entity');model.setAttribute('gltf-model',`../${modelPath}${terrainVersion}`);anchor.append(model);scene.append(anchor);
  const ambient=document.createElement('a-entity');ambient.setAttribute('light','type: ambient; intensity: 1');scene.append(ambient);
  const light=document.createElement('a-entity');light.setAttribute('light','type: directional; intensity: 1.5');light.setAttribute('position','1 3 2');scene.append(light);
  const camera=document.createElement('a-entity');camera.setAttribute('camera',countryCamera?'fov: 50':'');scene.append(camera);
@@ -340,8 +356,11 @@ async function start(){
    countryRadius=sphere.radius;
    mesh.position.sub(sphere.center);
    countryAnchor.object3D.position.z=-countryDistance;
-   transform();
+  }else if(continentalTerrain){
+   const box=new AFRAME.THREE.Box3().setFromObject(model.getObject3D('mesh'));
+   terrainRadius=Math.max(Math.abs(box.min.x),Math.abs(box.max.x),Math.abs(box.min.z),Math.abs(box.max.z));
   }
+  transform();
   modelReady=true;post('ar:model-loaded');if(countryCamera)revealCountry();
  });
  model.addEventListener('model-error',()=>{if(stopped)return;modelReady=false;hidePoints();error('ar:model-error','load','Não foi possível carregar o modelo.');});
