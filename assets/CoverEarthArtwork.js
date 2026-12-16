@@ -63,9 +63,24 @@ function profileArt(girl,boy){
 }
 const hat=profileArt(flowerHat,explorerHat);
 const pocketX=106, pocketY=39;
-const strapPath='M-94-30Q-85 24-5 45Q42 58 89 42';
-const strap=line(strapPath,11)+line(strapPath,6,'#cc8248');
-const rearStrap=line('M87-32Q114-9 122 40',11)+line('M87-32Q114-9 122 40',6,'#cc8248');
+// A alça dobra na borda do globo. A costura acompanha a curva até a bolsa.
+const strapPath='M-98-24Q-84 25-5 45Q42 58 89 42';
+function leather(path){
+ return line(path,12)+line(path,7.5,'#aa5932')+
+   g(line(path,5,'#df9251'),'translate(0 -1)')+
+   `<path d="${path}" fill="none" stroke="#ffe0a2" stroke-width="1.25" stroke-dasharray="3.2 3.8"/>`;
+}
+const slider=g(
+ p('M-4-8H4Q7-8 7-5V5Q7 8 4 8H-4Q-7 8-7 5V-5Q-7-8-4-8Z','#e7a342',ink,2)+
+ p('M-4-5H4V5H-4Z','#99512e',ink,1.4)+
+ line('M-7 0H7',6,'#d88748')+line('M0-6V6',3.4,'#ffe194')+
+ line('M-4-6H1',1.3,cream),'translate(-75 10) rotate(45)');
+const strap=g(line('M-94-19Q-80 29-5 49Q39 62 83 47',12,'#263350'),'','strap-shadow')+
+ leather(strapPath)+
+ p('M-103-22Q-106-32-95-39L-89-41Q-92-31-91-25L-89-19','#aa5932',ink,2.6)+
+ p('M-102-24Q-101-32-92-36L-93-29Q-99-28-102-24','#f6b66b','none')+
+ line('M-100-24Q-98-27-93-28',1.8,'#7b412e')+slider;
+const rearStrap=leather('M87-32Q114-9 122 40');
 const bagPosition=`translate(${pocketX} ${pocketY})`;
 const bagBack=strap+g(p('M-28 4V-1Q-28-8-20-8H20Q28-8 28-1V4Z','#975634'),bagPosition);
 const bagFront=g(

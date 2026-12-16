@@ -38,7 +38,7 @@ body:has(.journal,.adventure-map-page,.continent-page,.activity-page),body.secre
  .journal .cover-sketch svg{animation:sketch-light 60s ease-in-out infinite}
  @keyframes sketch-light{
   0%,21%,96%,100%{color:var(--pencil);filter:drop-shadow(0 0 0 transparent)}
-  39%,79%{color:color-mix(in srgb,var(--pencil) 22%,white);filter:drop-shadow(0 0 2px currentColor)}
+  39%,79%{color:var(--night-pencil,var(--star-light));filter:drop-shadow(0 0 1.5px color-mix(in srgb,currentColor 50%,transparent))}
  }
 }
 .journal .cover-sketch:is(:hover,:focus-visible){scale:1.16;rotate:7deg}
@@ -51,10 +51,13 @@ body:has(.journal,.adventure-map-page,.continent-page,.activity-page),body.secre
 .tools svg{width:20px;height:20px}
 .tools button:hover,.exit-book:hover{background:var(--tint-paper)}
 .travel-dialog{width:min(560px,94vw);padding:0;text-align:center;max-height:90dvh}
-.travel-dialog>div{padding:32px 22px}
+.travel-dialog>div{padding:14px 22px 28px}
 .travel-dialog::backdrop{background:#183547a8}
-.travel-dialog h2{font:650 32px/1.1 Fredoka,sans-serif;margin:0 30px 15px;color:var(--ink)}
-.exit-book{position:absolute;right:10px;top:10px}
+.travel-heading{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center;margin:0 -8px 16px}
+.travel-heading h2{grid-column:2;margin:0;font:650 clamp(22px,5vw,32px)/1.1 Fredoka,sans-serif;color:var(--ink)}
+.travel-heading h2:focus{outline:none}
+.travel-heading .character-portrait{grid-column:1;width:44px;height:44px;border-radius:50%}
+.travel-heading .exit-book{grid-column:3;position:relative}
 .route-choice{display:block;width:100%;padding:15px 8px 20px;font-size:24px;margin:18px 0 0}
 .route-choice small{display:block;font:600 16px Nunito,sans-serif}
 .classroom{background:#fffdf5;box-shadow:0 5px var(--ink)}
@@ -174,8 +177,6 @@ html[data-explorer-theme=explorador] .cover-plane-spark{fill:#49bba6}
 .buddy>svg{display:block;width:100%}
 .buddy:before,.buddy:after{content:"✧";position:absolute;top:26%;font-size:32px;color:var(--ink)}
 .buddy:before{left:4%}.buddy:after{right:4%;top:51%}
-.travel-dialog>div>.character-portrait{position:absolute;top:14px;left:14px;width:46px;height:46px;border-radius:50%}
-.travel-dialog h2{margin-inline:46px;font-size:clamp(23px,5vw,32px)}
 .travel-dialog p{overflow-wrap:anywhere}
 .travel-dialog .route-choice:has(img){
  display:grid;align-items:center;grid-template-columns:26% 1fr 20px;column-gap:14px;
@@ -274,7 +275,7 @@ body.flag-journal .secret-sheet #round-options button:not(:disabled):hover,#root
  .flag-journal #round-options{grid-template-columns:1fr}
  .postcard{width:85%}
  #root .arrival-options .button{font-size:16px;padding:10px 5px}
- .travel-dialog>div>.character-portrait{width:36px;height:36px;top:12px;left:10px}
+ .travel-heading .character-portrait{width:36px;height:36px;justify-self:center}
 }
 @media(prefers-reduced-motion:no-preference){
  .postcard .seal{animation:stamp-in .42s .3s both}
@@ -424,7 +425,6 @@ html[data-explorer-theme="explorador"] .page-flight .cover-transition-wave::afte
     box-sizing:border-box;min-height:100%;display:flex;flex-direction:column;
     justify-content:center;padding-block:68px;
   }
-  .travel-dialog[aria-label="Quem vai viajar?"] h2 {margin:0}
 }
 
 /* O contorno é compacto. A área de toque continua com 44 × 44 px. */
@@ -439,6 +439,7 @@ html[data-explorer-theme="explorador"] .page-flight .cover-transition-wave::afte
   font:550 19px/1 Fredoka,sans-serif;
 }
 #root .instructions-dialog-heading .button{position:relative}
+#root .travel-dialog .exit-book{border-radius:50%;box-shadow:none;border-width:2px}
 #root :is(.travel-dialog .exit-book,.character-editor-close,.instructions-dialog-heading .button)::after{
   content:"";position:absolute;inset:-9px;
 }

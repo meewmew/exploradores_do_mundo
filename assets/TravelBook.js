@@ -18,8 +18,13 @@ export function Modal({title,close,children}){
   },[]);
   return h("dialog",{ref,className:"travel-dialog","aria-label":title,onCancel:close,
     onClick:event=>{if(event.target===ref.current)close()}},
-    h("div",null,h("button",{className:"exit-book","aria-label":"Fechar",onClick:close},"×"),
-      h("h2",null,title),h(Avatar),children))
+    h("div",null,
+      h("div",{className:"travel-heading"},
+        h(Avatar),h("h2",{tabIndex:-1},title),
+        h("button",{className:"exit-book",type:"button","aria-label":"Fechar",onClick:close},
+          h("svg",{width:16,height:16,viewBox:"0 0 16 16","aria-hidden":true},
+            h("path",{d:"M3.5 3.5l9 9m0-9-9 9",stroke:"currentColor",strokeWidth:2.2,strokeLinecap:"round"})))),
+      children))
 }
 const inks={africa:"#ab551b",america:"#246442",antartida:"#296887",asia:"#a3374f",europa:"#674899",oceania:"#93421a"};
 export function Seal({id,nome,active=true,done=false}){

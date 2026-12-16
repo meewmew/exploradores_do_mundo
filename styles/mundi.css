@@ -1,5 +1,6 @@
 /* A troca de cena preserva o relógio de 60s do céu e a posição da lua. */
 .role-art .mundi-night,.role-art .mundi-day{position:absolute;inset:0;pointer-events:none}
+.strap-shadow{opacity:.19}
 .role-art .mundi-night{opacity:0}
 /* Somar só os dois desenhos evita transparência no meio da troca. */
 .role-art .mundi-pair{position:absolute;inset:0;isolation:isolate;pointer-events:none}
