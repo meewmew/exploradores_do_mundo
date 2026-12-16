@@ -3,9 +3,8 @@ import { portraitArtwork, explorerHairstyles, outfitOptions, outfitColors, glass
 import { characterStorageKey, readSavedCharacter, applyCharacterTheme } from "./character-theme.js";
 
 const backgrounds = {
-  "Padrão":"linear-gradient(135deg,#9de9c4 50%,#cebafa 50%)",
-  "Amarelo neutro":"#ffda71", Rosa:"#ffafcd", Azul:"#8dccff",
-  Menta:"#72ddc1", Lilás:"#beabff", Pêssego:"#ffb684"
+  "Padrão":"Padrão", "Amarelo neutro":"Viajante (amarelo)", Rosa:"Rosa", Azul:"Azul",
+  Menta:"Verde", Lilás:"Roxo", Pêssego:"Pêssego"
 };
 const eyes={"Café":"#392c28",Mel:"#c67b26",Castanho:"#885233",Verde:"#39876b",Azul:"#3999d4",Cinza:"#8298a5",Violeta:"#9764ce"};
 const skin = {
@@ -37,11 +36,10 @@ const shirtColor = character => isHex(character.color) ? character.color : color
 const capColor = character => character.hatColor || (character.accessory === "Chapéu" ? "#dba85e" : "#667f78");
 const defaultBowColor = "#edd9af";
 
-const outfits = {...outfitOptions, Viajante:[...new Set([...outfitOptions.Explorador,...outfitOptions.Exploradora])]};
-const stylesFor = role => role==="Viajante" ? [...new Set([...explorerHairstyles,...girlHairstyles])] : role==="Exploradora" ? girlHairstyles : explorerHairstyles;
+const stylesFor = role => role==="Exploradora" ? girlHairstyles : explorerHairstyles;
 export function readCharacter(role) {
   const saved = readSavedCharacter();
-  const selectedRole = ["Viajante","Exploradora"].includes(role || saved?.role) ? role || saved.role : "Explorador";
+  const selectedRole = (role || saved?.role)==="Exploradora" ? "Exploradora" : "Explorador";
   const sameRole = saved?.role === selectedRole;
   const explorerGirl = selectedRole === "Exploradora";
   const hairstyles = stylesFor(selectedRole);
@@ -61,7 +59,7 @@ export function readCharacter(role) {
     glasses: sameRole && glassesStyles.includes(saved.glasses) ? saved.glasses
       : sameRole && saved.glasses === true ? "Clássico" : "Sem óculos",
     hair: sameRole && hairstyles.includes(saved.hair) ? saved.hair : (explorerGirl ? "Comprido" : "Curto"),
-    outfit: sameRole && outfits[selectedRole].includes(saved.outfit) ? saved.outfit : (explorerGirl ? "Blusa com gola" : "Camisa de campo"),
+    outfit: sameRole && outfitOptions[selectedRole].includes(saved.outfit) ? saved.outfit : (explorerGirl ? "Blusa com gola" : "Camisa de campo"),
   };
 }
 
@@ -71,7 +69,7 @@ export function saveCharacter(character) {
 }
 
 export function CharacterPortrait({ character, glassesPreview = false, outfitPreview = false }) {
-  return portraitArtwork({...character,role:character.role==="Viajante" && !explorerHairstyles.includes(character.hair) ? "Exploradora" : character.role,eyeColor:isHex(character.eyeColor)?character.eyeColor:eyes[character.eyeColor]}, {
+  return portraitArtwork({...character,eyeColor:isHex(character.eyeColor)?character.eyeColor:eyes[character.eyeColor]}, {
     outfitPreview,
     complexion: skin[character.skin], hair: isHex(character.hairColor)?character.hairColor:hairPalette(character.role)[character.hairColor], shirt: shirtColor(character),
     hatColor: capColor(character),
@@ -112,7 +110,7 @@ export function CharacterEditor({ role, onSave, onClose, submitLabel = "Salvar p
     drafts.current[character.role] = character;
     const next = drafts.current[nextRole] || readCharacter(nextRole);
     const { name, skin, eyeColor, expression, glasses, frameColor, background } = character;
-    setCharacter({ ...next, name, skin, eyeColor, expression, glasses, frameColor, background });
+    setCharacter({ ...next, name, skin, eyeColor, expression, glasses, frameColor, background:nextRole==="Explorador" && background==="Menta" ? "Padrão" : background });
   }
   const feminine = character.role === "Exploradora";
   React.useEffect(() => { dialog.current?.showModal(); }, []);
@@ -146,7 +144,10 @@ export function CharacterEditor({ role, onSave, onClose, submitLabel = "Salvar p
   const panels={
     Rosto:()=>h(React.Fragment,null,
       h("label",null,"Apelido (opcional)",h("input",{value:character.name,maxLength:24,onChange:e=>set("name",e.target.value)})),
-      swatches("Cor do fundo","background",backgrounds,"Cor do fundo · "+character.background),
+      h("label",null,"Tema",h("select",{
+        value:character.background,onChange:e=>set("background",e.target.value)
+      },Object.entries(backgrounds).filter(([id])=>feminine || id!=="Menta").map(([id,name])=>
+        h("option",{key:id,value:id},name)))),
       select("Expressão","expression",expressions),swatches("Tom de pele","skin",skin),
       swatches("Cor dos olhos","eyeColor",eyes),color("eyeColor","Outra cor para os olhos",eye)),
     Cabelo:()=>h(React.Fragment,null,
@@ -156,7 +157,7 @@ export function CharacterEditor({ role, onSave, onClose, submitLabel = "Salvar p
       swatches("Cor do cabelo","hairColor",hairPalette(character.role)),
       color("hairColor","Outra cor para o cabelo",hairPalette(character.role)[character.hairColor]||character.hairColor)),
     Roupa:()=>h(React.Fragment,null,
-      select("Roupa","outfit",outfits[character.role]),
+      select("Roupa","outfit",outfitOptions[character.role]),
       swatches("Cor principal","color",colors),
       h("div",{className:"paint-parts"},color("color","Cor principal",shirt),
         Object.entries(parts).map(([part,value])=>picker(part,value,v=>paint(part,v)))),
@@ -173,14 +174,14 @@ export function CharacterEditor({ role, onSave, onClose, submitLabel = "Salvar p
       hats.slice(1).includes(character.accessory)&&color("hatColor","Cor do chapéu",capColor(character)),
       feminine&&["Chapéu","Boné","Laço atrás do cabelo"].includes(character.accessory)&&color("bowColor",character.accessory==="Boné"?"Cor da estrela":"Cor do laço",character.bowColor))
   };
-  return h("dialog",{"data-background":character.background==="Padrão" && character.role==="Viajante" ? "Amarelo neutro" : character.background,className:"character-editor sketchbook"+(feminine?" character-editor-exploradora":""),ref:dialog,"aria-label":"Editar personagem",
+  return h("dialog",{"data-background":character.background,className:"character-editor sketchbook"+(feminine?" character-editor-exploradora":""),ref:dialog,"aria-label":"Editar personagem",
     onCancel:e=>{e.preventDefault();onClose()}},
     h("form",{onSubmit:e=>{e.preventDefault();onSave({...character,name:character.name.trim()})}},
       h("header",{className:"character-editor-heading"},h("h2",null,"Meu personagem"),
         h("button",{type:"button",className:"character-editor-close","aria-label":"Fechar editor de personagem",onClick:onClose},"×")),
       h("div",{className:"character-preview"},
         h(CharacterPortrait,{character}),h("select",{className:"role-switch","aria-label":"Tipo de personagem",value:character.role,onChange:switchRole},
-          h("option",null,"Explorador"),h("option",null,"Exploradora"),h("option",null,"Viajante")),
+          h("option",null,"Explorador"),h("option",null,"Exploradora")),
         ["Roupa","Rosto","Óculos"].includes(page)&&h("div",{className:"detail-view"},
           h(CharacterPortrait,{character,glassesPreview:page!=="Roupa",outfitPreview:page==="Roupa"}))),
       h("div",{className:"sketch-tabs",role:"group","aria-label":"Personalizar"},Object.keys(panels).map(label=>

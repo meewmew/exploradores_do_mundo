@@ -9,6 +9,19 @@
     svg:target .seams {stroke:#994e84}
     svg:target .cheeks {stroke:#ee87a6}
     svg:target .star {fill:#ffe49c}
+    #amarelo:target ~ .moon {--cap:#ffda71;--trim:#ffe29a;--ink:#614718;--face:#fff8dc}
+    #rosa:target ~ .moon {--cap:#ffafcd;--trim:#ffc6db;--ink:#773454;--face:#fff0f6}
+    #azul:target ~ .moon {--cap:#8dccff;--trim:#b3deff;--ink:#1b5079;--face:#edf8ff}
+    #verde:target ~ .moon {--cap:#72ddc1;--trim:#a1e7d6;--ink:#16574d;--face:#eafff8}
+    #roxo:target ~ .moon {--cap:#beabff;--trim:#d5c7ff;--ink:#50387e;--face:#f6f1ff}
+    #pessego:target ~ .moon {--cap:#ffb684;--trim:#ffccab;--ink:#763f22;--face:#fff2e7}
+    g:target ~ .moon {stroke:var(--ink)}
+    g:target ~ .moon .cap {fill:var(--cap)}
+    g:target ~ .moon .trim, g:target ~ .moon .shadow {fill:var(--trim)}
+    g:target ~ .moon .spots {fill:var(--cap)}
+    g:target ~ .moon .awake {fill:var(--ink)}
+    g:target ~ .moon .seams {stroke:var(--ink)}
+    g:target ~ .moon > circle {fill:var(--face)}
     @media (prefers-reduced-motion:no-preference) {
       .awake {animation:awake 8s ease-in-out infinite}
       .sleep {animation:nap 8s ease-in-out infinite}
@@ -18,6 +31,8 @@
     @keyframes nap {0%,31%,80%,100%{opacity:0}34%,77%{opacity:1}}
     @keyframes swing {from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
   </style>
+  <g id="amarelo"/><g id="rosa"/><g id="azul"/><g id="verde"/><g id="roxo"/><g id="pessego"/>
+  <g class="moon">
   <circle cx="45" cy="56" r="39" fill="#fff6d8"/>
   <path d="M12 72Q64 99 75 33Q92 65 68 85Q37 107 12 72" class="shadow" fill="#b6cfe4" stroke="none"/>
   <g class="spots" fill="#91adcb" stroke="none">
@@ -34,4 +49,5 @@
   <path d="M13 34Q38 16 69 23L73 36Q41 29 12 48Q6 44 13 34Z" class="trim" fill="#a4f1cc"/>
   <path d="M27 22l4-5m2 2 4-5M57 14q8-1 13 3" class="seams" stroke="#317b79" stroke-width="2.4"/>
   <path class="star" d="M85 25l4 8 8 1-6 6 1 9-8-5-8 3 2-8-6-7 9 0Z" fill="#ffd577" stroke-width="2.7"/>
+  </g>
 </svg>

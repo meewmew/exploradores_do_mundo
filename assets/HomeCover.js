@@ -203,7 +203,7 @@ export default function Home(){
       h("button",{title:"Personagem",onClick:()=>show("avatar")},player?h(CharacterPortrait,{character:player}):h(Icon,{name:"spark"}),h("span",{className:"player-name"},player?.name||player?.role||"Personagem")),
       h("button",{onClick:()=>navigate("/configuracoes")},h(Icon,{name:"settings"}),"Ajustes")),
     panel==="bag"&&h(Book,{close}),
-    (panel==="avatar"||panel==="create")&&h(Modal,{title:"Quem vai viajar?",close},...["Explorador","Exploradora","Viajante"].map(role=>h("button",{key:role,className:"route-choice",onClick:()=>show(panel==="create"?role+"-play":role)},role))),
-    (panel.startsWith("Explor")||panel.startsWith("Viajante"))&&h(CharacterEditor,{role:panel.split("-")[0],submitLabel:"Salvar personagem",onSave:character=>{saveCharacter(character);setPlayer(character);close();if(panel.endsWith("-play"))play()},onClose:close})
+    (panel==="avatar"||panel==="create")&&h(Modal,{title:"Quem vai viajar?",close},...["Explorador","Exploradora"].map(role=>h("button",{key:role,className:"route-choice",onClick:()=>show(panel==="create"?role+"-play":role)},role))),
+    panel.startsWith("Explor")&&h(CharacterEditor,{role:panel.split("-")[0],submitLabel:"Salvar personagem",onSave:character=>{saveCharacter(character);setPlayer(character);close();if(panel.endsWith("-play"))play()},onClose:close})
   )
 }

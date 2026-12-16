@@ -85,16 +85,7 @@ body dialog.sketchbook[data-background]:not([data-background="Padrão"]) :is(.sk
 html[data-background] #root .site-header nav.icon-nav a[aria-current="page"] {
   background:var(--ink)!important;color:white!important;
 }
-html[data-background="Amarelo neutro"] body,
-html[data-background="Amarelo neutro"] body #root,
-html[data-background="Amarelo neutro"] #root #content main:not(.ar-page),
-html[data-background="Amarelo neutro"] #root .exploration-board,
-html[data-background="Amarelo neutro"] body :is(main.secret-sheet,dialog.travel-dialog),
-body dialog.character-editor.sketchbook[data-background="Amarelo neutro"] {
-  background:var(--bg-paper)!important;
-}
-html[data-background="Amarelo neutro"] #root main.journal:before,
-body dialog.sketchbook[data-background="Amarelo neutro"] form:before {display:none}
+
 html[data-background] body {
   --night-mid:color-mix(in srgb,var(--ink) 74%,#353c68);
   --night-edge:color-mix(in srgb,var(--ink) 35%,#09112a);
@@ -104,9 +95,7 @@ html[data-background] body {
   --rose:var(--bg-desk);--rose-ink:var(--ink);--aurora-blue:var(--sunny);
   --aurora-edge:var(--ink);--lilac-paper:var(--paper);
 }
-html[data-background="Amarelo neutro"] .role-choice::after {
-  background:radial-gradient(ellipse at 50% 55%,var(--night-mid),var(--night-edge) 92%);
-}
+
 html[data-background] #root #content :is(h1:not(.ink-title),h2,h3,.discovery-lead,.field,.settings-page p,.settings-page summary,.locked-page p,.back-link),
 html[data-background] body :is(.secret-sheet,.sources-page,.site-footer a) {color:var(--ink)!important}
 html[data-background] #root #content :is(.button.primary,.button.secondary,.tools button,.pass,.choose-place,.map-view-tabs,.discovery-state,.settings-page select,.globe-actions button):not(:disabled),
@@ -126,3 +115,35 @@ html[data-background] #root .site-footer a,
   justify-self:start;color:var(--ink)!important;text-shadow:0 0 2px var(--paper),0 0 4px var(--paper);
 }
 #root #content .travel-bar #world-map-title {background:var(--paper);box-shadow:0 0 5px 3px var(--paper);border-radius:5px}
+
+html[data-background="Amarelo neutro"] #root .role-sun .cover-moon {background-image:url("../images/lua-cheia-capa.svg?v=14#amarelo")}
+html[data-background="Rosa"] #root .role-sun .cover-moon {background-image:url("../images/lua-cheia-capa.svg?v=14#rosa")}
+html[data-background="Azul"] #root .role-sun .cover-moon {background-image:url("../images/lua-cheia-capa.svg?v=14#azul")}
+html[data-background="Menta"] #root .role-sun .cover-moon {background-image:url("../images/lua-cheia-capa.svg?v=14#verde")}
+html[data-background="Lilás"] #root .role-sun .cover-moon {background-image:url("../images/lua-cheia-capa.svg?v=14#roxo")}
+html[data-background="Pêssego"] #root .role-sun .cover-moon {background-image:url("../images/lua-cheia-capa.svg?v=14#pessego")}
+html[data-background] body,body dialog.character-editor[data-background]:not([data-background="Padrão"]) {
+  --ink-muted:var(--ink);--focus:var(--ink);--accent-ink:var(--ink);
+  --surface:var(--paper);--surface-warm:var(--paper);
+  --action:var(--sunny);--action-edge:var(--ink);
+  --tint:var(--bg-desk);--tint-soft:var(--paper);--tint-strong:var(--sunny);
+  --warm:var(--bg-desk);--warm-soft:var(--paper);--border:var(--rule);--border-strong:var(--ink);
+  --notebook-stack:var(--bg-desk);--notebook-rule:var(--rule);--notebook-margin:var(--sunny);
+  --explorer-edge:var(--ink);--explorer-panel:var(--paper);--lilac-ink:var(--ink);
+  --caderno-papel:var(--paper);--caderno-tinta:var(--ink);--caderno-borda:var(--ink);
+  --caderno-pauta:repeating-linear-gradient(transparent 0 30px,var(--rule) 30px 31px);
+  --caderno-folha:var(--caderno-pauta);--caderno-sombra:2px 3px var(--bg-desk),3px 4px var(--ink);
+  accent-color:var(--ink);
+}
+html[data-background] .site-header .brand-icon svg circle {fill:var(--bg-paper)}
+html[data-background] .site-header .brand-icon svg path {fill:var(--sunny)}
+html[data-background] .cover-transition-wave:before {background:var(--paper)}
+html[data-background] .cover-transition-wave:after {background:linear-gradient(150deg,var(--paper),var(--bg-desk),var(--sunny),var(--ink))}
+html[data-background] body .secret-sheet {--accent:var(--ink);--wash:var(--bg-desk)}
+html[data-background] #root .site-header .brand-icon,
+html[data-background] body :is(.instructions-dialog-heading,.instructions-dialog-footer,.login-form,.memory-card .card-back) {
+ background-color:var(--bg-desk)!important;color:var(--ink)!important;border-color:var(--ink)!important;
+}
+body dialog.sketchbook[data-background]:not([data-background="Padrão"]) :is(select,input:not([type=color]),.sketch-footer button:not(.primary)) {
+ background:var(--paper);color:var(--ink);border-color:var(--ink);
+}

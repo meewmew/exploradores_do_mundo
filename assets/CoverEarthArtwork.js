@@ -32,7 +32,7 @@ const cheeks=line('M-42 7l7-4m-1 7 7-4M30 6l7-4m-1 8 7-4',3.6,'#e88987');
 const smile=line('M-10 12Q1 24 12 10',3.6);
 function pair(fn){return [1,-1].map(i=>g(fn(i),'scale('+i+' 1)')).join('')}
 // The same hiking boot in side and three-quarter views.
-const bootTrim=d=>profileArt(p(d,lilac,ink,2.4),p(d,'#79c7a3',ink,2.4));
+const bootTrim=d=>profileArt(p(d,'var(--accent-custom,#c7b3fb)',ink,2.4),p(d,'var(--accent-custom,#79c7a3)',ink,2.4));
 const standing=pair(()=>
   line('M-34 80l-7 36',6)+
   p('M-53 108L-30 111L-28 130Q-46 134-80 130Q-82 118-68 116Q-56 116-53 108Z',shoe)+
