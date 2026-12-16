@@ -3,7 +3,7 @@ import { portraitArtwork, explorerHairstyles, outfitOptions, outfitColors, glass
 import { characterStorageKey, readSavedCharacter, applyCharacterTheme } from "./character-theme.js";
 
 const backgrounds = {
-  "Padrão":"Padrão", "Amarelo neutro":"Viajante (amarelo)", Rosa:"Rosa", Azul:"Azul",
+  "Padrão":"Padrão", "Amarelo neutro":"Amarelo", Rosa:"Rosa", Azul:"Azul",
   Menta:"Verde", Lilás:"Roxo", Pêssego:"Pêssego"
 };
 const eyes={"Café":"#392c28",Mel:"#c67b26",Castanho:"#885233",Verde:"#39876b",Azul:"#3999d4",Cinza:"#8298a5",Violeta:"#9764ce"};
