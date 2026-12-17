@@ -51,6 +51,8 @@ function matchCameraToScreen(controller){
  frame.width=width;frame.height=height;
  const ctx=frame.getContext('2d',{willReadFrequently:true});
  const process=controller.process.bind(controller);
+ const histogram=new Uint32Array(256);
+ let scans=0;
  controller.process=video=>{
   if(!video.videoWidth||!video.videoHeight||video.readyState<2)return;
   const cover=Math.max(innerWidth/video.videoWidth,innerHeight/video.videoHeight);
@@ -59,7 +61,26 @@ function matchCameraToScreen(controller){
   ctx.fillStyle='#fff';
   ctx.fillRect(0,0,width,height);
   ctx.drawImage(video,(video.videoWidth-sw)/2,(video.videoHeight-sh)/2,sw,sh,(width-dw)/2,(height-dh)/2,dw,dh);
-  process(ctx.getImageData(0,0,width,height));
+  const image=ctx.getImageData(0,0,width,height);
+  // Mede apenas a imagem da câmera, excluindo as margens brancas do detector.
+  if(scans++%4===0){
+   histogram.fill(0);
+   let count=0;
+   for(let y=Math.ceil((height-dh)/2);y<(height+dh)/2;y+=4){
+    for(let x=Math.ceil((width-dw)/2);x<(width+dw)/2;x+=4){
+     const i=4*(y*width+x),p=image.data;
+     histogram[(p[i]+2*p[i+1]+p[i+2])>>2]++;
+     count++;
+    }
+   }
+   let dark=0,light=255,tail=count*.015;
+   while(dark<255&&(tail-=histogram[dark])>0)dark++;
+   tail=count*.015;
+   while(light>0&&(tail-=histogram[light])>0)light--;
+   const threshold=light-dark>=24?Math.round((light+dark)/2):100;
+   controller.setThreshold(Math.max(16,Math.min(220,threshold)));
+  }
+  process(image);
  };
  fittedController=controller;
 }
