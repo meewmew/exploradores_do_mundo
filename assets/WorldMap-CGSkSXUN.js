@@ -198,6 +198,11 @@ function $({onSelect:r, selected:o, activity:M=false, decorative:Z=false, intera
         return e.jsxs("g",{className:"atlas-label","aria-hidden":true,
           transform:"translate("+x+" "+y+")",
           onClick:()=>{if(available)r?.(region.id)},children:[
+            l.includes(region.id)&&e.jsx("text",{
+              y:10,textAnchor:"middle",fontFamily:"Fredoka, sans-serif",fontSize:33,fontWeight:600,
+              fill:"#153e3d",stroke:"#fffdf5",strokeWidth:8,strokeLinejoin:"round",paintOrder:"stroke",
+              children:region.nome
+            }),
             l.includes(region.id)&&e.jsxs("g",{className:"map-check",transform:"translate(0 -38)",children:[
               e.jsx("circle",{r:16,fill:"#fffdf5",stroke:"var(--ink)",strokeWidth:2.5}),
               e.jsx("path",{d:"M-7 0l5 5 10-11",stroke:"#246a54",strokeWidth:4,fill:"none",strokeLinecap:"round",strokeLinejoin:"round"})
