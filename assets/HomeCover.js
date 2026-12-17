@@ -174,15 +174,26 @@ const BackgroundStars=React.memo(function BackgroundStars(){
 export default function Home(){
   const cover = useCoverScene();
   const journey=useJourney(), navigate=useNavigate(), data=useData();
-  const [panel,show]=React.useState("");
+
   const loadPlayer=()=>readSavedCharacter()?readCharacter():null;
   const [player,setPlayer]=React.useState(loadPlayer);
+  const [destination,setDestination]=React.useState(()=>!player && journey.pending && new URLSearchParams(location.search).get("continente")===journey.pending ? journey.pending : null);
+  const [panel,show]=React.useState(destination?"create":"");
   React.useEffect(()=>{
     const sync=event=>{if(event.key===characterStorageKey||event.key===null)setPlayer(loadPlayer())};
     window.addEventListener("storage",sync);
     return ()=>window.removeEventListener("storage",sync);
   },[]);
-  const close=()=>show("");
+  const close=()=>{
+    show("");
+    if(destination){
+      const url=new URL(location.href);
+      url.searchParams.delete("continente");
+      history.replaceState(history.state,"",url);
+      journey.clearPending();
+      setDestination(null);
+    }
+  };
   async function play(){
     setOrganizer(false);
     chooseMode(localPreview || freePlay());
@@ -209,6 +220,6 @@ export default function Home(){
       h("button",{onClick:()=>navigate("/configuracoes",{state:{fromCover:true}})},h(Icon,{name:"settings"}),"Ajustes")),
     panel==="bag"&&h(Book,{close}),
     (panel==="avatar"||panel==="create")&&h(Modal,{title:"Quem vai viajar?",close},...["Explorador","Exploradora"].map(role=>h("button",{key:role,className:"route-choice",onClick:()=>show(panel==="create"?role+"-play":role)},role))),
-    panel.startsWith("Explor")&&h(CharacterEditor,{role:panel.split("-")[0],submitLabel:"Salvar personagem",onSave:character=>{saveCharacter(character);setPlayer(character);close();if(panel.endsWith("-play"))play()},onClose:close})
+    panel.startsWith("Explor")&&h(CharacterEditor,{role:panel.split("-")[0],submitLabel:destination?"Pronto":"Salvar personagem",onSave:character=>{saveCharacter(character);setPlayer(character);close();if(destination)navigate("/continente/"+destination,{replace:true});else if(panel.endsWith("-play"))play()},onClose:close})
   )
 }

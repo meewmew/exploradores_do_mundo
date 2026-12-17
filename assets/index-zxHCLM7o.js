@@ -511,9 +511,10 @@ async function startExploration() {
     // O link validado da folha já corresponde à primeira leitura do QR.
     await go.unlock(qrArrival);
     storeInstructions(true);
-    qrUrl.searchParams.delete("continente");
+    const needsCharacter = !readSavedCharacter();
+    if (!needsCharacter) qrUrl.searchParams.delete("continente");
     if (["localhost","127.0.0.1","[::1]"].includes(location.hostname)) qrUrl.searchParams.set("modo","escola");
-    qrUrl.hash = "/continente/" + qrArrival;
+    qrUrl.hash = needsCharacter ? "/" : "/continente/" + qrArrival;
     window.history.replaceState(window.history.state, "", qrUrl);
   }
   Hg.createRoot(document.getElementById("root")).render(U.jsx(nS,{}));
