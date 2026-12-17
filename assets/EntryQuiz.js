@@ -2,10 +2,18 @@ import { freePlay,localPreview,G as organizerActive,r as React, j as jsx, L as L
 import { continentQuestions } from "./continent-questions.js";
 
 function pickQuestions(bank, previous = []) {
-  const pool = bank.filter(question => !previous.includes(question));
-  return Array.from({ length: 3 }, () =>
-    pool.splice(Math.floor(Math.random() * pool.length), 1)[0]
-  );
+  const selected = [];
+  const answer = row => row[1][row[2]].toLocaleLowerCase("pt-BR");
+  const mentions = (row, other) =>
+    [row[0], row[3], row[4]].some(text => text.toLocaleLowerCase("pt-BR").includes(answer(other)));
+  while (selected.length < 3) {
+    const available = bank.filter(row => !previous.includes(row) && !selected.includes(row));
+    const distinct = available.filter(row => selected.every(other =>
+      answer(row) !== answer(other) && !mentions(row, other) && !mentions(other, row)));
+    const pool = distinct.length ? distinct : available;
+    selected.push(pool[Math.floor(Math.random() * pool.length)]);
+  }
+  return selected;
 }
 
 const roundPrefix = "exploradores:rodada:v1:";

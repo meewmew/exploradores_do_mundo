@@ -494,6 +494,7 @@ html[data-explorer-theme="explorador"] .page-flight .cover-transition-wave::afte
 @media(max-width:1000px){#root .completion .passport-stamps{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:550px){#root .completion .passport-stamps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+.guide-image-error{display:grid;gap:10px;padding:16px;place-items:center;text-align:center;background:var(--paper,#fff9ed);color:var(--ink,#20334b)}
 .memory-mode{display:flex;gap:4px;background:#fff9;width:fit-content;margin:12px auto;padding:3px;border:1px solid var(--ink);border-radius:14px}
 .memory-mode button{border:0;background:transparent;border-radius:10px;min-height:44px;padding:0 clamp(9px,3vw,22px);font-size:1rem;font-weight:600}
 .travel-dialog .memory-mode [aria-pressed=true]{background:var(--ink);color:white}

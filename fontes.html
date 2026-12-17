@@ -32,6 +32,10 @@
     .credits { columns: 2 17rem; column-gap: 2rem; padding-bottom: 1rem; }
     .credits li { break-inside: avoid; margin-bottom: .65rem; }
     li, p { overflow-wrap: anywhere; }
+    #source-search{font:inherit;padding:.6rem;border:1px solid currentColor;border-radius:.5rem;width:100%;box-sizing:border-box}
+    #country-links{max-height:24rem;overflow:auto;margin:1rem 0}
+    #country-links summary{cursor:pointer;padding:.7rem 0;font-weight:bold}
+    #country-links a{display:inline-block;padding:.6rem .8rem .6rem 0}
   </style>
 <link rel="icon" type="image/svg+xml" href="./images/planeta-guia.svg">
   <link rel="stylesheet" href="./styles/capa.css?v=folhas-3">
@@ -49,11 +53,24 @@
     <p class="lead">De onde vieram os dados, os mapas, os modelos 3D e as imagens do Exploradores do Mundo.</p>
   </header>
   <main>
+    <section aria-labelledby="source-heading">
+      <h2 id="source-heading">Descobertas dos 195 países</h2>
+      <p>Consulte registros de fauna no GBIF, descrições de espécies e pratos na Wikipédia, dados do World Factbook arquivados em factbook.json e tradições documentadas pela UNESCO e por instituições locais. Os exemplos variam entre comunidades.</p>
+      <p>Veja também a <a href="https://en.wikipedia.org/wiki/National_dish">lista de pratos por país</a> e as <a href="https://cuentame.inegi.org.mx/descubre/geografia/fronteras/">fronteiras do México no INEGI</a>.</p>
+      <label for="source-search">Buscar país</label>
+      <input id="source-search" type="search" placeholder="Exemplo: São Tomé e Príncipe">
+      <output id="source-count" for="source-search"></output>
+      <div id="country-links"></div>
+    </section>
+    <script type="module" src="./assets/country-sources.js"></script>
     <div class="topics">
       <section class="topic">
         <h2>Geografia e países</h2>
         <ul>
-          <li><a href="https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2/geojson">Natural Earth 5.1.2</a> fornece contornos, nomes, regiões, estimativas de população e dados para capitais. <a href="https://www.naturalearthdata.com/about/terms-of-use/">Domínio público</a>.</li>
+          <li><a href="https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2/geojson">Natural Earth 5.1.2</a> fornece contornos, nomes, regiões e dados para capitais. <a href="https://www.naturalearthdata.com/about/terms-of-use/">Domínio público</a>.</li>
+          <li>As fichas de 194 países usam as estimativas de 2025 do <a href="https://data.worldbank.org/indicator/SP.POP.TOTL">Banco Mundial</a> (indicador SP.POP.TOTL, edição de 11 de novembro de 2026). Para o Vaticano, usamos a <a href="https://www.vaticanstate.va/it/stato-e-governo/note-generali/popolazione.html">contagem oficial de moradores de 31 de dezembro de 2024</a>. As estimativas nacionais e os mapas podem ter recortes territoriais diferentes.</li>
+          <li>A coleção conta cada país uma única vez. A Rússia aparece na Ásia por ter ali a maior parte de suas terras. A <a href="https://unstats.un.org/unsd/methodology/m49/">divisão estatística da ONU</a> a agrupa na Europa. Os números de habitantes dos continentes seguem as regiões da ONU.</li>
+          <li>Contexto das capitais e fronteiras • <a href="https://www.un.org/unispal/en/permanent-status-issues">ONU e a questão de Jerusalém</a>, <a href="https://www.dfat.gov.au/sites/default/files/nauru%20sust%20dev%20strat%20-%20pts1to5.pdf#page=7">governo de Nauru e distrito de Yaren</a> e <a href="https://www.canada.ca/en/global-affairs/news/2022/06/canada-and-the-kingdom-of-denmark-together-with-greenland-reach-historic-agreement-on-long-standing-boundary-disputes.html">acordo sobre a ilha de Hans</a>.</li>
           <li>As grafias e as atualizações de capitais seguem o <a href="https://funag.gov.br/manual/index.php?title=Top%C3%B4nimos_e_gent%C3%ADlicos">Manual de Revisão da FUNAG</a> e as informações oficiais do <a href="https://www.mfa.gov.lk/national-profile-and-geography">Sri Lanka</a> e de <a href="https://hlpf.un.org/sites/default/files/vnrs/2024/VNR%202024%20Palau%20Report.pdf#page=13">Palau</a>.</li>
           <li><a href="https://www.un.org/en/about-us/member-states">Estados-membros da ONU</a> e <a href="https://www.un.org/en/about-us/non-member-states">Estados observadores</a> orientam a lista de 195 países. A divisão entre os seis continentes é um critério didático do projeto, com as Américas reunidas.</li>
           <li><a href="https://education.nationalgeographic.org/resource/Continent/">National Geographic Education</a> orienta os textos sobre continentes, clima e ambientes. <a href="https://www.ats.aq/e/antarctictreaty.html">Secretaria do Tratado Antártico</a> embasa a ficha da Antártida.</li>
@@ -90,7 +107,7 @@
       <article>
         <h3><a href="https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2/geojson">Natural Earth 5.1.2</a></h3>
         <p class="meta">domínio público — 28/10/2026</p>
-        <p>Os mapas usam os contornos dos países, os nomes em português, as regiões e as capitais do Natural Earth. A base também informa a população estimada e o ano de referência. Os limites simplificados dos mapas não resolvem disputas territoriais. <a href="https://www.naturalearthdata.com/about/terms-of-use/">Termos de uso do Natural Earth</a>.</p>
+        <p>Os mapas usam os contornos dos países, os nomes em português, as regiões e as capitais do Natural Earth. Os limites simplificados dos mapas não resolvem disputas territoriais. <a href="https://www.naturalearthdata.com/about/terms-of-use/">Termos de uso do Natural Earth</a>.</p>
       </article>
       <article>
         <h3><a href="https://www.un.org/en/about-us/member-states">ONU, Estados-membros</a></h3>

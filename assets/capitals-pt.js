@@ -1,5 +1,6 @@
 // Nomes brasileiros e atualizações das capitais. Referências em fontes.html.
 const capitals = {
+  "ISR": "Jerusalém",
   "ZAF": "Pretória, Cidade do Cabo e Bloemfontein",
   "DZA": "Argel",
   "BEN": "Porto Novo",

@@ -1,3 +1,4 @@
+import {GuideImage} from "./GuideImage.js";
 import {reliefCamera} from "./ReliefCamera.js";
 import {launchModelAR} from "../ar/spatial.js?v=frente1";
 import { geographicName } from "./geographic-articles.js";
@@ -127,7 +128,7 @@ function ReliefView({file, name, placeId, points = [], listedPoints = points, te
         onClick:event => {event.stopPropagation(); selectPoint(point.id);},
       }, g.createElement("span",{"aria-hidden":true},index+1)))),
       (!loaded || error) && e.jsxs("div", {className:placeId==="america"?"model-preview america-preview":"model-preview", children:[
-        preview && e.jsx("img", {src:preview, alt:placeId==="america"?"Contorno da América":(continental ? "Contorno " : "Mapa de localização ")+geographicName(placeId,name,"de"), onError:event => { event.currentTarget.hidden = true; }}),
+        preview && e.jsx(GuideImage, {optional:true, src:preview, alt:placeId==="america"?"Contorno da América":(continental ? "Contorno " : "Mapa de localização ")+geographicName(placeId,name,"de")}),
         error ? e.jsxs("div", {className:"relief-error", children:[
           e.jsx("p",{role:"alert",children:error}),
           e.jsx("button",{className:"button secondary",onClick:retry,children:"Tentar novamente"}),

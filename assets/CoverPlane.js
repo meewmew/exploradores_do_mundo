@@ -2,7 +2,7 @@ import { j as jsx, r as React } from "./index-zxHCLM7o.js";
 
 // Only the strip of sky above the title is reserved for flying. Try gentle
 // glides in both directions and keep the one with room for the sun or moon.
-function flightPath(sky, width, scale, phase, flight) {
+function flightPath(sky, width, phase, flight) {
   const cover = sky.parentElement;
   const frame = sky.getBoundingClientRect();
   const title = cover.querySelector(".ink-title").getBoundingClientRect();
@@ -10,7 +10,10 @@ function flightPath(sky, width, scale, phase, flight) {
   const moon = cover.querySelector(".cover-moon").getBoundingClientRect();
   const bodies = [[sun.height, 9000], [moon.height, 39000]];
   const figure = cover.querySelector(".sky-figure").getBoundingClientRect();
-  const margin = 22 * scale + 8;
+  const bottom = Math.max(sun.bottom, moon.bottom);
+  const scale = Math.min(Math.max(.78, Math.min(1.2, width / 600)), (title.top - bottom - 10) / 48);
+  if (scale < .42) return null;
+  const margin = 24 * scale + 5;
   const high = sun.top - frame.top + margin;
   const low = Math.max(high, title.top - frame.top - margin);
   const facing = flight % 2 ? -1 : 1;
@@ -33,15 +36,6 @@ function flightPath(sky, width, scale, phase, flight) {
       const t = step / 48;
       const {x,y} = path(t);
       const time = (phase + duration * t) % 60000;
-      // Match both 33 s crossings, including their overlap at the edges.
-      for (const [size, offsetMs] of bodies) {
-        const elapsed = (time + offsetMs) % 60000;
-        if (elapsed >= 33000) continue;
-        const cx = elapsed / 33000 * (width + size) - size / 2;
-        const cy = sun.top - frame.top + sun.height / 2;
-        const clearance = Math.hypot(x - cx, y - cy) - size / 2 - margin;
-        score += Math.min(0, clearance);
-      }
       if (time > 21000 && time < 54600 &&
           x > figure.left - frame.left - margin && x < figure.right - frame.left + margin) {
         score -= Math.max(0, y + margin - (figure.top - frame.top));
@@ -50,7 +44,24 @@ function flightPath(sky, width, scale, phase, flight) {
     if (score > bestScore) { best = path; bestScore = score; }
     if (score === 0) break;
   }
-  return { path: best, facing, duration };
+  // Preserve a clear lane even when a flight meets both celestial bodies.
+  // Apply this after arc-length interpolation, using the actual animation time.
+  function avoidSky(point, t) {
+    const time = (phase + duration * t) % 60000;
+    let floor = high;
+    for (const [size, offset] of bodies) {
+      // Extend the track beyond both edges so the detour starts and ends smoothly.
+      const elapsed = (time + offset + 13500) % 60000 - 13500;
+      const center = elapsed / 33000 * (sun.width + size) - size / 2 + sun.left - frame.left;
+      const distance = Math.abs(point.x - center);
+      const safe = size / 2 + margin;
+      const blend = Math.min(1, Math.max(0, (distance - safe) / Math.max(90, width * .22)));
+      const weight = 1 - blend * blend * (3 - 2 * blend);
+      floor = Math.max(floor, high + (bottom - frame.top + margin - high) * weight);
+    }
+    return { x: point.x, y: floor + (point.y - high) * (low - floor) / (low - high || 1) };
+  }
+  return { path: best, facing, duration, scale, avoidSky };
 }
 
 export default function CoverPlane() {
@@ -78,8 +89,9 @@ export default function CoverPlane() {
       const clock = sky.parentElement.querySelector(".star-layer")?.getAnimations()
         .find(animation => animation.animationName === "night-stars");
       const phase = (clock?.currentTime ?? 0) % 60000;
-      const scale = Math.max(.78, Math.min(1.2, width / 600));
-      const {path, facing, duration} = flightPath(sky, width, scale, phase, flight);
+      const route = flightPath(sky, width, phase, flight);
+      if (!route) return;
+      const {path, facing, duration, scale, avoidSky} = route;
       // Sample the curve once, then reuse arc lengths for the plane and trail.
       const curve=[];
       let length=0;
@@ -97,7 +109,7 @@ export default function CoverPlane() {
         }
         const a=curve[lo],b=curve[hi];
         const t=(distance-a.length)/(b.length-a.length||1);
-        return {x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t};
+        return avoidSky({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t},distance/length);
       }
       let previousAngle;
       const upright = [];

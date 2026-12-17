@@ -355,7 +355,7 @@ html[data-explorer-theme="explorador"],
 }
 
 a[href], a[href]:hover {text-decoration:none}
-#root .site-footer {border:0}
+#root .site-footer {border:0;justify-content:center}
 #root .site-footer a {color:var(--ink);background:transparent}
 [data-explorer-theme="explorador"] .role-choice .role-sun .cover-moon {
   background-image: url('../images/lua-cheia-capa.svg?v=gorro');

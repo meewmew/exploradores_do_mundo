@@ -1,4 +1,5 @@
 import {r as React, L as Link, a as asset} from './index-zxHCLM7o.js';
+import {GuideImage} from "./GuideImage.js";
 import {feature,geoOrthographic,geoPath} from '../vendor/globo-geo.js';
 const h=React.createElement;
 const views={america:[-84,12,176],africa:[20,2,258],europa:[16,53,420],asia:[87,42,195],oceania:[151,-22,310]};
@@ -98,7 +99,7 @@ export function CountryLocation({place,country}){
   return h('figure',{className:'country-location'},
     h('figcaption',null,country.nome+' · '+place.nome),
     h('div',{className:'regional-globe',ref:frame},map?.content||(data?
-      h('img',{src:asset('images/guide-maps/'+country.id+'.svg'),alt:'Localização de '+country.nome}):
+      h(GuideImage,{src:asset('images/guide-maps/'+country.id+'.svg'),alt:'Localização de '+country.nome}):
       h('p',{role:'status'},'Abrindo o mapa…'))),
     map&&h('div',{className:'location-tools'},
       h('button',{type:'button','aria-label':'Afastar mapa',onClick:()=>controls.current.change(.6)},'−'),

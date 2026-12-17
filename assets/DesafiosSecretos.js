@@ -136,6 +136,25 @@ function newRound() {
 
 function image(src, alt) {
   const img = document.createElement("img");
+  let attempt = 0;
+  function retry() {
+    if (!img.isConnected) return;
+    const url = new URL(src, document.baseURI);
+    url.searchParams.set("retryImage", String(++attempt));
+    img.src = url.href;
+  }
+  img.onerror = () => {
+    if (attempt === 0) {
+      setTimeout(retry, 450);
+      return;
+    }
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "Tentar abrir a imagem de novo";
+    button.onclick = () => { button.replaceWith(img); retry(); };
+    img.replaceWith(button);
+    button.focus({preventScroll:true});
+  };
   img.src = src;
   img.alt = alt;
   return img;

@@ -1,6 +1,8 @@
+import discoveries from './country-discoveries.js';
 import { geographicName,placeArticle } from "./geographic-articles.js";
 import {L as Link,r as React,n as readingForYear} from './index-zxHCLM7o.js';
 import {voiceLevels} from './nilo-america.js?v=pingo';
+import {GuideImage} from "./GuideImage.js";
 import capitalPins from './guide-capitals.js';
 import {linaDiscoveries} from './lina-discoveries.js';
 import {guideContinentFacts} from './guide-continent-facts.js';
@@ -28,8 +30,21 @@ function topics(place,continent,photo,points,year){
     if(items.length)groups.push({label,guide,items});
   };
   const country=place!==continent;
+  const capitalNotes={
+    NRU:'Nauru não tem capital oficial. Os escritórios do governo ficam no distrito de Yaren.',
+    PSX:'Os palestinos reivindicam Jerusalém Oriental como capital. O futuro da cidade ainda é discutido.',
+    ISR:'O governo de Israel fica em Jerusalém. Israel considera a cidade sua capital, e os palestinos reivindicam a parte oriental como capital. A questão continua em disputa.',
+    ZAF:'Pretória é a sede do governo. O Parlamento se reúne na Cidade do Cabo, e a Suprema Corte de Apelação fica em Bloemfontein.',
+    NLD:'A capital é Amsterdã. A sede do governo fica na cidade de Haia.'
+  };
+  const info=country && discoveries[place.id];
   const facts=country?undefined:guideContinentFacts[place.id];
   section('Cultura e histórias','lina',add=>{
+    if(info){
+      add('Que prato podemos conhecer?',info.food);
+      add('Que tradição podemos conhecer?',info.tradition);
+      add('Você sabia?',info.curiosity);
+    }
     for(const [question,reply] of linaDiscoveries(place,country)){
       if(question==='Que seres vivos encontramos?')continue;
       if(country||question!=='O que mais posso aprender?')add(question,reply);
@@ -41,26 +56,27 @@ function topics(place,continent,photo,points,year){
     }
   });
   section('Mapa e lugares','cora',add=>{
-    add('Onde fica?',country?geographicName(place.id,place.nome).replace(/^./u,c=>c.toLocaleUpperCase('pt-BR'))+( ['os','as'].includes(placeArticle(place.id))?' aparecem':' aparece')+' em verde no mapa. '+(place.regiao?'Região: '+place.regiao+'.':'Continente: '+continent.nome+'.'):place.fichaCurta.localizacao,'area',place.nome+' em verde');
+    add('Onde fica?',country?geographicName(place.id,place.nome).replace(/^./u,c=>c.toLocaleUpperCase('pt-BR'))+( ['os','as'].includes(placeArticle(place.id))?' aparecem':' aparece')+' em verde no mapa. '+(place.id==='RUS'?'A Rússia fica na Europa e na Ásia. Aqui, ela aparece na Ásia porque a maior parte do seu território fica lá.':place.regiao?'Região: '+place.regiao+'.':'Continente: '+continent.nome+'.'):place.fichaCurta.localizacao,'area',place.nome+' em verde');
     if(country){
       const cap=place.capital?.valor;
-      add(place.id==='ZAF'?'Quais são as capitais?':'Qual é a capital?',cap&&(cap.endsWith('.')?cap:cap+'.'),cap&&capitalPins[place.id]===cap?'capital':null,cap+' · em vermelho');
+      add(place.id==='ZAF'?'Quais são as capitais?':'Qual é a capital?',capitalNotes[place.id] || (cap && (cap.endsWith('.') ? cap : cap+'.')),cap&&capitalPins[place.id]===cap?'capital':null,cap+' · em vermelho');
       add('Com quem faz fronteira?',photo?.landBorders,'area','Contorno '+geographicName(place.id,place.nome,'de')+' em verde');
     }else for(const p of points)add('Onde fica '+p.nome+'?',p.descricaoCurta,p.id,p.nome+' · ponto vermelho');
   });
   section('Animais e paisagens','nilo',add=>{
     if(place.id==='america'||andean.has(place.id))add('Onde ficam os Andes?',andesSpeech,'andes','Andes em laranja'+(country?' dentro do país':''),true);
-    add('Que animal podemos encontrar?',facts?.animal||place.faunaFlora);
+    add('Que animal podemos encontrar?',info?.animal||facts?.animal||place.faunaFlora);
     add('Como é a paisagem?',country?photo?.overview:place.caracteristicasGeograficas);
     if(photo)add('O que aparece na foto?',photo.alt);
   });
   section('População e números','tito',add=>{
     const population=place.populacao;
     const people=population?.valor!=null&&!population.verificar
-      ? (population.anoReferencia?'Em '+population.anoReferencia+', a estimativa era de ':'A estimativa é de ')+Number(population.valor).toLocaleString('pt-BR')+' habitantes.'
+      ? (population.anoReferencia?'Em '+population.anoReferencia+', a estimativa era de ':'A estimativa é de ')+Math.round(population.valor).toLocaleString('pt-BR')+' habitantes.'
       : facts?.population || 'A ficha ainda não tem uma estimativa de população para este país.';
-    add('Quantas pessoas vivem aqui?',people);
-    add('Como é o clima?',place.climas);
+    add('Quantas pessoas vivem aqui?',place.id==='VAT'
+      ? 'No fim de 2024, o Vaticano tinha 882 moradores.' : people);
+    add('Como é o clima?',info?.climate||place.climas);
     for(const [q,d,unit] of [['Qual é a área?',place.areaKm2,' km²'],['Quantos países há na coleção?',place.quantidadePaises,' países']]){
       const value=d?.valor!=null&&!d.verificar
         ? (d.anoReferencia?'Em '+d.anoReferencia+', a estimativa era de ':'A ficha registra ')+Number(d.valor).toLocaleString('pt-BR')+unit+'.'
@@ -135,7 +151,7 @@ export default function FieldGuide({place,continent,photo,points=[],expedition=f
           make(Link,{to:'/mapa'},actionIcon('map'),'Outro lugar'),
           make('button',{type:'button',ref:listen,onClick:()=>read()},actionIcon(playing?'stop':'audio'),playing?'Parar áudio':'Ouvir Nilo')),
         notice&&make('p',{role:'status'},notice)),
-      make('figure',null,make('img',{src:new URL('../images/guide-maps/america.svg#andes',import.meta.url).href,alt:'Mapa da América com os Andes destacados em laranja junto ao oceano Pacífico',width:320,height:188}),
+      make('figure',null,make(GuideImage,{src:new URL('../images/guide-maps/america.svg#andes',import.meta.url).href,alt:'Mapa da América com os Andes destacados em laranja junto ao oceano Pacífico',width:320,height:188}),
         make('figcaption',null,'Andes em laranja')))));
   return make('section',{className:'field-guide','aria-label':'Pergunte aos guias'},
     make('header',null,make('field-mascot',{key:guide,ref:mascot,guide,name:names[guide],...(playing?{talking:''}:{})}),
@@ -143,6 +159,6 @@ export default function FieldGuide({place,continent,photo,points=[],expedition=f
     make('div',{className:'guide-topics'},groups.map((g,i)=>make('button',{key:g.label,type:'button','aria-pressed':group===i,onClick:()=>{stop();setGroup(group===i?-1:i);setIdx(0)}},g.label))),
     item&&make('div',{className:'guide-answer'},active.items.length>1?make('label',null,'Sua pergunta',make('select',{value:idx,onChange:e=>{stop();setIdx(Number(e.target.value))}},active.items.map((it,i)=>make('option',{key:i,value:i},it.q)))):make('strong',null,item.q),
       make('div',{'aria-live':'polite'},make('p',null,item.reply),
-        item.map&&make('figure',null,make('img',{key:place.id+item.map,src:new URL('../images/guide-maps/'+place.id+'.svg'+(item.map==='area'?'':'#'+item.map),import.meta.url).href,alt:item.caption,width:320,height:188}),make('figcaption',null,item.caption))),
+        item.map&&make('figure',null,make(GuideImage,{key:place.id+item.map,src:new URL('../images/guide-maps/'+place.id+'.svg'+(item.map==='area'?'':'#'+item.map),import.meta.url).href,alt:item.caption,width:320,height:188}),make('figcaption',null,item.caption))),
       make('button',{type:'button',ref:listen,onClick:()=>read()},playing?'Parar':'Ouvir '+names[guide]),notice&&make('p',{role:'status'},notice)));
 }
