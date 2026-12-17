@@ -1465,13 +1465,13 @@ main.narrow:has(.danger-button) .danger-button {
     will-change: transform;
     animation: cover-sky-crossing 60s linear infinite;
   }
-  /* Cada travessia ocupa 39% de 60s. Ao pôr do sol (23,4s), começa a Lua. */
-  .role-choice .role-sun .cover-moon { animation-delay: -36.6s; }
+  /* Entradas a cada 30s. A sobreposição nas bordas compensa a margem dos desenhos. */
+  .role-choice .role-sun::before { animation-delay: -9s; }
+  .role-choice .role-sun .cover-moon { animation-delay: -39s; }
 
   @keyframes cover-sky-crossing {
-    0% { transform: translateX(-96%); }
-    39% { transform: translateX(calc(100cqw - 4%)); }
-    40%, 100% { transform: translateX(100cqw); }
+    0% { transform: translateX(-100%); }
+    55%, 100% { transform: translateX(100cqw); }
   }
 
   @keyframes cover-night {

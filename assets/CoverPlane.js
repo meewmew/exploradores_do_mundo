@@ -8,6 +8,7 @@ function flightPath(sky, width, scale, phase, flight) {
   const title = cover.querySelector(".ink-title").getBoundingClientRect();
   const sun = cover.querySelector(".role-sun").getBoundingClientRect();
   const moon = cover.querySelector(".cover-moon").getBoundingClientRect();
+  const bodies = [[sun.height, 9000], [moon.height, 39000]];
   const figure = cover.querySelector(".sky-figure").getBoundingClientRect();
   const margin = 22 * scale + 8;
   const high = sun.top - frame.top + margin;
@@ -32,10 +33,11 @@ function flightPath(sky, width, scale, phase, flight) {
       const t = step / 48;
       const {x,y} = path(t);
       const time = (phase + duration * t) % 60000;
-      // Match cover-sky-crossing in capa.css. Each crossing takes 23.4 s.
-      if (time < 46800) {
-        const size = time < 23400 ? sun.height : moon.height;
-        const cx = (time % 23400) / 23400 * (width + .92 * size) - .46 * size;
+      // Match both 33 s crossings, including their overlap at the edges.
+      for (const [size, offsetMs] of bodies) {
+        const elapsed = (time + offsetMs) % 60000;
+        if (elapsed >= 33000) continue;
+        const cx = elapsed / 33000 * (width + size) - size / 2;
         const cy = sun.top - frame.top + sun.height / 2;
         const clearance = Math.hypot(x - cx, y - cy) - size / 2 - margin;
         score += Math.min(0, clearance);
