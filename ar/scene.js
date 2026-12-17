@@ -12,6 +12,8 @@ const status=document.querySelector('#status');
 const mapWidth=1.45, hoverHeight=.14;
 let scene,marker,model,stableTimer,foundAt=0,stopped=false,transformState=initialARTransform(),lastCameraError;
 let tracking=false,markerScale=1,modelCenter;
+let pose,lastSeen=0;
+const holdMs=1100;
 const streams=new Set();
 const pointLayer=document.querySelector('#points'),pointEntries=[];
 const projectionBounds={left:0,top:0,width:innerWidth,height:innerHeight};
@@ -67,15 +69,23 @@ function trackMarker(){
   matchCameraToScreen(controller);
   return;
  }
- // AR.js 3.4.7 keeps the smoothed pose visible for 200 ms after detection
- // stops. Check the detector as well so a stale pose never stays on screen.
+ // A pose independente conserva a última leitura durante falhas breves.
  const anchor=marker.components['arjs-anchor'];
  const detected=controller&&anchor?.isReady&&marker.object3D.visible&&
   (anchor._arAnchor?.controls?.object3d?.visible??true);
- if(stopped||document.hidden||!modelReady||!detected){
+ if(stopped||document.hidden||!modelReady){
   if(tracking)loseMarker();
   return;
  }
+ const now=performance.now();
+ if(!detected){
+  if(tracking&&now-lastSeen>holdMs)loseMarker();
+  return;
+ }
+ lastSeen=now;
+ pose.object3D.position.copy(marker.object3D.position);
+ pose.object3D.quaternion.copy(marker.object3D.quaternion);
+ pose.object3D.scale.copy(marker.object3D.scale);
  if(tracking)return;
  tracking=true;
  model.object3D.visible=true;
@@ -134,11 +144,27 @@ async function loadPoints(){
 }
 // AR.js 3.4.7 não preserva sempre o erro nativo em CustomEvent.detail.
 // A interceptação mantém o código de permissão e fecha streams que chegam após sair.
+function cameraButton(label,run){
+ const button=document.createElement('button');
+ button.textContent=label;
+ button.style.cssText='position:fixed;top:48%;left:50%;transform:translate(-50%,-50%);z-index:10;background:#ffcc65;color:#112b40;border:2px solid #112b40;border-radius:16px;padding:12px 20px;font-weight:700;white-space:nowrap';
+ button.onclick=()=>{button.remove();run();};
+ document.body.append(button);
+}
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 if(navigator.mediaDevices?.getUserMedia){
  const nativeGetUserMedia=navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
- navigator.mediaDevices.getUserMedia=async constraints=>{
+ async function openCamera(constraints){
   try{const stream=await nativeGetUserMedia(constraints);if(stopped){stream.getTracks().forEach(t=>t.stop());throw new DOMException('Cena encerrada','AbortError');}streams.add(stream);return stream;}
   catch(e){lastCameraError=e;if(!stopped)error(e.name==='NotAllowedError'?'ar:camera-denied':'ar:camera-error',e.name,e.name==='NotAllowedError'?'Câmera bloqueada. Autorize nas permissões do site.':'Não foi possível acessar a câmera.');throw e;}
+ }
+ navigator.mediaDevices.getUserMedia=constraints=>{
+  if(!ios||!embedded)return openCamera(constraints);
+  post('ar:tap');
+  return new Promise(resolve=>cameraButton('Abrir câmera',()=>{
+   post('ar:opening');
+   resolve(openCamera(constraints));
+  }));
  };
 }
 function transform(){
@@ -159,6 +185,10 @@ function action(type,payload={}){
 window.addEventListener('message',e=>{const m=e.data;if(!embedded||e.origin!==origin||e.source!==window.parent||!m||m.app!=='exploradores-ar'||m.version!==1||typeof m.type!=='string')return;if(m.payload!==undefined&&(!m.payload||typeof m.payload!=='object'||Array.isArray(m.payload)))return;action(m.type,m.payload);});
 async function stableFound(){
  if(stopped||document.hidden||!tracking)return;
+ if(performance.now()-lastSeen>150){
+  stableTimer=setTimeout(stableFound,100);
+  return;
+ }
  const stableMs=performance.now()-foundAt;if(stableMs<500)return;
  const payload={continentId:id,stableMs};
  if(embedded)post('ar:marker-found',payload);else if(sceneModel?.kind==='continent')await discoverFromMarker(repo,id,payload);
@@ -218,8 +248,9 @@ async function start(){
  model.setAttribute('visible',false);
  model.setAttribute('sheet-model','');
  model.setAttribute('gltf-model',`../${modelPath}${terrainVersion}`);
- marker.append(model);
- scene.append(marker);
+ pose=document.createElement('a-entity');
+ pose.append(model);
+ scene.append(marker,pose);
  const ambient=document.createElement('a-entity');ambient.setAttribute('light','type: ambient; intensity: 1');scene.append(ambient);
  const light=document.createElement('a-entity');light.setAttribute('light','type: directional; intensity: 1.5');light.setAttribute('position','1 3 2');scene.append(light);
  const camera=document.createElement('a-entity');camera.setAttribute('camera','');scene.append(camera);
@@ -257,7 +288,23 @@ async function start(){
  window.addEventListener('resize',updateProjectionBounds);
  void loadPoints();
 }
-window.addEventListener('camera-init',()=>{if(stopped){document.querySelectorAll('video').forEach(v=>v.srcObject?.getTracks().forEach(t=>t.stop()));return;}post('ar:ready');status.textContent='Aponte para o quadrado preto da folha.';});
+window.addEventListener('arjs-video-loaded',event=>{
+ const video=event.detail.component;
+ if(stopped){video.srcObject?.getTracks().forEach(t=>t.stop());return;}
+ video.muted=true;
+ video.playsInline=true;
+ const ready=()=>{
+  if(stopped)return;
+  post('ar:ready');
+  status.textContent='Aponte para o quadrado preto da folha.';
+ };
+ if(!video.paused&&video.readyState>=2){ready();return;}
+ video.addEventListener('playing',ready,{once:true});
+ video.play().catch(()=>{
+  if(stopped||!video.paused)return;
+  cameraButton('Mostrar câmera',()=>video.play().catch(()=>error('ar:camera-error','play','Não foi possível exibir a câmera.')));
+ });
+});
 window.addEventListener('camera-error',e=>{const err=lastCameraError||e.detail?.error||e.detail;const code=err?.name||'unknown';error(code==='NotAllowedError'?'ar:camera-denied':'ar:camera-error',code,code==='NotAllowedError'?'Câmera bloqueada. Autorize nas permissões do site.':'Não foi possível acessar a câmera.');});
 const pointers=new Map();
 function installGestures(overlay){
