@@ -204,7 +204,10 @@ async function start(){
  }
  if(stopped)return;
  if(!AFRAME.components['sheet-model'])AFRAME.registerComponent('sheet-model',{tick:trackMarker,tock:projectPoints});
- scene=document.createElement('a-scene');scene.setAttribute('embedded','');scene.setAttribute('vr-mode-ui','enabled: false');scene.setAttribute('renderer','antialias: true; alpha: true; precision: mediump; colorManagement: true;');
+ scene=document.createElement('a-scene');
+ // O marcador usa apenas o vídeo da câmera.
+ scene.setAttribute('device-orientation-permission-ui','enabled: false');
+ scene.setAttribute('embedded','');scene.setAttribute('vr-mode-ui','enabled: false');scene.setAttribute('renderer','antialias: true; alpha: true; precision: mediump; colorManagement: true;');
  scene.setAttribute('gltf-model', 'meshoptDecoderPath: ../vendor/meshopt-decoder-0.22.0.js');
  scene.setAttribute('arjs','sourceType: webcam; debugUIEnabled: false; detectionMode: mono_and_matrix; matrixCodeType: 3x3; cameraParametersUrl: ../vendor/camera_para.dat; patternRatio: 0.5; canvasWidth: 640; canvasHeight: 480; maxDetectionRate: 30;');
  marker=document.createElement('a-marker');
