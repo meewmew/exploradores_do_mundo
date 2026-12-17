@@ -1,3 +1,4 @@
+import {narrate,stopReading} from './narration.js';
 import {countries, extraRounds} from './secret-questions.js?v=expedicao';
 import {flagClues, flagAnswer} from './flag-clues.js';
 
@@ -179,10 +180,10 @@ function showPicture(name, alt) {
   art.append(svg);
 }
 
-document.addEventListener("visibilitychange",()=>{if(document.hidden)window.speechSynthesis?.cancel()});
+
 if(key==="bandeiras")document.body.classList.add("flag-journal");
 function present() {
-  window.speechSynthesis?.cancel();
+  stopReading();
   document.querySelector(".listen-game")?.remove();
   const [question, options, answer, explanation, picture, alt, map, hint] = rounds[current];
   let firstTry = true;
@@ -197,17 +198,27 @@ function present() {
   const clue = $("round-clue");
   clue.hidden = key !== "bandeiras";
   clue.textContent = key === "bandeiras" ? "Pista: " + alt : "";
-  if(window.speechSynthesis){
+  {
     const listen=document.createElement("button");
     listen.type="button";
     listen.className="listen-game";
     listen.textContent="♫ Ouvir a pergunta";
+    let cancel;
     listen.onclick=()=>{
-      speechSynthesis.cancel();
-      const text=[question,clue.hidden?"":clue.textContent,...Array.from(optionsNode.children,b=>b.textContent),feedback.textContent].join(". ");
-      const voice=new SpeechSynthesisUtterance(text);
-      voice.lang="pt-BR";
-      speechSynthesis.speak(voice);
+      if(cancel) return cancel();
+      const lines=[question,clue.hidden?"":clue.textContent,...Array.from(optionsNode.children,b=>b.textContent)];
+      if(feedback.textContent){
+        if(key==="mochila" && feedback.dataset.result==="correct"){
+          lines.push(explanation);
+          if(current+1===rounds.length)lines.push("Mochila pronta!");
+          lines.push(stars+" de "+rounds.length+" acertos de primeira.");
+        }else lines.push(feedback.textContent);
+      }
+      listen.textContent="Parar áudio";
+      cancel=narrate(lines,error=>{
+        cancel=null;
+        listen.textContent=error?"Áudio indisponível. Tentar novamente":"♫ Ouvir a pergunta";
+      });
     };
     optionsNode.after(listen);
   }
@@ -216,6 +227,7 @@ function present() {
     button.type = "button";
     button.textContent = label;
     button.onclick = () => {
+      stopReading();
       if (i !== answer) {
         firstTry = false;
         button.disabled = true;

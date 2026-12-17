@@ -1,3 +1,4 @@
+import {narrate} from './narration.js';
 import discoveries from './country-discoveries.js';
 import { geographicName,placeArticle } from "./geographic-articles.js";
 import {L as Link,r as React,n as readingForYear} from './index-zxHCLM7o.js';
@@ -98,7 +99,7 @@ export default function FieldGuide({place,continent,photo,points=[],expedition=f
   function stop(update=true){
     const current=media.current;
     media.current=null;
-    if(current){cancelAnimationFrame(current.frame);current.audio?.pause();if(current.utterance)window.speechSynthesis?.cancel()}
+    if(current){cancelAnimationFrame(current.frame);current.cancel?.()}
     if(update){setPlaying(false);setNotice('')}
   }
   React.useEffect(()=>{const silence=event=>{if(media.current&&event.target.closest?.("button")!==listen.current)stop()};document.addEventListener("click",silence,true);document.addEventListener("change",silence,true);const hide=()=>{if(document.hidden)stop()};document.addEventListener('visibilitychange',hide);return()=>{document.removeEventListener("click",silence,true);document.removeEventListener("change",silence,true);document.removeEventListener('visibilitychange',hide);stop(false)}},[]);
@@ -106,23 +107,16 @@ export default function FieldGuide({place,continent,photo,points=[],expedition=f
     if(media.current){stop();return}
     const current={};media.current=current;setNotice('');setPlaying(true);
     const finish=error=>{if(media.current!==current)return;stop();if(error)setNotice('A voz está indisponível neste aparelho. A resposta está escrita acima.')};
-    if(answer.recording){
-      const audio=new Audio(new URL('./nilo-andes.webm',import.meta.url));current.audio=audio;
-      audio.onplaying=()=>{if(media.current!==current)return;setPlaying(true);
+    current.cancel=narrate([answer.reply],finish,{onPlaying(audio){
+      if(!answer.recording||media.current!==current||current.frame)return;
         const mouth=mascot.current?.shadowRoot.querySelector('.mouth');
         function sync(){if(media.current!==current||!mouth)return;
           if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&mascot.current?.hasAttribute('visible')){
             mouth.style.animation='none';mouth.style.transform='scaleY('+(1+(voiceLevels.charCodeAt(Math.floor(audio.currentTime*20))||0)/40)+')';
           }
           current.frame=requestAnimationFrame(sync);
-        }sync()};
-      audio.onended=()=>finish(false);audio.onerror=()=>finish(true);audio.play().catch(()=>finish(true));
-    }else if(window.speechSynthesis&&window.SpeechSynthesisUtterance){
-      const synth=window.speechSynthesis,u=new SpeechSynthesisUtterance(answer.reply);current.utterance=u;u.lang='pt-BR';u.rate=.92;
-      const voice=synth.getVoices().find(v=>/^pt[-_]BR/i.test(v.lang));if(voice)u.voice=voice;
-      u.onstart=()=>{if(media.current===current)setPlaying(true)};u.onend=()=>finish(false);u.onerror=()=>finish(true);
-      synth.cancel();synth.speak(u);
-    }else finish(true);
+        }sync();
+    }});
   }
   const make=React.createElement;
   const resultHeading=React.useRef(null);

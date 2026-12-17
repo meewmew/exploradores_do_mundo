@@ -1,1 +1,23 @@
-import{r as t,j as p,a as d}from"./index-zxHCLM7o.js";function f({text:o,audioUrl:r}){const[c,i]=t.useState(),[a,n]=t.useState(!1),s=t.useRef(null);if(t.useEffect(()=>{const e=()=>i(window.speechSynthesis?.getVoices().find(l=>l.lang.toLowerCase()==="pt-br"));return e(),window.speechSynthesis?.addEventListener("voiceschanged",e),()=>{window.speechSynthesis?.removeEventListener("voiceschanged",e),window.speechSynthesis?.cancel(),s.current?.pause()}},[]),!r&&!c)return null;function u(){if(a){window.speechSynthesis?.cancel(),s.current?.pause(),n(!1);return}if(n(!0),r)s.current=new Audio(d(r)),s.current.onended=()=>n(!1),s.current.onerror=()=>n(!1),s.current.play().catch(()=>n(!1));else{const e=new SpeechSynthesisUtterance(o);e.lang="pt-BR",e.voice=c||null,e.onend=()=>n(!1),e.onerror=()=>n(!1),speechSynthesis.speak(e)}}return p.jsx("button",{className:"button secondary",onClick:u,children:a?"Parar áudio":"♬ Ouvir"})}export{f as L};
+import {r as React,j as jsx,a as asset} from "./index-zxHCLM7o.js";
+import {narrate} from './narration.js';
+
+function ListenButton({text,audioUrl}) {
+  const [playing,setPlaying] = React.useState(false);
+  const [failed,setFailed] = React.useState(false);
+  const cancel = React.useRef(null);
+  React.useEffect(() => () => cancel.current?.(), [text,audioUrl]);
+  function toggle() {
+    if (playing) return cancel.current?.();
+    setPlaying(true);
+    setFailed(false);
+    cancel.current = narrate([text], error => {
+      setPlaying(false);
+      setFailed(error);
+    }, {url:audioUrl && asset(audioUrl)});
+  }
+  return jsx.jsxs(React.Fragment,{children:[
+    jsx.jsx("button",{type:"button",className:"button secondary",onClick:toggle,children:playing?"Parar áudio":"♬ Ouvir"}),
+    failed && jsx.jsx("p",{role:"status",children:"Não foi possível tocar o áudio. Confira a conexão e tente novamente."})
+  ]});
+}
+export {ListenButton as L};

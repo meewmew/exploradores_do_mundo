@@ -1,5 +1,5 @@
 import { BotAvatarSim } from '../vendor/bot-avatar-sim.js';
-export const voiceLevels=atob('AAFpi05m7sqabFGEU11JRbC6k3tjlJmCiaC6i2d3fgwetJQkTca6g7J2MIJ5hJqDIBW/xaChklxAT6CslY9ofpeNcl42EJ9ZLGROQiSVr6atu8Gcd4mCkI+Zn6Z2IoWkwJaDfVFdSTlwLXB2Z4B0h20lBUAtDwMDAQABAVS5qY0vCTaKOpnTo1dXWF6wpYmLihwQsXxCTVQ+dmcsFl4iCCwnCwIBAAAAAAAAAAAAAAAAAAAAAAEEVtOlTk41k6NTNoWDiTMOsrlbEHmHwJB5bBEVY5mbt6iPYphqMIhRBglifDkFCCkZFiIiGAMAAAAAAAAAAAAAAAAAAAAAAA==');
+export const voiceLevels=atob('AAAGgm4d1dPjk0eRMgiBwbDN2dJ6lLzGcL8NerMlo/H1tC2N2N+vagmozIWKnVkcu+m3nJ7Hk2oIlYlOcQ4GQOidOAUAAAAAI/X19XexpXHb9fV6ZPXlw9ByNVFanMe8vNHffgdXhRUBF+jUsCQyf1bOzxIKiMa26ELt0x0KC6uXIg4sCi8TAQAAAAAK0/WFCUT12lyS9d0hs4MnStHgkbwcC8R+q/PXy1kpOARy4dVMCFErBQMBAAAAAA==');
 import {portrait,motion} from "./GuidePortraits.js";
 const gestures={
   pingo:{turn:.92,pace:1.04,every:7.2,variants:[{height:16,time:.44,spin:0,lean:7},{height:22,time:.54,spin:0,lean:4}]},
