@@ -1,4 +1,4 @@
-import { geographicName } from "./geographic-articles.js";
+import { geographicName,placeArticle } from "./geographic-articles.js";
 import {L as Link,r as React,n as readingForYear} from './index-zxHCLM7o.js';
 import {voiceLevels} from './nilo-america.js?v=pingo';
 import capitalPins from './guide-capitals.js';
@@ -41,10 +41,10 @@ function topics(place,continent,photo,points,year){
     }
   });
   section('Mapa e lugares','cora',add=>{
-    add('Onde fica?',country?geographicName(place.id,place.nome).replace(/^./u,c=>c.toLocaleUpperCase('pt-BR'))+' aparece em verde no mapa. '+(place.regiao?'Região: '+place.regiao+'.':'Continente: '+continent.nome+'.'):place.fichaCurta.localizacao,'area',place.nome+' em verde');
+    add('Onde fica?',country?geographicName(place.id,place.nome).replace(/^./u,c=>c.toLocaleUpperCase('pt-BR'))+( ['os','as'].includes(placeArticle(place.id))?' aparecem':' aparece')+' em verde no mapa. '+(place.regiao?'Região: '+place.regiao+'.':'Continente: '+continent.nome+'.'):place.fichaCurta.localizacao,'area',place.nome+' em verde');
     if(country){
       const cap=place.capital?.valor;
-      add('Qual é a capital?',cap&&('A ficha indica '+cap+'.'),cap&&capitalPins[place.id]===cap?'capital':null,cap+' · em vermelho');
+      add(place.id==='ZAF'?'Quais são as capitais?':'Qual é a capital?',cap&&(cap.endsWith('.')?cap:cap+'.'),cap&&capitalPins[place.id]===cap?'capital':null,cap+' · em vermelho');
       add('Com quem faz fronteira?',photo?.landBorders,'area','Contorno '+geographicName(place.id,place.nome,'de')+' em verde');
     }else for(const p of points)add('Onde fica '+p.nome+'?',p.descricaoCurta,p.id,p.nome+' · ponto vermelho');
   });
@@ -57,14 +57,14 @@ function topics(place,continent,photo,points,year){
   section('População e números','tito',add=>{
     const population=place.populacao;
     const people=population?.valor!=null&&!population.verificar
-      ? (population.anoReferencia?'Em '+population.anoReferencia+', a estimativa era de ':'A ficha registra cerca de ')+Number(population.valor).toLocaleString('pt-BR')+' habitantes.'
+      ? (population.anoReferencia?'Em '+population.anoReferencia+', a estimativa era de ':'A estimativa é de ')+Number(population.valor).toLocaleString('pt-BR')+' habitantes.'
       : facts?.population || 'A ficha ainda não tem uma estimativa de população para este país.';
     add('Quantas pessoas vivem aqui?',people);
     add('Como é o clima?',place.climas);
     for(const [q,d,unit] of [['Qual é a área?',place.areaKm2,' km²'],['Quantos países há na coleção?',place.quantidadePaises,' países']]){
       const value=d?.valor!=null&&!d.verificar
         ? (d.anoReferencia?'Em '+d.anoReferencia+', a estimativa era de ':'A ficha registra ')+Number(d.valor).toLocaleString('pt-BR')+unit+'.'
-        : country ? '' : 'Dado em verificação.';
+        : country ? '' : '';
       add(q,value);
     }
     if(!country)add('Como a coleção conta os países?',place.quantidadePaises?.criterio);
@@ -88,7 +88,7 @@ export default function FieldGuide({place,continent,photo,points=[],expedition=f
   React.useEffect(()=>{const silence=event=>{if(media.current&&event.target.closest?.("button")!==listen.current)stop()};document.addEventListener("click",silence,true);document.addEventListener("change",silence,true);const hide=()=>{if(document.hidden)stop()};document.addEventListener('visibilitychange',hide);return()=>{document.removeEventListener("click",silence,true);document.removeEventListener("change",silence,true);document.removeEventListener('visibilitychange',hide);stop(false)}},[]);
   function read(answer=item){
     if(media.current){stop();return}
-    const current={};media.current=current;setNotice('');
+    const current={};media.current=current;setNotice('');setPlaying(true);
     const finish=error=>{if(media.current!==current)return;stop();if(error)setNotice('A voz está indisponível neste aparelho. A resposta está escrita acima.')};
     if(answer.recording){
       const audio=new Audio(new URL('./nilo-andes.webm',import.meta.url));current.audio=audio;

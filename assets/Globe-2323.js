@@ -40,7 +40,7 @@ export default function Globe({ continents, unlocked, discoveries, onSelect }) {
   const [place, setPlace] = React.useState(null);
   const [zoom, setZoom] = React.useState(1);
   const region = continents.find(item => item.id === place?.region);
-  const countries = region && discoveries.includes(region.id) ? region.paises : [];
+  const countries = region && unlocked.includes(region.id) ? region.paises : [];
   const country = countries.find(item => item.id === place?.id);
   const selected = React.useRef(null);
 
@@ -126,7 +126,7 @@ export default function Globe({ continents, unlocked, discoveries, onSelect }) {
   }
 
   function choose(regionId, countryId, focus) {
-    if (!discoveries.includes(regionId)) countryId = undefined;
+    if (!unlocked.includes(regionId)) countryId = undefined;
     const next = regionId ? { region: regionId, id: countryId } : null;
     selected.current = next;
     setPlace(next);

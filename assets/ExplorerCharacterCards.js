@@ -1,6 +1,6 @@
 import { j as jsx, r as React } from "./index-zxHCLM7o.js";
 import { portraitArtwork, explorerHairstyles, outfitOptions, outfitColors, glassesStyles, frameColor } from "./CharacterPortraitArtwork.js";
-import { characterStorageKey, readSavedCharacter, applyCharacterTheme } from "./character-theme.js";
+import { rememberCharacter, readSavedCharacter, applyCharacterTheme } from "./character-theme.js";
 
 const backgrounds = {
   "Padrão":"Padrão", "Amarelo neutro":"Amarelo", Rosa:"Rosa", Azul:"Azul",
@@ -68,7 +68,7 @@ export function readCharacter(role) {
 }
 
 export function saveCharacter(character) {
-  try { localStorage.setItem(characterStorageKey, JSON.stringify(character)); } catch {}
+  rememberCharacter(character);
   applyCharacterTheme(character.role,character.background);
 }
 

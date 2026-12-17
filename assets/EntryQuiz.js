@@ -1,23 +1,22 @@
-import { r as React, j as jsx, L as Link, A as checkActivity, k as getActivityStore } from "./index-zxHCLM7o.js";
+import { freePlay,localPreview,G as organizerActive,r as React, j as jsx, L as Link, A as checkActivity, k as getActivityStore } from "./index-zxHCLM7o.js";
 import { continentQuestions } from "./continent-questions.js";
 
 function pickQuestions(bank, previous = []) {
-  const pool = [...bank];
-  const round = Array.from({ length: 3 }, () =>
+  const pool = bank.filter(question => !previous.includes(question));
+  return Array.from({ length: 3 }, () =>
     pool.splice(Math.floor(Math.random() * pool.length), 1)[0]
   );
-  if (round.every(question => previous.includes(question))) {
-    round[2] = pool[Math.floor(Math.random() * pool.length)];
-  }
-  return round;
 }
 
 const roundPrefix = "exploradores:rodada:v1:";
 
+function roundScope() {
+  return roundPrefix + (organizerActive() ? "organizador" : localPreview ? "previa" : freePlay() ? "livre" : "turma") + ":";
+}
 export function clearQuizRounds() {
   try {
     for (const key of Object.keys(sessionStorage)) {
-      if (key.startsWith(roundPrefix)) sessionStorage.removeItem(key);
+      if (key.startsWith(roundScope())) sessionStorage.removeItem(key);
     }
   } catch {}
 }
@@ -42,7 +41,7 @@ function readRound(key, bank) {
 
 export default function ContinentQuiz({ activity, onCompleted }) {
   const bank = continentQuestions[activity.continentId];
-  const key = roundPrefix + activity.id;
+  const key = roundScope() + activity.id;
   const [round, setRound] = React.useState(() => readRound(key,bank));
   const {questions, questionIndex, attempts, result} = round;
   const [busy, setBusy] = React.useState(false);
@@ -55,6 +54,16 @@ export default function ContinentQuiz({ activity, onCompleted }) {
   const feedback = result === "correct" ? "Você acertou! " + explanation
     : answerShown ? "Resposta: " + options[correctIndex] + ". " + explanation + " Esta rodada não conta como concluída."
     : attempts ? "Pista: " + hint + " Tente outra opção." : "";
+
+  const heading = React.useRef(null);
+  const feedbackBox = React.useRef(null);
+  const previous = React.useRef(round);
+  React.useLayoutEffect(() => {
+    if (previous.current === round) return;
+    previous.current = round;
+    if (!feedback) heading.current?.focus();
+    else feedbackBox.current?.scrollIntoView({block:"nearest"});
+  }, [round, feedback]);
 
   function remember(next) {
     try {
@@ -85,6 +94,7 @@ export default function ContinentQuiz({ activity, onCompleted }) {
   }
 
   function nextQuestion() {
+    if (!locked || last) return;
     update({...round, questionIndex:questionIndex+1, attempts:0, result:null});
   }
 
@@ -96,7 +106,7 @@ export default function ContinentQuiz({ activity, onCompleted }) {
     className: "exercise",
     children: [
       jsx.jsx("p", { className: "eyebrow", children: `Pergunta ${questionIndex + 1} de ${questions.length}` }),
-      jsx.jsx("h2", { children: question }),
+      jsx.jsx("h2", { ref:heading, tabIndex:-1, children: question }),
       jsx.jsx("p", { className: "micro", children: "Pode tentar quantas vezes quiser. Aprender faz parte da viagem." }),
       jsx.jsx("div", {
         className: "answer-options",
@@ -108,7 +118,7 @@ export default function ContinentQuiz({ activity, onCompleted }) {
       }),
       feedback && jsx.jsx("div", {
         className: `notice ${completed ? "success" : ""}`,
-        role: "status",
+        role: "status", ref:feedbackBox,
         children: feedback,
       }),
       !completed && !answerShown && (locked || attempts >= 3) && jsx.jsxs("div", {

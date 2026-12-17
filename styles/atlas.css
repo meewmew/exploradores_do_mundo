@@ -198,7 +198,7 @@
 }
 .stamp-track>span{display:block;height:100%;background:#268264;border-radius:inherit}
 @media(prefers-reduced-motion:no-preference){
- .stamp-track>span{transition:width .45s ease}
+ .stamp-track>span{transition:transform .22s ease-out;transform-origin:left}
 }
 #root .travel-bar #world-map-title{font-size:clamp(1.2rem,5cqi,2.25rem);min-width:0;white-space:normal;text-wrap:balance}
 @container atlas (max-width:32rem){

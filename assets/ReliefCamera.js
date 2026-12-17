@@ -1,6 +1,10 @@
 const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
 const tangent = Math.tan(Math.PI / 12);
 
+// O oceano domina a moldura destes arquipélagos. Partimos de uma ilha ou
+// grupo de ilhas e mantemos o enquadramento anterior no limite de afastamento.
+const islandScale = { MDV:.12, TUV:.16, MHL:.19, FSM:.25, TON:.34, FJI:.24 };
+
 export function reliefCamera(viewer, focus, continental, listenPinch, placeId) {
   let home, target, distance, frame, delta = 0, cursor, pinchAnchor;
   const city = placeId === 'VAT';
@@ -33,7 +37,13 @@ export function reliefCamera(viewer, focus, continental, listenPinch, placeId) {
     // O centro da moldura oceânica canadense fica acima e à direita do centro da malha.
     if (canada) target = [center.x + .04, 0, center.z + offset - .075];
     distance = focus ? focus.distance * 1.24 * Math.max(1, 4 / (3 * aspect)) : radius;
-    home = {target, distance, far: distance * (focus?.zoomOut ?? 1)};
+    const far = distance * (focus?.zoomOut ?? 1);
+    const island = islandScale[placeId];
+    if (island) {
+      if (placeId === 'MDV') target[0] += .013;
+      distance *= island;
+    }
+    home = {target, distance, far};
     viewer.orbitSensitivity = .42;
     viewer.minCameraOrbit = 'auto 8deg ' + minimum() + 'm';
     viewer.maxCameraOrbit = (city ? 'auto 76deg ' : placeId === 'KIR' ? 'auto 67deg ' : 'auto 48deg ') + home.far + 'm';

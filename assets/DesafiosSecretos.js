@@ -1,4 +1,4 @@
-import {countries, extraRounds} from './secret-questions.js?v=curiosidades';
+import {countries, extraRounds} from './secret-questions.js?v=expedicao';
 import {flagClues, flagAnswer} from './flag-clues.js';
 
 const arts = {
@@ -17,12 +17,8 @@ const arts = {
 
 const challenges = {
   mochila: {
-    title: "Monte sua mochila", lead: "Cada paisagem pede uma coisa diferente. O que você levaria?",
-    rounds: [
-      ["Vai nevar. O que ajuda a manter as mãos quentes?", ["Luvas forradas", "Chinelos", "Máscara de mergulho"], 0, "O forro das luvas ajuda a manter o calor perto das mãos.", "snow", "Montanhas com picos nevados"],
-      ["O dia está quente e seco no deserto. O que você coloca na mochila para beber?", ["Uma bússola", "Uma garrafa de água", "Um binóculo"], 1, "Levar água ajuda a manter o corpo hidratado em dias quentes.", "desert", "Dunas sob o sol"],
-      ["Começou a chover na floresta. O que ajuda a continuar seco?", ["Um cachecol de lã", "Óculos escuros", "Uma capa de chuva"], 2, "A capa impermeável ajuda a impedir que a água atravesse a roupa.", "forest", "Três árvores da floresta"],
-    ],
+    title: "Monte sua mochila",
+    lead: "Resolva cinco missões. Cada acerto de primeira vale uma estrela. Se errar, use a pista e tente de novo.",
   },
   animais: {
     title: "Que animal é esse?", lead: "Use as pistas para descobrir como cada animal vive.",
@@ -106,8 +102,13 @@ function shuffled(items) {
 // These pairs are nearly indistinguishable in the flag artwork used here.
 const similarFlags = { IDN: "MCO", MCO: "IDN", TCD: "ROU", ROU: "TCD" };
 
+let stars = 0;
 function newRound() {
-  const bank = key === "bandeiras" ? countries.filter(row=>!region||row[2]===region) : [
+  stars = 0;
+  const bank = key === "bandeiras" ? countries.filter(row=>!region||row[2]===region)
+    : key === "mochila" ? extraRounds.mochila.map(([question, correct, b, c, d, explanation, hint]) =>
+      [question, [correct, b, c, d], 0, explanation, null, null, null, hint])
+    : [
     ...challenge.rounds,
     ...extraRounds[key].map(([question, correct, second, third, explanation]) =>
       [question, [correct, second, third], 0, explanation]),
@@ -115,7 +116,10 @@ function newRound() {
   const storageKey = "segredo-ultima-rodada-" + key;
   let previous;
   try { previous = sessionStorage.getItem(storageKey); } catch {}
-  const selected = shuffled(bank).slice(0, 3);
+  const pool = key === "mochila" && previous
+    ? bank.filter(([question]) => !previous.split("|").includes(question))
+    : bank;
+  const selected = shuffled(pool.length >= 5 ? pool : bank).slice(0, key === "mochila" ? 5 : 3);
   const signature = rows => rows.map(([id]) => id).sort().join("|");
   if (signature(selected) === previous) {
     selected[2] = shuffled(bank.filter(item => !selected.includes(item)))[0];
@@ -156,10 +160,13 @@ function showPicture(name, alt) {
   art.append(svg);
 }
 
+document.addEventListener("visibilitychange",()=>{if(document.hidden)window.speechSynthesis?.cancel()});
 if(key==="bandeiras")document.body.classList.add("flag-journal");
 function present() {
+  window.speechSynthesis?.cancel();
   document.querySelector(".listen-game")?.remove();
-  const [question, options, answer, explanation, picture, alt, map] = rounds[current];
+  const [question, options, answer, explanation, picture, alt, map, hint] = rounds[current];
+  let firstTry = true;
   title.textContent = question;
   $("round-progress").textContent = (region?region+" · ":"")+"Desafio " + (current + 1) + " de " + rounds.length;
   feedback.textContent = "";
@@ -191,9 +198,10 @@ function present() {
     button.textContent = label;
     button.onclick = () => {
       if (i !== answer) {
+        firstTry = false;
         button.disabled = true;
         feedback.dataset.result = "retry";
-        feedback.textContent = key === "bandeiras"
+        feedback.textContent = hint ? "Pista: " + hint : key === "bandeiras"
           ? "Outra pista! O nome começa com “"+options[answer].slice(0,2)+"…”."
           : "Quase! Observe a pista e tente outra opção.";
         optionsNode.querySelector("button:not(:disabled)")?.focus();
@@ -203,6 +211,11 @@ function present() {
       button.dataset.correct = "true";
       feedback.dataset.result = "correct";
       feedback.textContent = explanation;
+      if (key === "mochila") {
+        if (firstTry) stars++;
+        const last = current + 1 === rounds.length;
+        feedback.textContent += (last ? " Mochila pronta! " : " ") + "★ " + stars + " de " + rounds.length + " acertos de primeira.";
+      }
       if (map) $("round-map").append(image("./images/guide-maps/" + map + ".svg", "Mapa com " + label + " destacado"));
       next.hidden = false;
       next.textContent = current + 1 < rounds.length ? "Próximo desafio" : "Jogar de novo";

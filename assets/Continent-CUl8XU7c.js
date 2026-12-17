@@ -46,16 +46,22 @@ function ReliefView({file, name, placeId, points = [], listedPoints = points, te
     let objectUrl;
     async function prepare() {
       const viewer = ze();
-      const result = continental && typeof DecompressionStream === "function"
-        ? fetch(S(file + ".gz") + version, {signal}).then(async response => {
+      // O visualizador pode guardar a promessa rejeitada para a URL anterior.
+      const query = attempt ? version + (version ? "&" : "?") + "retry=" + attempt : version;
+      const compressed = continental || /^models\/countries\/(CAN|BRA)-previa-terrain\.glb$/.test(file);
+      const result = compressed && typeof DecompressionStream === "function"
+        ? fetch(S(file + ".gz") + query, {signal}).then(async response => {
           if (!response.ok || !response.body) throw new Error("Relevo indisponível");
           const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
           const blob = await new Response(stream).blob();
           if (signal.aborted) return;
           objectUrl = URL.createObjectURL(blob);
           return objectUrl;
+        }).catch(error => {
+          if (signal.aborted) throw error;
+          return S(file) + query;
         })
-        : S(file) + version;
+        : S(file) + query;
       const [, url] = await Promise.all([viewer, result]);
       if (!signal.aborted) setSource(url);
     }
@@ -141,7 +147,7 @@ function ReliefView({file, name, placeId, points = [], listedPoints = points, te
     e.jsx(xe,{points:listedPoints,selected:selectedPoint,onSelect:selectPoint}),
   ]});
 }
-function Te({image:a}){return e.jsxs("figure",{className:"discovery-guide",children:[e.jsx("img",{src:S(a||"images/guia-qr.svg"),alt:"Folha do continente: QR Code à esquerda e marcador de realidade aumentada à direita"}),e.jsxs("figcaption",{children:[e.jsxs("span",{children:[e.jsx("strong",{children:"QR Code"}),"Abra o link do QR para ganhar o carimbo."]}),e.jsxs("span",{children:[e.jsx("strong",{children:"Marcador"}),"Aponte a câmera para o quadrado preto. O modelo 3D acompanha o quadrado."]})]})]})}function Q({label:a,data:l,unit:o=""}){return e.jsxs("div",{className:"datum",children:[e.jsx("dt",{children:a}),e.jsxs("dd",{children:[l.valor===null||l.verificar?"Dado em verificação":`${new Intl.NumberFormat("pt-BR").format(l.valor)}${o}`,e.jsxs("small",{children:["Fonte: ",l.fonte]})]})]})}export function ModelARButton({file}) {
+function Te({image:a}){return e.jsxs("figure",{className:"discovery-guide",children:[e.jsx("img",{src:S(a||"images/guia-qr.svg"),alt:"Folha do continente: QR Code à esquerda e marcador de realidade aumentada à direita"}),e.jsxs("figcaption",{children:[e.jsxs("span",{children:[e.jsx("strong",{children:"QR Code"}),"Abra o link do QR para ganhar o carimbo."]}),e.jsxs("span",{children:[e.jsx("strong",{children:"Marcador"}),"Aponte a câmera para o quadrado preto. O modelo 3D acompanha o quadrado."]})]})]})}function Q({label:a,data:l,unit:o=""}){return e.jsxs("div",{className:"datum",children:[e.jsx("dt",{children:a}),e.jsxs("dd",{children:[l.valor===null||l.verificar?"Dado em verificação":`${new Intl.NumberFormat("pt-BR").format(l.valor)}${o}`,e.jsxs("small",{children:["Fonte: ",l.fonte==="natural-earth"?"Natural Earth":l.fonte]})]})]})}export function ModelARButton({file}) {
   const [busy,setBusy] = g.useState(false);
   const [error,setError] = g.useState("");
   const session = g.useRef(null);
@@ -171,14 +177,14 @@ function Te({image:a}){return e.jsxs("figure",{className:"discovery-guide",child
   }
   return e.jsxs("div",{className:"model-ar-action",children:[
     e.jsx("button",{type:"button",className:"button secondary",onClick:launch,disabled:busy,
-      children:busy ? "Abrindo câmera…" : "Ver com a câmera"}),
+      children:busy ? "Abrindo câmera…" : "Ver sem marcador"}),
     error && e.jsx("p",{role:"alert",children:error}),
   ]});
 }
 const Guide=g.lazy(()=>import("./field-guide.js?v=descobertas"));function flags(t){
   return e.jsx("a",{className:"button secondary",href:S(t.id==="antartida"?"segredo.html?tema=animais":"segredo.html?tema=bandeiras&regiao="+t.id),children:t.id==="antartida"?"Jogar com animais":"Jogar bandeiras"})
 }
-function Re(){const{id:a}=me(),l=pe(),o=he(),t=l.continents.find(h=>h.id===a),i=Me(t?.id);if(!t)return e.jsx(fe,{to:"/mapa",replace:!0});const f=isNiloPreview(o)||l.unlocked.includes(t.id),p=be(t);return f?e.jsxs("main",{className:"continent-page",children:[e.jsxs("header",{className:"place-bar",children:[o.state?.organizerPublicView===!0?e.jsxs("div",{className:"organizer-public-preview-bar",children:[e.jsx("span",{children:"Visualização pública do conteúdo publicado"}),e.jsx(P,{className:"button secondary back-button",to:"/organizador",children:"Voltar ao Organizador"})]}):e.jsx(P,{className:"back-link back-button",to:"/mapa",children:"← Voltar ao mapa"}),e.jsx("h1",{children:t.nome}),e.jsx(ModelARButton,{file:p.file})]}),e.jsxs("div",{className:"explore-layout",...(t.id==="america"?{id:"relevo-america",role:"region","aria-label":"Relevo 3D da América",tabIndex:-1}:{}),children:[e.jsx($e,{file:p.file,name:t.nome,placeId:t.id,points:p.points,listedPoints:t.pontosTuristicos,terrainNote:p.note,countriesTo:t.id==="antartida"?null:"/paises/"+t.id+(isNiloPreview(o)?"?previa=guias":"")},t.id),e.jsxs("section",{className:"fact-card country-sheet",ref:i.sheetRef,children:[t.id!=="antartida"&&e.jsx("div",{className:"sheet-grip","aria-hidden":"true",onPointerDown:i.onPointerDown,onPointerMove:i.onPointerMove,onPointerUp:i.onPointerUp,onPointerCancel:i.onPointerCancel,onLostPointerCapture:i.onLostPointerCapture,children:e.jsx("span",{})}),e.jsx("img",{className:"fact-art",src:S(t.fichaCurta.ilustracao),alt:t.fichaCurta.ilustracaoAlt}),e.jsxs("div",{className:"fact-heading",children:[e.jsx(J,{name:"book"}),e.jsx("span",{children:"Sua ficha de descobertas"})]}),e.jsx(g.Suspense,{fallback:null,children:e.jsx(Guide,{place:t,continent:t,points:p.points,year:l.year},t.id)})]})]}),t.id==="america"&&e.jsx(g.Suspense,{fallback:null,children:e.jsx(Guide,{place:t,continent:t,expedition:true})}),e.jsxs("div",{className:"study-actions",children:[flags(t),e.jsx(P,{className:"button secondary",to:"/ar/"+t.id+"?modo=marcador",children:"Ver 3D na folha"}),e.jsx(P,{className:"button primary",to:`/atividade/${t.id}`,children:"Fazer atividade ✦"}),e.jsx(P,{className:"button secondary back-button",to:"/mapa",children:"Voltar ao mapa"})]})]}):e.jsxs("main",{className:"narrow locked-page",children:[o.state?.organizerPublicView===!0?e.jsxs("div",{className:"organizer-public-preview-bar",children:[e.jsx("span",{children:"Visualização pública do conteúdo publicado"}),e.jsx(P,{className:"button secondary back-button",to:"/organizador",children:"Voltar ao Organizador"})]}):null,e.jsxs("header", { className: "discovery-header", children: [
+function Re(){const{id:a}=me(),l=pe(),o=he(),t=l.continents.find(h=>h.id===a),i=Me(t?.id);if(!t)return e.jsx(fe,{to:"/mapa",replace:!0});const f=isNiloPreview(o)||l.unlocked.includes(t.id),p=be(t);return f?e.jsxs("main",{className:"continent-page",children:[e.jsxs("header",{className:"place-bar",children:[o.state?.organizerPublicView===!0?e.jsxs("div",{className:"organizer-public-preview-bar",children:[e.jsx("span",{children:"Visualização pública do conteúdo publicado"}),e.jsx(P,{className:"button secondary back-button",to:"/organizador",children:"Voltar ao Organizador"})]}):e.jsx(P,{className:"back-link back-button",to:"/mapa",children:"← Voltar ao mapa"}),e.jsx("h1",{children:t.nome}),e.jsx(P,{className:"button secondary",to:"/ar/"+t.id+"?modo=marcador",children:"Ver 3D na folha"})]}),e.jsxs("div",{className:"explore-layout",...(t.id==="america"?{id:"relevo-america",role:"region","aria-label":"Relevo 3D da América",tabIndex:-1}:{}),children:[e.jsx($e,{file:p.file,name:t.nome,placeId:t.id,points:p.points,listedPoints:t.pontosTuristicos,terrainNote:p.note,countriesTo:t.id==="antartida"?null:"/paises/"+t.id+(isNiloPreview(o)?"?previa=guias":"")},t.id),e.jsxs("section",{className:"fact-card country-sheet",ref:i.sheetRef,children:[t.id!=="antartida"&&e.jsx("div",{className:"sheet-grip","aria-hidden":"true",onPointerDown:i.onPointerDown,onPointerMove:i.onPointerMove,onPointerUp:i.onPointerUp,onPointerCancel:i.onPointerCancel,onLostPointerCapture:i.onLostPointerCapture,children:e.jsx("span",{})}),e.jsx("img",{className:"fact-art",src:S(t.fichaCurta.ilustracao),alt:t.fichaCurta.ilustracaoAlt}),e.jsxs("div",{className:"fact-heading",children:[e.jsx(J,{name:"book"}),e.jsx("span",{children:"Sua ficha de descobertas"})]}),e.jsx(g.Suspense,{fallback:null,children:e.jsx(Guide,{place:t,continent:t,points:p.points,year:l.year},t.id)})]})]}),t.id==="america"&&e.jsx(g.Suspense,{fallback:null,children:e.jsx(Guide,{place:t,continent:t,expedition:true})}),e.jsxs("div",{className:"study-actions",children:[flags(t),e.jsx(ModelARButton,{file:p.file}),e.jsx(P,{className:"button primary",to:`/atividade/${t.id}`,children:"Fazer atividade ✦"}),e.jsx(P,{className:"button secondary back-button",to:"/mapa",children:"Voltar ao mapa"})]})]}):e.jsxs("main",{className:"narrow locked-page",children:[o.state?.organizerPublicView===!0?e.jsxs("div",{className:"organizer-public-preview-bar",children:[e.jsx("span",{children:"Visualização pública do conteúdo publicado"}),e.jsx(P,{className:"button secondary back-button",to:"/organizador",children:"Voltar ao Organizador"})]}):null,e.jsxs("header", { className: "discovery-header", children: [
   o.state?.organizerPublicView !== true && e.jsx(P, { className: "back-link back-button", to: "/mapa", children: "← Voltar ao mapa" }),
   e.jsxs("div", { className: "discovery-title", children: [
     e.jsx("h1", { children: t.nome }),

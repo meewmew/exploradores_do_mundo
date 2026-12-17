@@ -1,6 +1,17 @@
 export const characterStorageKey = "exploradores:personagem:v1";
 
+let temporaryCharacter;
+export function rememberCharacter(character) {
+  temporaryCharacter = character;
+  try {
+    localStorage.setItem(characterStorageKey, JSON.stringify(character));
+    temporaryCharacter = undefined;
+  } catch {
+    // Ainda é possível usar o personagem enquanto a página estiver aberta.
+  }
+}
 export function readSavedCharacter() {
+  if (temporaryCharacter) return temporaryCharacter;
   try {
     const saved = JSON.parse(localStorage.getItem(characterStorageKey));
     if (saved?.role === "Viajante") {
@@ -26,6 +37,7 @@ export function applyCharacterTheme(role, background = readSavedCharacter()?.bac
 applyCharacterTheme(readSavedCharacter()?.role);
 window.addEventListener("storage", event => {
   if (event.key === characterStorageKey || event.key === null) {
+    temporaryCharacter = undefined;
     applyCharacterTheme(readSavedCharacter()?.role);
   }
 });

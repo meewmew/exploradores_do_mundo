@@ -23,18 +23,10 @@ body:has(.role-choice) {
 }
 
 @media (max-width: 899px) {
-  body:has(.site-header .icon-nav) {
-    --mobile-nav-offset: max(.6rem, env(safe-area-inset-bottom, 0px));
-    --mobile-nav-height: calc(48px + .6rem + 2px);
-  }
-  body:has(.site-header .icon-nav) #root {
-    padding-bottom: calc(var(--mobile-nav-height) + var(--mobile-nav-offset) + .75rem);
-  }
   .site-header nav.icon-nav {
-    position: fixed;
-    z-index: 20;
-    inset: auto auto var(--mobile-nav-offset) 50%;
-    transform: translateX(-50%);
+    position: static;
+    transform: none;
+    margin-inline: auto;
     box-sizing: border-box;
     width: min(17rem, calc(100% - 2rem - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
     display: grid;
@@ -50,13 +42,13 @@ body:has(.role-choice) {
     min-height: 48px;
     touch-action: manipulation;
   }
-  body:has(.scanner-page, .adventure-map-page) .site-header nav.icon-nav {
-    position: static;
-    transform: none;
-    margin-inline: auto;
-    grid-column: 1 / -1;
+  .site-header:has(nav.icon-nav) {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
   }
-  body:has(.scanner-page, .adventure-map-page) #root { padding-bottom: env(safe-area-inset-bottom, 0px); }
 }
 
 .character-editor {

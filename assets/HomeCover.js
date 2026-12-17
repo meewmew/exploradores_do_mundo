@@ -7,7 +7,7 @@ import { CharacterEditor, saveCharacter, CharacterPortrait, readCharacter } from
 
 
 import {readSavedCharacter, characterStorageKey} from "./character-theme.js";
-import {chooseMode,c as useData} from "./index-zxHCLM7o.js";
+import {chooseMode,freePlay,localPreview,c as useData} from "./index-zxHCLM7o.js";
 import {Book, Modal} from "./TravelBook.js";
 const h=React.createElement;
 const coverTitle="Exploradores do Mundo";
@@ -185,7 +185,7 @@ export default function Home(){
   const close=()=>show("");
   async function play(){
     setOrganizer(false);
-    chooseMode(true);
+    chooseMode(localPreview || freePlay());
     await data.refresh();
     journey.choose("explorer");
     journey.clearPending();
@@ -206,7 +206,7 @@ export default function Home(){
     h("nav",{className:"tools"},
       h("button",{onClick:()=>show("bag")},h(Icon,{name:"compass"}),"Mochila"),
       h("button",{title:"Personagem",onClick:()=>show("avatar")},player?h(CharacterPortrait,{character:player}):h(Icon,{name:"spark"}),h("span",{className:"player-name"},player?.name||player?.role||"Personagem")),
-      h("button",{onClick:()=>navigate("/configuracoes")},h(Icon,{name:"settings"}),"Ajustes")),
+      h("button",{onClick:()=>navigate("/configuracoes",{state:{fromCover:true}})},h(Icon,{name:"settings"}),"Ajustes")),
     panel==="bag"&&h(Book,{close}),
     (panel==="avatar"||panel==="create")&&h(Modal,{title:"Quem vai viajar?",close},...["Explorador","Exploradora"].map(role=>h("button",{key:role,className:"route-choice",onClick:()=>show(panel==="create"?role+"-play":role)},role))),
     panel.startsWith("Explor")&&h(CharacterEditor,{role:panel.split("-")[0],submitLabel:"Salvar personagem",onSave:character=>{saveCharacter(character);setPlayer(character);close();if(panel.endsWith("-play"))play()},onClose:close})
