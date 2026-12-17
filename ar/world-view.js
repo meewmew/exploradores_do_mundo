@@ -1,4 +1,4 @@
-import { applyARTransformAction, initialARTransform, updateARGesture } from './domain.js';
+import { applyARTransformAction, initialARTransform, updateARGesture } from './domain.js?v=zoom6';
 
 // Use the bundled A-Frame distribution for Three and GLTFLoader. Isolate its
 // document-wide CSS and custom elements from the card which launched WebXR.

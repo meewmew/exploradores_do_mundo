@@ -71,6 +71,7 @@ async function openCamera(src, loadViewer, lifetime) {
       relief.setAttribute('camera-controls', '');
       relief.setAttribute('touch-action', 'none');
       relief.setAttribute('camera-orbit', '0deg 28deg auto');
+      relief.setAttribute('min-field-of-view', '6deg');
       relief.setAttribute('interaction-prompt', 'none');
       relief.setAttribute('exposure', '.85');
       relief.setAttribute('alt', 'Relevo 3D. Arraste para girar e use dois dedos para ampliar.');
@@ -134,7 +135,7 @@ export async function openSpatial({ file, THREE, object, lifetime }) {
     });
     if (abort.signal.aborted) { await session.end(); return; }
     session.addEventListener('end', () => abort.abort(), { once: true });
-    const { createWorldView } = await import('./world-view.js?v=frente1');
+    const { createWorldView } = await import('./world-view.js?v=zoom6');
     if (abort.signal.aborted) return;
     view = await createWorldView({ session, overlay, status, reset, place, adjust, adjustments, THREE, object, file, signal: abort.signal });
     await finished;

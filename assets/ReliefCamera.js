@@ -10,7 +10,7 @@ export function reliefCamera(viewer, focus, continental, listenPinch, placeId) {
   const city = placeId === 'VAT';
   const canada = placeId === 'CAN';
   const tilt = (city ? 56 : placeId === 'KIR' && !focus ? 38 : continental ? 32 : 25) * Math.PI / 180;
-  const limit = continental ? 3 : 2.5;
+  const limit = continental ? 6 : 5;
   const size = viewer.getDimensions();
   const center = viewer.getBoundingBoxCenter();
   const minimum = () => Math.min(home.distance, Math.max(home.distance / limit, size.y * 2));
