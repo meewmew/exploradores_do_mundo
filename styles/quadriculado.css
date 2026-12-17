@@ -30,13 +30,18 @@ html[data-explorer-theme="explorador"] body { --desk: #bde6d8; }
     background:transparent!important;border:none!important;border-radius:0!important;box-shadow:none!important;
   }
   #root .site-header:has(nav.icon-nav) {
-    display:flex;align-items:center;justify-content:center;gap:6px;
+    display:grid;grid-template-columns:min(100%,282px);align-items:center;justify-content:center;gap:0;
     padding:max(8px,env(safe-area-inset-top)) 8px 10px;
   }
   #root .site-header:has(nav.icon-nav) :is(.brand,.header-help span) {display:none}
-  #root .site-header .header-help {margin:0;width:46px;min-height:46px;padding:0;justify-content:center}
+  /* O primeiro espaço da barra fica reservado para Como jogar. */
+  #root .site-header .header-help {
+    grid-area:1/1;justify-self:start;z-index:21;margin:0 0 0 6px;width:48px;min-height:48px;
+    padding:0;justify-content:center;border:0;box-shadow:none;background:transparent!important;
+  }
   #root .site-header nav.icon-nav {
-    position:static;transform:none;translate:none;order:1;margin:0;width:min(228px,calc(100% - 54px));
+    grid-area:1/1;position:static;transform:none;translate:none;margin:0;width:100%;max-width:none;
+    padding-inline-start:58px;
   }
 }
 @media screen and (max-width:719px) {
